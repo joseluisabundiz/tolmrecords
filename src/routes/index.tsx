@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroImg from "@/assets/hero-tolm.jpg";
+import heroImg from "@/assets/hero-tolm.jpg.asset.json";
 import vinylImg from "@/assets/vinyl.jpg";
 import artist1 from "@/assets/artist-1.jpg";
 import artist2 from "@/assets/artist-2.jpg";
