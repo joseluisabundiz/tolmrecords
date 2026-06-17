@@ -341,8 +341,14 @@ function Index() {
       </section>
 
       {/* NEWSLETTER */}
-      <section id="contacto" className="bg-accent text-ink">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
+      <section id="contacto" className="relative overflow-hidden bg-accent text-ink">
+        <img
+          src={mascotAsset.url}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block"
+        />
+        <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
           <div className="col-span-12 md:col-span-6">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— 05 / Boletín</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
