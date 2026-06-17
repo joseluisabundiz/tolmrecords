@@ -382,7 +382,7 @@ function Index() {
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
           <div className="col-span-12 md:col-span-5">
             <a href="#top" className="flex items-center gap-3">
-              <img src={logoAsset.url} alt="Tölm Records" className="h-10 w-auto" />
+              <img src={logoAsset.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
             </a>
             <p className="mt-6 max-w-sm text-sm text-ink/70">
               Colectivo y sello de música electrónica. Guadalajara, Jalisco — México. Hecho a mano por la escena, para la escena.
