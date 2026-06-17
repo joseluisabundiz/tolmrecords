@@ -84,7 +84,7 @@ function Index() {
             ))}
           </nav>
           <a
-            href="#tienda"
+            href="#showcases"
             className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
           >
             Próximo Showcase
