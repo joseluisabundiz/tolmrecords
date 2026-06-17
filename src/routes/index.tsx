@@ -9,14 +9,17 @@ import release2 from "@/assets/release-2.jpg";
 import release3 from "@/assets/release-3.jpg";
 import release4 from "@/assets/release-4.jpg";
 import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
+import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
+import pillAsset from "@/assets/tolm-pill.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tölm Records — Colectivo y sello de música electrónica en Guadalajara" },
-      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos de house a techno." },
+      { title: "Tölm Records — Colectivo de House y Tech House en Guadalajara" },
+      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos house & tech house." },
       { property: "og:title", content: "Tölm Records" },
-      { property: "og:description", content: "Showcases, talento emergente y sonidos del house al techno desde Guadalajara." },
+      { property: "og:description", content: "House y tech house desde Guadalajara. Showcases, talento emergente y comunidad." },
     ],
   }),
   component: Index,
@@ -32,8 +35,8 @@ const NAV = [
 
 const ARTISTS = [
   { name: "KAEL VOSS", genre: "Deep House / Melodic", img: artist1 },
-  { name: "NOVA SAINT", genre: "Techno / Hypnotic", img: artist2 },
-  { name: "ATL.AS", genre: "House / Breakbeat", img: artist3 },
+  { name: "NOVA SAINT", genre: "Tech House / Groove", img: artist2 },
+  { name: "ATL.AS", genre: "House / Afro House", img: artist3 },
 ];
 
 const RELEASES = [
@@ -59,7 +62,7 @@ function Index() {
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
           <span>Est. 2025 — Guadalajara, MX</span>
           <div className="hidden gap-6 md:flex">
-            <span>House · Techno · Showcases</span>
+            <span>House · Tech House · Showcases</span>
             <span>Colectivo &amp; sello independiente</span>
           </div>
           <span className="text-accent">● En vivo</span>
@@ -67,12 +70,13 @@ function Index() {
       </div>
 
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-foreground/15 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
-          <a href="#top" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Tölm Records" className="h-8 w-auto invert" />
+      <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
+          <a href="#top" className="flex items-center gap-4">
+            <img src={mascotAsset.url} alt="Tölm mascota" className="h-12 w-auto md:h-14" />
+            <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto sm:block md:h-12" />
           </a>
-          <nav className="hidden gap-8 md:flex">
+          <nav className="hidden gap-8 lg:flex">
             {NAV.map((n) => (
               <a key={n.href} href={n.href} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">
                 {n.label}
@@ -80,8 +84,8 @@ function Index() {
             ))}
           </nav>
           <a
-            href="#tienda"
-            className="hidden rounded-full border border-accent bg-accent px-5 py-2 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
+            href="#showcases"
+            className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
           >
             Próximo Showcase
           </a>
@@ -90,20 +94,30 @@ function Index() {
 
       {/* HERO */}
       <section id="top" className="relative overflow-hidden border-b border-foreground/15">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-12 md:pt-20">
+        {/* watermark mascot */}
+        <img
+          src={mascotAsset.url}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-10 hidden h-[680px] w-auto opacity-[0.08] lg:block"
+        />
+        <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-10 md:pt-16">
           <div className="col-span-12 lg:col-span-7">
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
-              Vol. 005 — Temporada 2026
-            </p>
+            <div className="mb-8 flex items-center gap-4">
+              <img src={mascotAsset.url} alt="Tölm mascota" className="h-16 w-auto md:h-20" />
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
+                Vol. 005<br />Temporada 2026
+              </p>
+            </div>
             <h1 className="font-display text-[14vw] leading-[0.85] tracking-tight md:text-[9vw] lg:text-[8.2rem]">
               HOUSE.<br />
-              <span className="text-accent">TECHNO.</span><br />
+              <span className="text-accent">TECH&nbsp;HOUSE.</span><br />
               DESDE<br />
               GUADALAJARA.
             </h1>
             <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="text-base text-foreground/75 md:text-lg">
-                Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Creamos showcases, impulsamos talento emergente y compartimos sonidos del house al techno con una visión fresca y auténtica.
+                Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Creamos showcases, impulsamos talento emergente y compartimos sonidos de <span className="text-accent">house</span> y <span className="text-accent">tech house</span> con una visión fresca y auténtica.
               </p>
               <a href="#showcases" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                 <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
@@ -115,7 +129,7 @@ function Index() {
           </div>
 
           <div className="col-span-12 lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-foreground">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-foreground">
               <img
                 src={heroImg}
                 alt="Productor en estudio analógico"
@@ -127,11 +141,15 @@ function Index() {
                 <span>HQ · Colonia Americana</span>
                 <span>N 20.67° / W 103.36°</span>
               </div>
-              {/* spinning vinyl badge */}
-              <div className="absolute -bottom-10 -right-10 hidden h-40 w-40 animate-spin-slow rounded-full bg-accent md:block">
+              {/* mascot sticker */}
+              <div className="absolute -bottom-8 -left-8 hidden h-44 w-44 items-center justify-center rounded-full border-4 border-ink bg-accent shadow-[8px_8px_0_0_var(--ink)] md:flex">
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-28 w-auto brightness-0" />
+              </div>
+              {/* spinning ring */}
+              <div className="absolute -right-12 -top-12 hidden h-40 w-40 animate-spin-slow rounded-full border-2 border-dashed border-accent md:block">
                 <div className="flex h-full w-full items-center justify-center">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink">
-                    NUEVO · SHOWCASE 005 · GDL · 12.JUL ·
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
+                    · NUEVO · SHOWCASE 005 · GDL ·
                   </span>
                 </div>
               </div>
@@ -140,15 +158,20 @@ function Index() {
         </div>
 
         {/* Ticker */}
-        <div className="border-y border-foreground/15 bg-foreground py-4 text-background overflow-hidden">
-          <div className="flex w-max animate-ticker gap-12 font-display text-3xl uppercase tracking-tight md:text-5xl">
+        <div className="relative border-y-4 border-ink bg-accent py-5 text-ink overflow-hidden">
+          <div className="flex w-max animate-ticker items-center gap-10 font-display text-3xl uppercase tracking-tight md:text-5xl">
             {Array.from({ length: 2 }).map((_, k) => (
-              <div key={k} className="flex gap-12">
-                <span>Tölm Records</span><span className="text-accent">★</span>
-                <span>House · Techno</span><span className="text-accent">★</span>
-                <span>Guadalajara MX</span><span className="text-accent">★</span>
-                <span>Showcases</span><span className="text-accent">★</span>
-                <span>Est. 2025</span><span className="text-accent">★</span>
+              <div key={k} className="flex items-center gap-10">
+                <span>Tölm Records</span>
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                <span>House · Tech House</span>
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                <span>Guadalajara MX</span>
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                <span>Showcases</span>
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                <span>Est. 2025</span>
+                <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
               </div>
             ))}
           </div>
@@ -318,8 +341,14 @@ function Index() {
       </section>
 
       {/* NEWSLETTER */}
-      <section id="contacto" className="bg-accent text-ink">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
+      <section id="contacto" className="relative overflow-hidden bg-accent text-ink">
+        <img
+          src={mascotAsset.url}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block"
+        />
+        <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
           <div className="col-span-12 md:col-span-6">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— 05 / Boletín</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
@@ -359,7 +388,7 @@ function Index() {
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
           <div className="col-span-12 md:col-span-5">
             <a href="#top" className="flex items-center gap-3">
-              <img src={logoAsset.url} alt="Tölm Records" className="h-10 w-auto" />
+              <img src={logoAsset.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
             </a>
             <p className="mt-6 max-w-sm text-sm text-ink/70">
               Colectivo y sello de música electrónica. Guadalajara, Jalisco — México. Hecho a mano por la escena, para la escena.
