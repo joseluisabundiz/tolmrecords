@@ -9,14 +9,17 @@ import release2 from "@/assets/release-2.jpg";
 import release3 from "@/assets/release-3.jpg";
 import release4 from "@/assets/release-4.jpg";
 import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
+import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
+import pillAsset from "@/assets/tolm-pill.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tölm Records — Colectivo y sello de música electrónica en Guadalajara" },
-      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos de house a techno." },
+      { title: "Tölm Records — Colectivo de House y Tech House en Guadalajara" },
+      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos house & tech house." },
       { property: "og:title", content: "Tölm Records" },
-      { property: "og:description", content: "Showcases, talento emergente y sonidos del house al techno desde Guadalajara." },
+      { property: "og:description", content: "House y tech house desde Guadalajara. Showcases, talento emergente y comunidad." },
     ],
   }),
   component: Index,
