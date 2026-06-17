@@ -8,14 +8,15 @@ import release1 from "@/assets/release-1.jpg";
 import release2 from "@/assets/release-2.jpg";
 import release3 from "@/assets/release-3.jpg";
 import release4 from "@/assets/release-4.jpg";
+import logoAsset from "@/assets/tolm-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tolm Records — Sello discográfico independiente" },
-      { name: "description", content: "Tolm Records es un sello independiente: artistas, ediciones limitadas en vinilo y noches en vivo." },
-      { property: "og:title", content: "Tolm Records" },
-      { property: "og:description", content: "Sonido crudo. Ediciones limitadas. Noches inolvidables." },
+      { title: "Tölm Records — Colectivo y sello de música electrónica en Guadalajara" },
+      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos de house a techno." },
+      { property: "og:title", content: "Tölm Records" },
+      { property: "og:description", content: "Showcases, talento emergente y sonidos del house al techno desde Guadalajara." },
     ],
   }),
   component: Index,
@@ -23,31 +24,31 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   { label: "Artistas", href: "#artistas" },
-  { label: "Lanzamientos", href: "#lanzamientos" },
+  { label: "Showcases", href: "#showcases" },
   { label: "Agenda", href: "#agenda" },
   { label: "Sello", href: "#sello" },
   { label: "Contacto", href: "#contacto" },
 ];
 
 const ARTISTS = [
-  { name: "KAEL VOSS", genre: "Synth / Post-punk", img: artist1 },
-  { name: "NOVA SAINT", genre: "Soul / Jazz", img: artist2 },
-  { name: "ATL.AS", genre: "Hip-Hop / Beats", img: artist3 },
+  { name: "KAEL VOSS", genre: "Deep House / Melodic", img: artist1 },
+  { name: "NOVA SAINT", genre: "Techno / Hypnotic", img: artist2 },
+  { name: "ATL.AS", genre: "House / Breakbeat", img: artist3 },
 ];
 
 const RELEASES = [
-  { n: "TLM·024", title: "Hollow Machines", artist: "Kael Voss", year: "2026", img: release1 },
-  { n: "TLM·023", title: "Red Pine Moon", artist: "Lior Vance", year: "2026", img: release2 },
-  { n: "TLM·022", title: "Signal / Noise", artist: "ATL.AS", year: "2025", img: release3 },
-  { n: "TLM·021", title: "Pour Over Black", artist: "Nova Saint", year: "2025", img: release4 },
+  { n: "TLM·004", title: "Hollow Machines EP", artist: "Kael Voss", year: "2026", img: release1 },
+  { n: "TLM·003", title: "Red Pine Moon", artist: "Lior Vance", year: "2026", img: release2 },
+  { n: "TLM·002", title: "Signal / Noise", artist: "ATL.AS", year: "2025", img: release3 },
+  { n: "TLM·001", title: "Pour Over Black", artist: "Nova Saint", year: "2025", img: release4 },
 ];
 
 const SHOWS = [
-  { date: "12 · JUL", city: "Madrid", venue: "Sala Apolo Norte", status: "Tickets" },
-  { date: "27 · JUL", city: "Barcelona", venue: "Razzmatazz 3", status: "Tickets" },
-  { date: "09 · AGO", city: "Berlin", venue: "Säule @ Berghain", status: "Pocas" },
-  { date: "23 · AGO", city: "Lisboa", venue: "Lux Frágil", status: "Tickets" },
-  { date: "06 · SEP", city: "CDMX", venue: "Foro Indie Rocks!", status: "Sold out" },
+  { date: "12 · JUL", city: "Guadalajara", venue: "Patio Salesianos · Showcase 004", status: "Tickets" },
+  { date: "27 · JUL", city: "Guadalajara", venue: "Bar Américas · b2b Night", status: "Tickets" },
+  { date: "09 · AGO", city: "CDMX", venue: "Departamento · Tölm invita", status: "Pocas" },
+  { date: "23 · AGO", city: "Monterrey", venue: "Café Iguana · Showcase 005", status: "Tickets" },
+  { date: "06 · SEP", city: "Guadalajara", venue: "Locación secreta · Open Air", status: "Sold out" },
 ];
 
 function Index() {
@@ -56,12 +57,12 @@ function Index() {
       {/* Top utility bar */}
       <div className="border-b border-foreground/15 bg-background">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
-          <span>Est. 2014 — Independiente</span>
+          <span>Est. 2025 — Guadalajara, MX</span>
           <div className="hidden gap-6 md:flex">
-            <span>EU · LATAM · UK</span>
-            <span>Tienda abierta · Envíos mundiales</span>
+            <span>House · Techno · Showcases</span>
+            <span>Colectivo &amp; sello independiente</span>
           </div>
-          <span className="text-accent">● Live</span>
+          <span className="text-accent">● En vivo</span>
         </div>
       </div>
 
@@ -69,8 +70,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-foreground/15 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-3">
-            <span className="inline-block h-3 w-3 rounded-full bg-accent" />
-            <span className="font-display text-xl tracking-tight">TOLM<span className="text-accent">·</span>RECORDS</span>
+            <img src={logoAsset.url} alt="Tölm Records" className="h-8 w-auto invert" />
           </a>
           <nav className="hidden gap-8 md:flex">
             {NAV.map((n) => (
@@ -81,9 +81,9 @@ function Index() {
           </nav>
           <a
             href="#tienda"
-            className="hidden rounded-none border border-foreground bg-foreground px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-background transition hover:bg-accent hover:border-accent md:inline-block"
+            className="hidden rounded-full border border-accent bg-accent px-5 py-2 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
           >
-            Tienda
+            Próximo Showcase
           </a>
         </div>
       </header>
@@ -93,21 +93,21 @@ function Index() {
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-12 md:pt-20">
           <div className="col-span-12 lg:col-span-7">
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
-              Vol. XII — Catálogo de invierno
+              Vol. 005 — Temporada 2026
             </p>
             <h1 className="font-display text-[14vw] leading-[0.85] tracking-tight md:text-[9vw] lg:text-[8.2rem]">
-              SONIDO<br />
-              <span className="text-accent">CRUDO.</span><br />
-              EDICIONES<br />
-              LIMITADAS.
+              HOUSE.<br />
+              <span className="text-accent">TECHNO.</span><br />
+              DESDE<br />
+              GUADALAJARA.
             </h1>
             <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="text-base text-foreground/75 md:text-lg">
-                Tolm Records es un sello independiente que prensa vinilo, organiza noches y firma artistas que no caben en la radio.
+                Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Creamos showcases, impulsamos talento emergente y compartimos sonidos del house al techno con una visión fresca y auténtica.
               </p>
-              <a href="#lanzamientos" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+              <a href="#showcases" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                 <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
-                  Escuchar el catálogo
+                  Escuchar el sello
                 </span>
                 <span className="transition group-hover:translate-x-1 group-hover:text-accent">→</span>
               </a>
@@ -124,14 +124,14 @@ function Index() {
                 className="h-full w-full object-cover opacity-90"
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
-                <span>Studio · Bloc 4</span>
-                <span>N 40.41° / W 3.70°</span>
+                <span>HQ · Colonia Americana</span>
+                <span>N 20.67° / W 103.36°</span>
               </div>
               {/* spinning vinyl badge */}
               <div className="absolute -bottom-10 -right-10 hidden h-40 w-40 animate-spin-slow rounded-full bg-accent md:block">
                 <div className="flex h-full w-full items-center justify-center">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-cream">
-                    NUEVO · TLM·024 · ESCUCHAR · AHORA ·
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink">
+                    NUEVO · SHOWCASE 005 · GDL · 12.JUL ·
                   </span>
                 </div>
               </div>
@@ -144,11 +144,11 @@ function Index() {
           <div className="flex w-max animate-ticker gap-12 font-display text-3xl uppercase tracking-tight md:text-5xl">
             {Array.from({ length: 2 }).map((_, k) => (
               <div key={k} className="flex gap-12">
-                <span>Tolm Records</span><span className="text-accent">★</span>
-                <span>Press · Cut · Play</span><span className="text-accent">★</span>
-                <span>Edición Limitada</span><span className="text-accent">★</span>
-                <span>Vinyl Only</span><span className="text-accent">★</span>
-                <span>Desde 2014</span><span className="text-accent">★</span>
+                <span>Tölm Records</span><span className="text-accent">★</span>
+                <span>House · Techno</span><span className="text-accent">★</span>
+                <span>Guadalajara MX</span><span className="text-accent">★</span>
+                <span>Showcases</span><span className="text-accent">★</span>
+                <span>Est. 2025</span><span className="text-accent">★</span>
               </div>
             ))}
           </div>
@@ -180,7 +180,7 @@ function Index() {
                     loading="lazy"
                     className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-[1.02]"
                   />
-                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
+                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
                     0{i + 1}
                   </span>
                 </div>
@@ -197,17 +197,17 @@ function Index() {
         </div>
       </section>
 
-      {/* LANZAMIENTOS */}
-      <section id="lanzamientos" className="border-b border-foreground/15 bg-foreground text-background">
+      {/* SHOWCASES / LANZAMIENTOS */}
+      <section id="showcases" className="border-b border-foreground/15 bg-cream text-ink">
         <div className="mx-auto max-w-[1400px] px-6 py-24">
           <div className="mb-12 flex items-end justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-background/60">— 02 / Catálogo</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/60">— 02 / Sello</p>
               <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
-                Últimos <span className="text-accent">lanzamientos</span>
+                Últimos <span className="text-accent bg-ink px-2">lanzamientos</span>
               </h2>
             </div>
-            <a href="#" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-background/70 hover:text-accent md:block">
+            <a href="#" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-ink/70 hover:text-accent md:block">
               Catálogo completo →
             </a>
           </div>
@@ -215,7 +215,7 @@ function Index() {
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {RELEASES.map((r) => (
               <article key={r.n} className="group">
-                <div className="relative aspect-square overflow-hidden bg-background/10">
+                <div className="relative aspect-square overflow-hidden bg-ink/10">
                   <img
                     src={r.img}
                     alt={`${r.title} — ${r.artist}`}
@@ -225,16 +225,16 @@ function Index() {
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <button className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-cream">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                     </span>
                   </button>
                 </div>
-                <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-background/60">
+                <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">
                   <span>{r.n}</span><span>{r.year}</span>
                 </div>
                 <h3 className="mt-1 font-display text-xl leading-tight tracking-tight">{r.title}</h3>
-                <p className="text-sm text-background/70">{r.artist}</p>
+                <p className="text-sm text-ink/70">{r.artist}</p>
               </article>
             ))}
           </div>
@@ -252,18 +252,18 @@ function Index() {
           <div className="col-span-12 md:col-span-7 md:pl-8">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 03 / Manifiesto</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              Prensamos lo que la radio <span className="text-accent">no toca.</span>
+              Sonidos que la radio <span className="text-accent">no pone.</span>
             </h2>
             <p className="mt-8 max-w-xl text-lg text-foreground/75">
-              Desde 2014 publicamos discos en tirajes cortos, con arte impreso a mano y maestros de corte hechos en analógico. No buscamos hits — buscamos cuerpos que vibren.
+              Desde 2025 organizamos showcases, firmamos artistas emergentes y editamos en formato digital y físico. Tölm es un punto de encuentro para la nueva escena electrónica de Guadalajara y México.
             </p>
 
             <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
               {[
-                ["12", "Años activos"],
-                ["48", "Referencias"],
-                ["19", "Artistas"],
-                ["31", "Países"],
+                ["01", "Año activos"],
+                ["08", "Showcases"],
+                ["14", "Artistas"],
+                ["04", "Ciudades"],
               ].map(([n, l]) => (
                 <div key={l} className="border-t border-foreground/30 pt-3">
                   <dt className="font-display text-4xl text-accent md:text-5xl">{n}</dt>
@@ -304,7 +304,7 @@ function Index() {
                       className={`inline-block border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] ${
                         soldOut
                           ? "border-foreground/30 text-foreground/40 group-hover:border-background/30 group-hover:text-background/40"
-                          : "border-foreground bg-accent text-cream group-hover:bg-cream group-hover:text-foreground group-hover:border-cream"
+                          : "border-accent bg-accent text-ink group-hover:bg-cream group-hover:text-ink group-hover:border-cream"
                       }`}
                     >
                       {s.status}
@@ -318,36 +318,36 @@ function Index() {
       </section>
 
       {/* NEWSLETTER */}
-      <section id="contacto" className="bg-accent text-cream">
+      <section id="contacto" className="bg-accent text-ink">
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
           <div className="col-span-12 md:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-cream/80">— 05 / Boletín</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— 05 / Boletín</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              Primero el vinilo,<br /> después la calle.
+              Entérate antes<br /> que la pista.
             </h2>
-            <p className="mt-6 max-w-md text-cream/90">
-              Suscríbete y recibe las preventas 48 horas antes. Sin spam, sin algoritmo.
+            <p className="mt-6 max-w-md text-ink/80">
+              Suscríbete y recibe line-ups, locaciones secretas y preventas 48 horas antes. Sin spam, sin algoritmo.
             </p>
           </div>
           <form
             onSubmit={(e) => e.preventDefault()}
             className="col-span-12 flex flex-col gap-3 md:col-span-6 md:items-end md:justify-end"
           >
-            <div className="flex w-full border border-cream bg-transparent">
+            <div className="flex w-full border border-ink bg-transparent">
               <input
                 type="email"
                 required
                 placeholder="tu@correo.com"
-                className="flex-1 bg-transparent px-4 py-4 font-mono text-sm text-cream placeholder:text-cream/50 outline-none"
+                className="flex-1 bg-transparent px-4 py-4 font-mono text-sm text-ink placeholder:text-ink/50 outline-none"
               />
               <button
                 type="submit"
-                className="border-l border-cream bg-cream px-6 font-mono text-xs uppercase tracking-[0.22em] text-foreground transition hover:bg-foreground hover:text-cream"
+                className="border-l border-ink bg-ink px-6 font-mono text-xs uppercase tracking-[0.22em] text-accent transition hover:bg-cream hover:text-ink"
               >
                 Entrar
               </button>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cream/70">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/70">
               Al suscribirte aceptas nuestra política de privacidad.
             </p>
           </form>
@@ -355,52 +355,51 @@ function Index() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-foreground text-background">
+      <footer className="bg-cream text-ink">
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
           <div className="col-span-12 md:col-span-5">
             <a href="#top" className="flex items-center gap-3">
-              <span className="inline-block h-3 w-3 rounded-full bg-accent" />
-              <span className="font-display text-2xl tracking-tight">TOLM<span className="text-accent">·</span>RECORDS</span>
+              <img src={logoAsset.url} alt="Tölm Records" className="h-10 w-auto" />
             </a>
-            <p className="mt-6 max-w-sm text-sm text-background/70">
-              Sello discográfico independiente. Calle Mayor 24, Madrid. Hecho con cariño y un par de pre-amps.
+            <p className="mt-6 max-w-sm text-sm text-ink/70">
+              Colectivo y sello de música electrónica. Guadalajara, Jalisco — México. Hecho a mano por la escena, para la escena.
             </p>
           </div>
 
           <div className="col-span-6 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">Sello</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Sello</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
               <li><a href="#artistas" className="hover:text-accent">Artistas</a></li>
-              <li><a href="#lanzamientos" className="hover:text-accent">Catálogo</a></li>
+              <li><a href="#showcases" className="hover:text-accent">Showcases</a></li>
               <li><a href="#agenda" className="hover:text-accent">Agenda</a></li>
             </ul>
           </div>
           <div className="col-span-6 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">Tienda</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Escucha</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
-              <li><a href="#" className="hover:text-accent">Vinilo</a></li>
-              <li><a href="#" className="hover:text-accent">Cassette</a></li>
-              <li><a href="#" className="hover:text-accent">Merch</a></li>
+              <li><a href="#" className="hover:text-accent">Spotify</a></li>
+              <li><a href="#" className="hover:text-accent">SoundCloud</a></li>
+              <li><a href="#" className="hover:text-accent">Bandcamp</a></li>
             </ul>
           </div>
           <div className="col-span-12 md:col-span-3">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">Contacto</h4>
-            <ul className="mt-4 space-y-2 text-sm text-background/80">
-              <li>demos@tolmrecords.com</li>
-              <li>booking@tolmrecords.com</li>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Contacto</h4>
+            <ul className="mt-4 space-y-2 text-sm text-ink/80">
+              <li>demos@tolmrecords.mx</li>
+              <li>booking@tolmrecords.mx</li>
               <li className="flex gap-3 pt-2 font-mono text-xs uppercase tracking-[0.2em]">
                 <a href="#" className="hover:text-accent">IG</a>
-                <a href="#" className="hover:text-accent">BC</a>
+                <a href="#" className="hover:text-accent">TT</a>
                 <a href="#" className="hover:text-accent">SP</a>
-                <a href="#" className="hover:text-accent">YT</a>
+                <a href="#" className="hover:text-accent">SC</a>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-background/15">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
-            <span>© {new Date().getFullYear()} Tolm Records</span>
-            <span>Prensado con amor en EU</span>
+        <div className="border-t border-ink/15">
+          <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
+            <span>© {new Date().getFullYear()} Tölm Records</span>
+            <span>Hecho con cariño en Guadalajara, MX</span>
           </div>
         </div>
       </footer>
