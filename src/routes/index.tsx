@@ -8,14 +8,15 @@ import release1 from "@/assets/release-1.jpg";
 import release2 from "@/assets/release-2.jpg";
 import release3 from "@/assets/release-3.jpg";
 import release4 from "@/assets/release-4.jpg";
+import logoAsset from "@/assets/tolm-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tolm Records — Sello discográfico independiente" },
-      { name: "description", content: "Tolm Records es un sello independiente: artistas, ediciones limitadas en vinilo y noches en vivo." },
-      { property: "og:title", content: "Tolm Records" },
-      { property: "og:description", content: "Sonido crudo. Ediciones limitadas. Noches inolvidables." },
+      { title: "Tölm Records — Colectivo y sello de música electrónica en Guadalajara" },
+      { name: "description", content: "Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Showcases, talento emergente y sonidos de house a techno." },
+      { property: "og:title", content: "Tölm Records" },
+      { property: "og:description", content: "Showcases, talento emergente y sonidos del house al techno desde Guadalajara." },
     ],
   }),
   component: Index,
@@ -23,31 +24,31 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   { label: "Artistas", href: "#artistas" },
-  { label: "Lanzamientos", href: "#lanzamientos" },
+  { label: "Showcases", href: "#showcases" },
   { label: "Agenda", href: "#agenda" },
   { label: "Sello", href: "#sello" },
   { label: "Contacto", href: "#contacto" },
 ];
 
 const ARTISTS = [
-  { name: "KAEL VOSS", genre: "Synth / Post-punk", img: artist1 },
-  { name: "NOVA SAINT", genre: "Soul / Jazz", img: artist2 },
-  { name: "ATL.AS", genre: "Hip-Hop / Beats", img: artist3 },
+  { name: "KAEL VOSS", genre: "Deep House / Melodic", img: artist1 },
+  { name: "NOVA SAINT", genre: "Techno / Hypnotic", img: artist2 },
+  { name: "ATL.AS", genre: "House / Breakbeat", img: artist3 },
 ];
 
 const RELEASES = [
-  { n: "TLM·024", title: "Hollow Machines", artist: "Kael Voss", year: "2026", img: release1 },
-  { n: "TLM·023", title: "Red Pine Moon", artist: "Lior Vance", year: "2026", img: release2 },
-  { n: "TLM·022", title: "Signal / Noise", artist: "ATL.AS", year: "2025", img: release3 },
-  { n: "TLM·021", title: "Pour Over Black", artist: "Nova Saint", year: "2025", img: release4 },
+  { n: "TLM·004", title: "Hollow Machines EP", artist: "Kael Voss", year: "2026", img: release1 },
+  { n: "TLM·003", title: "Red Pine Moon", artist: "Lior Vance", year: "2026", img: release2 },
+  { n: "TLM·002", title: "Signal / Noise", artist: "ATL.AS", year: "2025", img: release3 },
+  { n: "TLM·001", title: "Pour Over Black", artist: "Nova Saint", year: "2025", img: release4 },
 ];
 
 const SHOWS = [
-  { date: "12 · JUL", city: "Madrid", venue: "Sala Apolo Norte", status: "Tickets" },
-  { date: "27 · JUL", city: "Barcelona", venue: "Razzmatazz 3", status: "Tickets" },
-  { date: "09 · AGO", city: "Berlin", venue: "Säule @ Berghain", status: "Pocas" },
-  { date: "23 · AGO", city: "Lisboa", venue: "Lux Frágil", status: "Tickets" },
-  { date: "06 · SEP", city: "CDMX", venue: "Foro Indie Rocks!", status: "Sold out" },
+  { date: "12 · JUL", city: "Guadalajara", venue: "Patio Salesianos · Showcase 004", status: "Tickets" },
+  { date: "27 · JUL", city: "Guadalajara", venue: "Bar Américas · b2b Night", status: "Tickets" },
+  { date: "09 · AGO", city: "CDMX", venue: "Departamento · Tölm invita", status: "Pocas" },
+  { date: "23 · AGO", city: "Monterrey", venue: "Café Iguana · Showcase 005", status: "Tickets" },
+  { date: "06 · SEP", city: "Guadalajara", venue: "Locación secreta · Open Air", status: "Sold out" },
 ];
 
 function Index() {
