@@ -80,11 +80,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Tölm Records — Música electrónica · Guadalajara" },
       { name: "description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
       { name: "author", content: "Tölm Records" },
-      { property: "og:title", content: "Tölm Records" },
-      { property: "og:description", content: "Colectivo y sello de música electrónica desde Guadalajara. Est. 2025." },
+      { property: "og:title", content: "Tölm Records — Música electrónica · Guadalajara" },
+      { property: "og:description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@tolmrecords" },
+      { name: "twitter:title", content: "Tölm Records — Música electrónica · Guadalajara" },
+      { name: "twitter:description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd47ff01-8f22-4d43-be91-609f8d968b59/id-preview-349b3c16--4c6f01da-5019-4d0e-a146-f2b0f75c90cb.lovable.app-1781663185065.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd47ff01-8f22-4d43-be91-609f8d968b59/id-preview-349b3c16--4c6f01da-5019-4d0e-a146-f2b0f75c90cb.lovable.app-1781663185065.png" },
     ],
     links: [
       {
