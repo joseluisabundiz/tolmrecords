@@ -129,21 +129,17 @@ function Index() {
           </div>
 
           <div className="col-span-12 lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-foreground">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-4 border-accent bg-foreground">
               <img
                 src={heroImg}
-                alt="Productor en estudio analógico"
-                width={1600}
-                height={1200}
+                alt="Tölm Records showcase"
+                width={1400}
+                height={900}
                 className="h-full w-full object-cover opacity-90"
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                 <span>HQ · Colonia Americana</span>
                 <span>N 20.67° / W 103.36°</span>
-              </div>
-              {/* mascot sticker */}
-              <div className="absolute -bottom-8 -left-8 hidden h-44 w-44 items-center justify-center rounded-full border-4 border-ink bg-accent shadow-[8px_8px_0_0_var(--ink)] md:flex">
-                <img src={mascotAsset.url} alt="" aria-hidden className="h-28 w-auto brightness-0" />
               </div>
               {/* spinning ring */}
               <div className="absolute -right-12 -top-12 hidden h-40 w-40 animate-spin-slow rounded-full border-2 border-dashed border-accent md:block">
