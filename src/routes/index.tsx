@@ -131,7 +131,7 @@ function Index() {
           <div className="col-span-12 lg:col-span-5">
             <div className="relative aspect-[16/10] w-full overflow-hidden border-4 border-accent bg-foreground">
               <img
-                src={heroImg}
+                src={heroImg.url}
                 alt="Tölm Records showcase"
                 width={1400}
                 height={900}
