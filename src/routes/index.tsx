@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-tolm.jpg.asset.json";
 import vinylImg from "@/assets/vinyl.jpg";
-import artist1 from "@/assets/artist-1.jpg";
-import artist2 from "@/assets/artist-2.jpg";
+import artist1 from "@/assets/tropikos.jpg.asset.json";
+import artist2 from "@/assets/oskr.jpg.asset.json";
 import artist3 from "@/assets/artist-3.jpg";
 import release1 from "@/assets/release-1.jpg";
 import release2 from "@/assets/release-2.jpg";
@@ -34,8 +34,8 @@ const NAV = [
 ];
 
 const ARTISTS = [
-  { name: "TROPIKOS", genre: "Tech House", img: artist1 },
-  { name: "OSKR", genre: "Tech House", img: artist2 },
+  { name: "TROPIKOS", genre: "Tech House", img: artist1.url },
+  { name: "OSKR", genre: "Tech House", img: artist2.url },
   { name: "YAÑEZ", genre: "Tech House", img: artist3 },
 ];
 
