@@ -34,9 +34,9 @@ const NAV = [
 ];
 
 const ARTISTS = [
-  { name: "TROPIKOS", genre: "Tech House", img: artist1.url },
-  { name: "OSKR", genre: "Tech House", img: artist2.url },
-  { name: "YAÑEZ", genre: "Tech House", img: artist3 },
+  { name: "TROPIKOS", genre: "Tech House", img: artist1.url, slug: "tropikos" },
+  { name: "OSKR", genre: "Tech House", img: artist2.url, slug: "oskr" },
+  { name: "YAÑEZ", genre: "Tech House", img: artist3, slug: null as string | null },
 ];
 
 const RELEASES = [
@@ -204,7 +204,8 @@ function Index() {
 
           <div className="grid grid-cols-1 gap-px bg-foreground/15 md:grid-cols-3">
             {ARTISTS.map((a, i) => (
-              <a key={a.name} href="#" className="group relative block bg-background p-6">
+              a.slug ? (
+              <Link key={a.name} to="/artistas/$slug" params={{ slug: a.slug }} className="group relative block bg-background p-6">
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-foreground">
                   <img
                     src={a.img}
@@ -225,7 +226,31 @@ function Index() {
                   </div>
                   <span className="font-mono text-xs text-foreground/60 transition group-hover:text-accent">→</span>
                 </div>
-              </a>
+              </Link>
+              ) : (
+              <div key={a.name} className="group relative block bg-background p-6">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-foreground">
+                  <img
+                    src={a.img}
+                    alt={a.name}
+                    width={800}
+                    height={1000}
+                    loading="lazy"
+                    className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+                    0{i + 1}
+                  </span>
+                </div>
+                <div className="mt-4 flex items-end justify-between">
+                  <div>
+                    <h3 className="font-display text-2xl tracking-tight">{a.name}</h3>
+                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">{a.genre}</p>
+                  </div>
+                  <span className="font-mono text-xs text-foreground/60">—</span>
+                </div>
+              </div>
+              )
             ))}
           </div>
         </div>
