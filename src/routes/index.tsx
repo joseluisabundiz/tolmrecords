@@ -34,9 +34,9 @@ const NAV = [
 ];
 
 const ARTISTS = [
-  { name: "KAEL VOSS", genre: "Deep House / Melodic", img: artist1 },
-  { name: "NOVA SAINT", genre: "Tech House / Groove", img: artist2 },
-  { name: "ATL.AS", genre: "House / Afro House", img: artist3 },
+  { name: "TROPIKOS", genre: "Tech House", img: artist1 },
+  { name: "OSKR", genre: "Tech House", img: artist2 },
+  { name: "YAÑEZ", genre: "Tech House", img: artist3 },
 ];
 
 const RELEASES = [
