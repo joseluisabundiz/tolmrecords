@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-tolm.jpg.asset.json";
 import vinylImg from "@/assets/vinyl.jpg";
 import artist1 from "@/assets/artist-1.jpg";
@@ -98,12 +98,12 @@ function Index() {
               </a>
             ))}
           </nav>
-          <a
-            href="#showcases"
+          <Link
+            to="/tienda"
             className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
           >
-            Próximo Showcase
-          </a>
+            Tienda · Boletos
+          </Link>
         </div>
       </header>
 
