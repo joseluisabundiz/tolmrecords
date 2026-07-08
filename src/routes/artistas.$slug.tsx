@@ -144,7 +144,7 @@ function ArtistPage() {
             </p>
 
             <div className="mt-10 space-y-6 text-base leading-relaxed text-foreground/80 md:text-lg">
-              {artist.bio.map((p, i) => (
+              {artist.bio.map((p: string, i: number) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
