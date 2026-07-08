@@ -34,9 +34,9 @@ const NAV = [
 ];
 
 const ARTISTS = [
-  { name: "KAEL VOSS", genre: "Deep House / Melodic", img: artist1 },
-  { name: "NOVA SAINT", genre: "Tech House / Groove", img: artist2 },
-  { name: "ATL.AS", genre: "House / Afro House", img: artist3 },
+  { name: "TROPIKOS", genre: "Tech House", img: artist1 },
+  { name: "OSKR", genre: "Tech House", img: artist2 },
+  { name: "YAÑEZ", genre: "Tech House", img: artist3 },
 ];
 
 const RELEASES = [
@@ -56,7 +56,22 @@ const SHOWS = [
 
 function Index() {
   return (
-    <main className="grain min-h-screen bg-background text-foreground">
+    <main
+      className="grain min-h-screen bg-background text-foreground"
+      style={{ cursor: `url(${mascotAsset.url}) 16 16, auto` }}
+    >
+      {/* Floating brand mark — top-left corner */}
+      <a
+        href="#top"
+        aria-label="Tölm Records"
+        className="fixed left-4 top-4 z-[70] hidden md:block"
+      >
+        <img
+          src={logoAsset.url}
+          alt="Tölm Records"
+          className="h-16 w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition hover:scale-105"
+        />
+      </a>
       {/* Top utility bar */}
       <div className="border-b border-foreground/15 bg-background">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
