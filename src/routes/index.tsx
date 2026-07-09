@@ -47,11 +47,10 @@ const RELEASES = [
 ];
 
 const SHOWS = [
-  { date: "12 · JUL", city: "Guadalajara", venue: "Patio Salesianos · Showcase 004", status: "Tickets" },
-  { date: "27 · JUL", city: "Guadalajara", venue: "Bar Américas · b2b Night", status: "Tickets" },
-  { date: "09 · AGO", city: "CDMX", venue: "Departamento · Tölm invita", status: "Pocas" },
-  { date: "23 · AGO", city: "Monterrey", venue: "Café Iguana · Showcase 005", status: "Tickets" },
-  { date: "06 · SEP", city: "Guadalajara", venue: "Locación secreta · Open Air", status: "Sold out" },
+  { date: "11 · JUL", city: "Guadalajara", venue: "Tito Club · Showcase 006", status: "Info", href: "https://es.ra.co/events/2486342" },
+  { date: "TBA", city: "Por anunciar", venue: "Showcase 007", status: "Próximamente", href: null as string | null },
+  { date: "TBA", city: "Por anunciar", venue: "Showcase 008", status: "Próximamente", href: null as string | null },
+  { date: "TBA", city: "Por anunciar", venue: "Tölm invita", status: "Próximamente", href: null as string | null },
 ];
 
 function Index() {
@@ -275,25 +274,16 @@ function Index() {
             {RELEASES.map((r) => (
               <article key={r.n} className="group">
                 <div className="relative aspect-square overflow-hidden bg-ink/10">
-                  <img
-                    src={r.img}
-                    alt={`${r.title} — ${r.artist}`}
-                    width={800}
-                    height={800}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <button className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    </span>
-                  </button>
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-ink/5 text-ink/50">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em]">{r.n}</span>
+                    <span className="font-display text-2xl tracking-tight">Próximamente</span>
+                  </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">
-                  <span>{r.n}</span><span>{r.year}</span>
+                  <span>{r.n}</span><span>—</span>
                 </div>
-                <h3 className="mt-1 font-display text-xl leading-tight tracking-tight">{r.title}</h3>
-                <p className="text-sm text-ink/70">{r.artist}</p>
+                <h3 className="mt-1 font-display text-xl leading-tight tracking-tight">Próximamente</h3>
+                <p className="text-sm text-ink/70">Tölm Records</p>
               </article>
             ))}
           </div>
