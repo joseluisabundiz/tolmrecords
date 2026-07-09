@@ -32,9 +32,11 @@ const ARTISTS: Record<string, Artist> = {
     genre: "Tech House",
     img: oskrImg.url,
     bio: [
-      "OSKR es DJ y productor radicado en Guadalajara, con un sonido enfocado en el tech house y el groove de pista. Su selección se mueve entre lo hipnótico y lo percusivo, buscando siempre mantener a la gente en movimiento.",
-      "Forma parte del roster de Tölm Records, donde comparte residencias y showcases junto al resto del colectivo.",
-      "Biografía completa próximamente.",
+      "Oscar Gonzalez a.k.a OSKR es un DJ originario de Guadalajara, Jalisco, cuyo proyecto gira alrededor del tech house, crudo, directo y \"ponchado\" como lo describe él mismo, diseñado para sacudir la pista sin parar. Su sonido se apoya en bajos pesados, grooves marcados y percusiones secas que generan presión constante en la cabina y obligan al cuerpo a moverse. Su propuesta se enfoca en mantener energía constante y una identidad firme en pista, siempre priorizando el impacto directo y la respuesta inmediata del público.",
+      "Desde el arranque de su proyecto, OSKR ha dejado claro que su enfoque no es la música de fondo, sino la energía real de club. Sus sets están construidos para crecer de forma progresiva, mantener tensión y liberar impacto en el momento preciso, cuidando la narrativa musical y la respuesta del público en cada transición.",
+      "En su primer año dentro de la escena, OSKR se ha enfocado en perfeccionar su técnica y su criterio musical, apostando por un sonido contundente, explosivo y dinámico, funcional para horarios clave. Su tech house \"ponchado\" conecta con quienes buscan ritmos firmes, drops sólidos y una experiencia intensa en la pista de baile.",
+      "A medida que su proyecto evoluciona, OSKR continúa desarrollando una identidad cada vez más definida, enfocada en la contundencia del groove y en la construcción de atmósferas que mantienen a la pista en constante movimiento. Su selección musical refleja una curaduría precisa, donde cada track cumple una función específica dentro del viaje sonoro, evitando lo predecible y apostando por mantener frescura sin perder fuerza.",
+      "Su visión se centra en consolidarse como un acto sólido dentro del circuito de club, llevando un sonido que responde a sistemas de audio exigentes y espacios donde la energía es el eje principal. Más que seguir tendencias, OSKR busca construir una línea propia dentro del tech house, reforzando su presencia con sets que destacan por su consistencia, intensidad y conexión directa con el público.",
     ],
   },
 };
