@@ -178,3 +178,18 @@
   @keyframes spin-slow { to { transform: rotate(360deg); } }
   .animate-spin-slow { animation: spin-slow 14s linear infinite; }
 }
+
+@media (pointer: fine) {
+  .has-tolm-cursor,
+  .has-tolm-cursor * {
+    cursor: none !important;
+  }
+}
+.cursor-active {
+  transform-origin: center;
+}
+.cursor-active img {
+  filter: drop-shadow(0 0 14px rgba(46, 220, 120, 0.9));
+  transform: scale(1.25);
+  transition: transform 120ms ease;
+}

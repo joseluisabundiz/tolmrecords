@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroImg from "@/assets/hero-tolm.jpg.asset.json";
-import vinylImg from "@/assets/vinyl.jpg";
+import { useEffect, useRef } from "react";
+import heroImg from "@/assets/hero-cube.jpg.asset.json";
+import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import artist1 from "@/assets/tropikos.jpg.asset.json";
 import artist2 from "@/assets/oskr.jpg.asset.json";
 import artist3 from "@/assets/artist-3.jpg";
@@ -25,14 +26,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [
-  { label: "Artistas", href: "#artistas" },
-  { label: "Showcases", href: "#showcases" },
-  { label: "Agenda", href: "#agenda" },
-  { label: "Sello", href: "#sello" },
-  { label: "Contacto", href: "#contacto" },
-];
-
 const ARTISTS = [
   { name: "TROPIKOS", genre: "Tech House", img: artist1.url, slug: "tropikos" },
   { name: "OSKR", genre: "Tech House", img: artist2.url, slug: "oskr" },
@@ -54,11 +47,69 @@ const SHOWS = [
 ];
 
 function Index() {
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const el = cursorRef.current;
+    if (!el) return;
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let tx = x;
+    let ty = y;
+    let rot = 0;
+    let raf = 0;
+
+    const onMove = (e: MouseEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    };
+    const onDown = () => el.classList.add("cursor-active");
+    const onUp = () => el.classList.remove("cursor-active");
+
+    const tick = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      rot += 1.4;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+
+    document.documentElement.classList.add("has-tolm-cursor");
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("mouseup", onUp);
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      document.documentElement.classList.remove("has-tolm-cursor");
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mouseup", onUp);
+    };
+  }, []);
+
   return (
     <main
       className="grain min-h-screen bg-background text-foreground"
-      style={{ cursor: `url(${mascotAsset.url}) 16 16, auto` }}
     >
+      {/* Custom dynamic cursor */}
+      <div
+        ref={cursorRef}
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-12 w-12 items-center justify-center md:flex"
+        style={{ willChange: "transform" }}
+      >
+        <span className="absolute inset-0 rounded-full bg-accent/25 blur-md" />
+        <img
+          src={mascotAsset.url}
+          alt=""
+          className="relative h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(46,220,120,0.55)]"
+        />
+      </div>
       {/* Floating brand mark — top-left corner */}
       <a
         href="#top"
@@ -91,11 +142,11 @@ function Index() {
             <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto sm:block md:h-12" />
           </a>
           <nav className="hidden gap-8 lg:flex">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">
-                {n.label}
-              </a>
-            ))}
+            <a href="#artistas" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Artistas</a>
+            <Link to="/showcases" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Showcases</Link>
+            <a href="#agenda" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Agenda</a>
+            <a href="#sello" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Sello</a>
+            <a href="#contacto" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Contacto</a>
           </nav>
           <Link
             to="/tienda"
@@ -196,9 +247,9 @@ function Index() {
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 01 / Roster</p>
               <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">Nuestro roster</h2>
             </div>
-            <a href="#" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:block">
-              Ver todos →
-            </a>
+            <Link to="/showcases" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:block">
+              Ver showcases →
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-px bg-foreground/15 md:grid-cols-3">
@@ -294,17 +345,17 @@ function Index() {
       <section id="sello" className="border-b border-foreground/15">
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
           <div className="col-span-12 md:col-span-5">
-            <div className="aspect-square w-full overflow-hidden bg-foreground">
-              <img src={vinylImg} alt="Vinilo encendido" width={1024} height={1024} loading="lazy" className="h-full w-full object-cover" />
+            <div className="aspect-square w-full overflow-hidden bg-foreground border-4 border-accent">
+              <img src={vinylImg.url} alt="Cabina Tölm Records en vivo" width={1024} height={1024} loading="lazy" className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="col-span-12 md:col-span-7 md:pl-8">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 03 / Manifiesto</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              La primera disquera independiente en promover el <span className="text-accent">tech house</span> en México.
+              Uno de los sellos independientes que impulsa el <span className="text-accent">tech house</span> emergente en México.
             </h2>
             <p className="mt-8 max-w-xl text-lg text-foreground/75">
-              Llevamos 01 año activo, 06 showcases, donde se han presentado 25 artistas en 02 ciudades. Tölm es un punto de encuentro para la nueva escena electrónica de Guadalajara y México.
+              Nacimos en Guadalajara para darle un espacio propio al house y al tech house hecho aquí. En apenas <span className="text-accent">01 año activos</span> hemos producido <span className="text-accent">06 showcases</span>, presentado a <span className="text-accent">25 artistas</span> y llevado el sonido del sello a <span className="text-accent">02 ciudades</span>. Somos colectivo, sello y agencia: una casa para la nueva escena electrónica mexicana.
             </p>
 
             <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
@@ -436,7 +487,7 @@ function Index() {
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Sello</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
               <li><a href="#artistas" className="hover:text-accent">Artistas</a></li>
-              <li><a href="#showcases" className="hover:text-accent">Showcases</a></li>
+              <li><Link to="/showcases" className="hover:text-accent">Showcases</Link></li>
               <li><a href="#agenda" className="hover:text-accent">Agenda</a></li>
             </ul>
           </div>
