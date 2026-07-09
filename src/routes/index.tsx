@@ -150,17 +150,11 @@ function Index() {
             <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto sm:block md:h-12" />
           </a>
           <nav className="hidden gap-8 lg:flex">
-            {NAV.map((n) => (
-              n.href.startsWith("#") ? (
-                <a key={n.href} href={n.href} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">
-                  {n.label}
-                </a>
-              ) : (
-                <Link key={n.href} to={n.href} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">
-                  {n.label}
-                </Link>
-              )
-            ))}
+            <a href="#artistas" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Artistas</a>
+            <Link to="/showcases" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Showcases</Link>
+            <a href="#agenda" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Agenda</a>
+            <a href="#sello" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Sello</a>
+            <a href="#contacto" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Contacto</a>
           </nav>
           <Link
             to="/tienda"
