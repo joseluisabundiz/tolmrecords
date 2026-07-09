@@ -26,14 +26,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [
-  { label: "Artistas", href: "#artistas" },
-  { label: "Showcases", href: "/showcases" },
-  { label: "Agenda", href: "#agenda" },
-  { label: "Sello", href: "#sello" },
-  { label: "Contacto", href: "#contacto" },
-];
-
 const ARTISTS = [
   { name: "TROPIKOS", genre: "Tech House", img: artist1.url, slug: "tropikos" },
   { name: "OSKR", genre: "Tech House", img: artist2.url, slug: "oskr" },
@@ -495,7 +487,7 @@ function Index() {
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Sello</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
               <li><a href="#artistas" className="hover:text-accent">Artistas</a></li>
-              <li><a href="#showcases" className="hover:text-accent">Showcases</a></li>
+              <li><Link to="/showcases" className="hover:text-accent">Showcases</Link></li>
               <li><a href="#agenda" className="hover:text-accent">Agenda</a></li>
             </ul>
           </div>
