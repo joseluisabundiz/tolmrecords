@@ -301,18 +301,18 @@ function Index() {
           <div className="col-span-12 md:col-span-7 md:pl-8">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 03 / Manifiesto</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              Sonidos que la radio <span className="text-accent">no pone.</span>
+              La primera disquera independiente en promover el <span className="text-accent">tech house</span> en México.
             </h2>
             <p className="mt-8 max-w-xl text-lg text-foreground/75">
-              Desde 2025 organizamos showcases, firmamos artistas emergentes y editamos en formato digital y físico. Tölm es un punto de encuentro para la nueva escena electrónica de Guadalajara y México.
+              Llevamos 01 año activo, 06 showcases, donde se han presentado 25 artistas en 02 ciudades. Tölm es un punto de encuentro para la nueva escena electrónica de Guadalajara y México.
             </p>
 
             <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
               {[
-                ["01", "Año activos"],
-                ["08", "Showcases"],
-                ["14", "Artistas"],
-                ["04", "Ciudades"],
+                ["01", "Año activo"],
+                ["06", "Showcases"],
+                ["25", "Artistas"],
+                ["02", "Ciudades"],
               ].map(([n, l]) => (
                 <div key={l} className="border-t border-foreground/30 pt-3">
                   <dt className="font-display text-4xl text-accent md:text-5xl">{n}</dt>
