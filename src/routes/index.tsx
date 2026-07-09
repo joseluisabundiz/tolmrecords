@@ -336,7 +336,7 @@ function Index() {
 
           <ul className="divide-y divide-foreground/20 border-y border-foreground/30">
             {SHOWS.map((s) => {
-              const soldOut = s.status === "Sold out";
+              const muted = s.status === "Próximamente";
               return (
                 <li key={s.date + s.city} className="group grid grid-cols-12 items-center gap-4 py-6 transition hover:bg-foreground hover:text-background">
                   <span className="col-span-3 font-display text-2xl tracking-tight md:col-span-2 md:text-3xl pl-2">
@@ -349,15 +349,26 @@ function Index() {
                     {s.venue}
                   </span>
                   <span className="col-span-12 text-right md:col-span-2 pr-2">
-                    <span
-                      className={`inline-block border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] ${
-                        soldOut
-                          ? "border-foreground/30 text-foreground/40 group-hover:border-background/30 group-hover:text-background/40"
-                          : "border-accent bg-accent text-ink group-hover:bg-cream group-hover:text-ink group-hover:border-cream"
-                      }`}
-                    >
-                      {s.status}
-                    </span>
+                    {s.href ? (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block border border-accent bg-accent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition group-hover:bg-cream group-hover:text-ink group-hover:border-cream"
+                      >
+                        {s.status}
+                      </a>
+                    ) : (
+                      <span
+                        className={`inline-block border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] ${
+                          muted
+                            ? "border-foreground/30 text-foreground/40 group-hover:border-background/30 group-hover:text-background/40"
+                            : "border-accent bg-accent text-ink"
+                        }`}
+                      >
+                        {s.status}
+                      </span>
+                    )}
                   </span>
                 </li>
               );
