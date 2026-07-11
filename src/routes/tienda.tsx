@@ -151,12 +151,15 @@ function TiendaPage() {
               className="hidden h-8 w-auto sm:block"
             />
           </Link>
-          <Link
-            to="/"
-            className="border-2 border-black px-3 py-2 text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-primary-foreground"
-          >
-            ← Volver
-          </Link>
+          <div className="flex items-center gap-3">
+            <LangToggle />
+            <Link
+              to="/"
+              className="border-2 border-black px-3 py-2 text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-primary-foreground"
+            >
+              ← Volver
+            </Link>
+          </div>
         </div>
       </header>
 
