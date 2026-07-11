@@ -4,7 +4,7 @@ import heroImg from "@/assets/hero-cube.jpg.asset.json";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import artist1 from "@/assets/tropikos.jpg.asset.json";
 import artist2 from "@/assets/oskr.jpg.asset.json";
-import artist3 from "@/assets/artist-3.jpg";
+import artist3 from "@/assets/yanez.jpg.asset.json";
 import release1 from "@/assets/release-1.jpg";
 import release2 from "@/assets/release-2.jpg";
 import release3 from "@/assets/release-3.jpg";
@@ -13,6 +13,8 @@ import logoAsset from "@/assets/tolm-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import pillAsset from "@/assets/tolm-pill.png.asset.json";
+import cursorMascot from "@/assets/cursor-mascot.png.asset.json";
+import { useI18n, LangToggle } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/")({
 const ARTISTS = [
   { name: "TROPIKOS", genre: "Tech House", img: artist1.url, slug: "tropikos" },
   { name: "OSKR", genre: "Tech House", img: artist2.url, slug: "oskr" },
-  { name: "YAÑEZ", genre: "Tech House", img: artist3, slug: null as string | null },
+  { name: "YAÑEZ", genre: "Tech House", img: artist3.url, slug: "yanez" as string | null },
 ];
 
 const RELEASES = [
@@ -40,13 +42,14 @@ const RELEASES = [
 ];
 
 const SHOWS = [
-  { date: "11 · JUL", city: "Guadalajara", venue: "Tito Club · Showcase 006", status: "Info", href: "https://es.ra.co/events/2486342" },
-  { date: "TBA", city: "Por anunciar", venue: "Showcase 007", status: "Próximamente", href: null as string | null },
-  { date: "TBA", city: "Por anunciar", venue: "Showcase 008", status: "Próximamente", href: null as string | null },
-  { date: "TBA", city: "Por anunciar", venue: "Tölm invita", status: "Próximamente", href: null as string | null },
+  { date: "11 · JUL", cityKey: "gdl", venue: "Tito Club · Showcase 006", status: "info", href: "https://es.ra.co/events/2486342" as string | null },
+  { date: "TBA", cityKey: "tba", venue: "Showcase 007", status: "soon", href: null as string | null },
+  { date: "TBA", cityKey: "tba", venue: "Showcase 008", status: "soon", href: null as string | null },
+  { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
 ];
 
 function Index() {
+  const { t } = useI18n();
   const cursorRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -100,14 +103,23 @@ function Index() {
       <div
         ref={cursorRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-12 w-12 items-center justify-center md:flex"
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-14 w-14 items-center justify-center md:flex"
         style={{ willChange: "transform" }}
       >
         <span className="absolute inset-0 rounded-full bg-accent/25 blur-md" />
-        <img
-          src={mascotAsset.url}
-          alt=""
-          className="relative h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(46,220,120,0.55)]"
+        <span
+          className="cursor-shape relative h-12 w-12 drop-shadow-[0_0_8px_rgba(46,220,120,0.65)]"
+          style={{
+            backgroundColor: "var(--flame)",
+            WebkitMaskImage: `url(${cursorMascot.url})`,
+            maskImage: `url(${cursorMascot.url})`,
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+          }}
         />
       </div>
       {/* Floating brand mark — top-left corner */}
@@ -125,12 +137,15 @@ function Index() {
       {/* Top utility bar */}
       <div className="border-b border-foreground/15 bg-background">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
-          <span>Est. 2025 — Guadalajara, MX</span>
+          <span>{t("top.est")}</span>
           <div className="hidden gap-6 md:flex">
-            <span>House · Tech House · Showcases</span>
-            <span>Colectivo &amp; sello independiente</span>
+            <span>{t("top.tag")}</span>
+            <span>{t("top.collective")}</span>
           </div>
-          <span className="text-accent">● En vivo</span>
+          <div className="flex items-center gap-3">
+            <span className="text-accent">{t("top.live")}</span>
+            <LangToggle />
+          </div>
         </div>
       </div>
 
@@ -142,17 +157,17 @@ function Index() {
             <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto sm:block md:h-12" />
           </a>
           <nav className="hidden gap-8 lg:flex">
-            <a href="#artistas" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Artistas</a>
-            <Link to="/showcases" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Showcases</Link>
-            <a href="#agenda" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Agenda</a>
-            <a href="#sello" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Sello</a>
-            <a href="#contacto" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">Contacto</a>
+            <a href="#artistas" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</a>
+            <Link to="/showcases" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.showcases")}</Link>
+            <a href="#agenda" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.agenda")}</a>
+            <a href="#sello" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.label")}</a>
+            <a href="#contacto" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.contact")}</a>
           </nav>
           <Link
             to="/tienda"
             className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
           >
-            Tienda · Boletos
+            {t("nav.shop")}
           </Link>
         </div>
       </header>
@@ -171,22 +186,20 @@ function Index() {
             <div className="mb-8 flex items-center gap-4">
               <img src={mascotAsset.url} alt="Tölm mascota" className="h-16 w-auto md:h-20" />
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
-                Vol. 005<br />Temporada 2026
+                {t("hero.season")}<br />{t("hero.season2")}
               </p>
             </div>
             <h1 className="font-display text-[14vw] leading-[0.85] tracking-tight md:text-[9vw] lg:text-[8.2rem]">
-              HOUSE.<br />
-              <span className="text-accent">TECH&nbsp;HOUSE.</span><br />
-              DESDE<br />
-              GUADALAJARA.
+              {t("hero.h1a")}<br />
+              <span className="text-accent">{t("hero.h1b")}</span><br />
+              {t("hero.h1c")}<br />
+              {t("hero.h1d")}
             </h1>
             <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <p className="text-base text-foreground/75 md:text-lg">
-                Tölm Records es un colectivo y sello de música electrónica con sede en Guadalajara. Creamos showcases, impulsamos talento emergente y compartimos sonidos de <span className="text-accent">house</span> y <span className="text-accent">tech house</span> con una visión fresca y auténtica.
-              </p>
+              <p className="text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
               <a href="#showcases" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                 <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
-                  Escuchar el sello
+                  {t("hero.cta")}
                 </span>
                 <span className="transition group-hover:translate-x-1 group-hover:text-accent">→</span>
               </a>
@@ -203,14 +216,14 @@ function Index() {
                 className="h-full w-full object-cover opacity-90"
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
-                <span>HQ · Colonia Americana</span>
+                <span>{t("hero.hq")}</span>
                 <span>N 20.67° / W 103.36°</span>
               </div>
               {/* spinning ring */}
               <div className="absolute -right-12 -top-12 hidden h-40 w-40 animate-spin-slow rounded-full border-2 border-dashed border-accent md:block">
                 <div className="flex h-full w-full items-center justify-center">
                   <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
-                    · NUEVO · SHOWCASE 005 · GDL ·
+                    {t("hero.ring")}
                   </span>
                 </div>
               </div>
@@ -244,11 +257,11 @@ function Index() {
         <div className="mx-auto max-w-[1400px] px-6 py-24">
           <div className="mb-12 flex items-end justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 01 / Roster</p>
-              <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">Nuestro roster</h2>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("roster.eyebrow")}</p>
+              <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("roster.title")}</h2>
             </div>
             <Link to="/showcases" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:block">
-              Ver showcases →
+              {t("roster.link")}
             </Link>
           </div>
 
@@ -311,13 +324,13 @@ function Index() {
         <div className="mx-auto max-w-[1400px] px-6 py-24">
           <div className="mb-12 flex items-end justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/60">— 02 / Sello</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/60">{t("rel.eyebrow")}</p>
               <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
-                Últimos <span className="text-accent bg-ink px-2">lanzamientos</span>
+                {t("rel.title1")} <span className="text-accent bg-ink px-2">{t("rel.title2")}</span>
               </h2>
             </div>
             <a href="#" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-ink/70 hover:text-accent md:block">
-              Catálogo completo →
+              {t("rel.catalog")}
             </a>
           </div>
 
@@ -327,13 +340,13 @@ function Index() {
                 <div className="relative aspect-square overflow-hidden bg-ink/10">
                   <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-ink/5 text-ink/50">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em]">{r.n}</span>
-                    <span className="font-display text-2xl tracking-tight">Próximamente</span>
+                    <span className="font-display text-2xl tracking-tight">{t("rel.soon")}</span>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">
                   <span>{r.n}</span><span>—</span>
                 </div>
-                <h3 className="mt-1 font-display text-xl leading-tight tracking-tight">Próximamente</h3>
+                <h3 className="mt-1 font-display text-xl leading-tight tracking-tight">{t("rel.soon")}</h3>
                 <p className="text-sm text-ink/70">Tölm Records</p>
               </article>
             ))}
@@ -350,20 +363,18 @@ function Index() {
             </div>
           </div>
           <div className="col-span-12 md:col-span-7 md:pl-8">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 03 / Manifiesto</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("mani.eyebrow")}</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              Uno de los sellos independientes que impulsa el <span className="text-accent">tech house</span> emergente en México.
+              {t("mani.title")}
             </h2>
-            <p className="mt-8 max-w-xl text-lg text-foreground/75">
-              Nacimos en Guadalajara para darle un espacio propio al house y al tech house hecho aquí. En apenas <span className="text-accent">01 año activos</span> hemos producido <span className="text-accent">06 showcases</span>, presentado a <span className="text-accent">25 artistas</span> y llevado el sonido del sello a <span className="text-accent">02 ciudades</span>. Somos colectivo, sello y agencia: una casa para la nueva escena electrónica mexicana.
-            </p>
+            <p className="mt-8 max-w-xl text-lg text-foreground/75">{t("mani.body")}</p>
 
             <dl className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
               {[
-                ["01", "Año activo"],
-                ["06", "Showcases"],
-                ["25", "Artistas"],
-                ["02", "Ciudades"],
+                ["01", t("mani.year")],
+                ["06", t("mani.showcases")],
+                ["25", t("mani.artists")],
+                ["02", t("mani.cities")],
               ].map(([n, l]) => (
                 <div key={l} className="border-t border-foreground/30 pt-3">
                   <dt className="font-display text-4xl text-accent md:text-5xl">{n}</dt>
@@ -380,21 +391,23 @@ function Index() {
         <div className="mx-auto max-w-[1400px] px-6 py-24">
           <div className="mb-10 flex items-end justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">— 04 / Noches</p>
-              <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">Agenda en vivo</h2>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("ag.eyebrow")}</p>
+              <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("ag.title")}</h2>
             </div>
           </div>
 
           <ul className="divide-y divide-foreground/20 border-y border-foreground/30">
             {SHOWS.map((s) => {
-              const muted = s.status === "Próximamente";
+              const muted = s.status === "soon";
+              const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
+              const statusLabel = s.status === "info" ? t("ag.info") : t("ag.soon");
               return (
-                <li key={s.date + s.city} className="group grid grid-cols-12 items-center gap-4 py-6 transition hover:bg-foreground hover:text-background">
+                <li key={s.date + s.venue} className="group grid grid-cols-12 items-center gap-4 py-6 transition hover:bg-foreground hover:text-background">
                   <span className="col-span-3 font-display text-2xl tracking-tight md:col-span-2 md:text-3xl pl-2">
                     {s.date}
                   </span>
                   <span className="col-span-4 font-display text-2xl tracking-tight md:col-span-3 md:text-3xl">
-                    {s.city}
+                    {cityLabel}
                   </span>
                   <span className="col-span-5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5">
                     {s.venue}
@@ -407,7 +420,7 @@ function Index() {
                         rel="noopener noreferrer"
                         className="inline-block border border-accent bg-accent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition group-hover:bg-cream group-hover:text-ink group-hover:border-cream"
                       >
-                        {s.status}
+                        {statusLabel}
                       </a>
                     ) : (
                       <span
@@ -417,7 +430,7 @@ function Index() {
                             : "border-accent bg-accent text-ink"
                         }`}
                       >
-                        {s.status}
+                        {statusLabel}
                       </span>
                     )}
                   </span>
@@ -438,13 +451,11 @@ function Index() {
         />
         <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
           <div className="col-span-12 md:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— 05 / Boletín</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">{t("nl.eyebrow")}</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-              Entérate antes<br /> que la pista.
+              {t("nl.title")}
             </h2>
-            <p className="mt-6 max-w-md text-ink/80">
-              Suscríbete y recibe line-ups, locaciones secretas y preventas 48 horas antes. Sin spam, sin algoritmo.
-            </p>
+            <p className="mt-6 max-w-md text-ink/80">{t("nl.desc")}</p>
           </div>
           <form
             onSubmit={(e) => e.preventDefault()}
@@ -454,19 +465,17 @@ function Index() {
               <input
                 type="email"
                 required
-                placeholder="tu@correo.com"
+                placeholder={t("nl.email")}
                 className="flex-1 bg-transparent px-4 py-4 font-mono text-sm text-ink placeholder:text-ink/50 outline-none"
               />
               <button
                 type="submit"
                 className="border-l border-ink bg-ink px-6 font-mono text-xs uppercase tracking-[0.22em] text-accent transition hover:bg-cream hover:text-ink"
               >
-                Entrar
+                {t("nl.submit")}
               </button>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/70">
-              Al suscribirte aceptas nuestra política de privacidad.
-            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/70">{t("nl.privacy")}</p>
           </form>
         </div>
       </section>
@@ -478,21 +487,19 @@ function Index() {
             <a href="#top" className="flex items-center gap-3">
               <img src={logoAsset.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
             </a>
-            <p className="mt-6 max-w-sm text-sm text-ink/70">
-              Colectivo y sello de música electrónica. Guadalajara, Jalisco — México. Hecho a mano por la escena, para la escena.
-            </p>
+            <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
           </div>
 
           <div className="col-span-6 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Sello</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.label")}</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
-              <li><a href="#artistas" className="hover:text-accent">Artistas</a></li>
-              <li><Link to="/showcases" className="hover:text-accent">Showcases</Link></li>
-              <li><a href="#agenda" className="hover:text-accent">Agenda</a></li>
+              <li><a href="#artistas" className="hover:text-accent">{t("nav.artists")}</a></li>
+              <li><Link to="/showcases" className="hover:text-accent">{t("nav.showcases")}</Link></li>
+              <li><a href="#agenda" className="hover:text-accent">{t("nav.agenda")}</a></li>
             </ul>
           </div>
           <div className="col-span-6 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Escucha</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.listen")}</h4>
             <ul className="mt-4 space-y-2 font-display text-lg">
               <li><a href="#" className="hover:text-accent">Spotify</a></li>
               <li><a href="#" className="hover:text-accent">SoundCloud</a></li>
@@ -500,7 +507,7 @@ function Index() {
             </ul>
           </div>
           <div className="col-span-12 md:col-span-3">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">Contacto</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.contact")}</h4>
             <ul className="mt-4 space-y-2 text-sm text-ink/80">
               <li>demos@tolmrecords.mx</li>
               <li>booking@tolmrecords.mx</li>
@@ -516,7 +523,7 @@ function Index() {
         <div className="border-t border-ink/15">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
             <span>© {new Date().getFullYear()} Tölm Records</span>
-            <span>Hecho con cariño en Guadalajara, MX</span>
+            <span>{t("ft.madewith")}</span>
           </div>
         </div>
       </footer>

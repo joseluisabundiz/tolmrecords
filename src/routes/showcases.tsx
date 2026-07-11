@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import { LangToggle } from "@/lib/i18n";
 import s001 from "@/assets/showcase-001.jpg.asset.json";
 import s002 from "@/assets/showcase-002.jpg.asset.json";
 import s003 from "@/assets/showcase-003.jpg.asset.json";
@@ -137,12 +138,15 @@ function ShowcasesPage() {
           <Link to="/" className="flex items-center gap-3">
             <img src={logoAsset.url} alt="Tölm Records" className="h-12 w-auto md:h-14" />
           </Link>
-          <Link
-            to="/"
-            className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent"
-          >
-            ← Volver
-          </Link>
+          <div className="flex items-center gap-4">
+            <LangToggle />
+            <Link
+              to="/"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent"
+            >
+              ← Volver
+            </Link>
+          </div>
         </div>
       </header>
 

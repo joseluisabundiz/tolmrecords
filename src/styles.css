@@ -188,7 +188,7 @@
 .cursor-active {
   transform-origin: center;
 }
-.cursor-active img {
+.cursor-active .cursor-shape {
   filter: drop-shadow(0 0 14px rgba(46, 220, 120, 0.9));
   transform: scale(1.25);
   transition: transform 120ms ease;

@@ -9,6 +9,7 @@ import release1 from "@/assets/release-1.jpg";
 import release3 from "@/assets/release-3.jpg";
 import artist1 from "@/assets/artist-1.jpg";
 import { createCheckoutSession } from "@/lib/api/checkout.functions";
+import { LangToggle } from "@/lib/i18n";
 
 const SearchSchema = z.object({
   status: z.enum(["success", "cancel"]).optional(),
@@ -151,12 +152,15 @@ function TiendaPage() {
               className="hidden h-8 w-auto sm:block"
             />
           </Link>
-          <Link
-            to="/"
-            className="border-2 border-black px-3 py-2 text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-primary-foreground"
-          >
-            ← Volver
-          </Link>
+          <div className="flex items-center gap-3">
+            <LangToggle />
+            <Link
+              to="/"
+              className="border-2 border-black px-3 py-2 text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-primary-foreground"
+            >
+              ← Volver
+            </Link>
+          </div>
         </div>
       </header>
 
