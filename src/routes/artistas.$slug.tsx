@@ -269,7 +269,7 @@ function ArtistPage() {
               {t("art.gallery")}
             </p>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {artist.gallery.map((src, i) => (
+              {artist.gallery.map((src: string, i: number) => (
                 <div key={i} className="aspect-[3/4] w-full overflow-hidden border-2 border-accent/60 bg-foreground">
                   <img src={src} alt={`${artist.name} — ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
                 </div>
