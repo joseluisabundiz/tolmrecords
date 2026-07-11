@@ -9,6 +9,7 @@ import release1 from "@/assets/release-1.jpg";
 import release3 from "@/assets/release-3.jpg";
 import artist1 from "@/assets/artist-1.jpg";
 import { createCheckoutSession } from "@/lib/api/checkout.functions";
+import { LangToggle } from "@/lib/i18n";
 
 const SearchSchema = z.object({
   status: z.enum(["success", "cancel"]).optional(),
