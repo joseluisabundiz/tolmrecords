@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as ShowcasesRouteImport } from './routes/showcases'
+import { Route as RosterRouteImport } from './routes/roster'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtistasSlugRouteImport } from './routes/artistas.$slug'
 
@@ -22,6 +23,11 @@ const TiendaRoute = TiendaRouteImport.update({
 const ShowcasesRoute = ShowcasesRouteImport.update({
   id: '/showcases',
   path: '/showcases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RosterRoute = RosterRouteImport.update({
+  id: '/roster',
+  path: '/roster',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -37,12 +43,14 @@ const ArtistasSlugRoute = ArtistasSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/showcases' | '/tienda' | '/artistas/$slug'
+  fullPaths: '/' | '/roster' | '/showcases' | '/tienda' | '/artistas/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/showcases' | '/tienda' | '/artistas/$slug'
-  id: '__root__' | '/' | '/showcases' | '/tienda' | '/artistas/$slug'
+  to: '/' | '/roster' | '/showcases' | '/tienda' | '/artistas/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/roster'
+    | '/showcases'
+    | '/tienda'
+    | '/artistas/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RosterRoute: typeof RosterRoute
   ShowcasesRoute: typeof ShowcasesRoute
   TiendaRoute: typeof TiendaRoute
   ArtistasSlugRoute: typeof ArtistasSlugRoute
@@ -85,6 +101,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShowcasesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roster': {
+      id: '/roster'
+      path: '/roster'
+      fullPath: '/roster'
+      preLoaderRoute: typeof RosterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RosterRoute: RosterRoute,
   ShowcasesRoute: ShowcasesRoute,
   TiendaRoute: TiendaRoute,
   ArtistasSlugRoute: ArtistasSlugRoute,
