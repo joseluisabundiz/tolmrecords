@@ -123,7 +123,7 @@ function ArtistPage() {
             </div>
 
             <div className="mt-10 space-y-6 text-base leading-relaxed text-foreground/80 md:text-lg">
-              {bio.map((p, i) => <p key={i}>{p}</p>)}
+              {bio.map((p: string, i: number) => <p key={i}>{p}</p>)}
             </div>
 
             <div className="mt-12 flex flex-wrap gap-3">
