@@ -1,12 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/tolm-logo.png.asset.json";
-import { LangToggle } from "@/lib/i18n";
+import introMascot from "@/assets/intro-mascot.png.asset.json";
+import { LangToggle, useI18n } from "@/lib/i18n";
+import { Lightbox } from "@/components/Lightbox";
 import s001 from "@/assets/showcase-001.jpg.asset.json";
 import s002 from "@/assets/showcase-002.jpg.asset.json";
 import s003 from "@/assets/showcase-003.jpg.asset.json";
 import s004 from "@/assets/showcase-004.jpg.asset.json";
 import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
+import opening1 from "@/assets/opening-1.jpg.asset.json";
+import opening2 from "@/assets/opening-2.jpg.asset.json";
+import opening3 from "@/assets/opening-3.jpg.asset.json";
+import cube from "@/assets/hero-cube.jpg.asset.json";
+import liveDj from "@/assets/live-dj.jpg.asset.json";
+import { useState } from "react";
 
 type Showcase = {
   n: string;
@@ -16,7 +24,8 @@ type Showcase = {
   date: string;
   img: string;
   lineup: string[];
-  description: string;
+  description: { es: string; en: string };
+  gallery?: string[];
 };
 
 const SHOWCASES: Showcase[] = [
@@ -28,8 +37,11 @@ const SHOWCASES: Showcase[] = [
     date: "05 · SEP · 2025",
     img: s001.url,
     lineup: ["Bruno Montaño", "The Kazilics", "Tropikos", "Tornero"],
-    description:
-      "La noche que encendió a Tölm Records. Nuestro primer showcase — la apertura oficial del sello — reunió a la comunidad en Fauno Bar Coctelería para trazar el punto de partida: house y tech house con groove, palmeras y actitud. Un cierre abierto hasta cierre que marcó el tono de todo lo que vendría.",
+    description: {
+      es: "La noche que encendió a Tölm Records. Nuestro primer showcase — la apertura oficial del sello — reunió a la comunidad en Fauno Bar Coctelería para trazar el punto de partida: house y tech house con groove, palmeras y actitud.",
+      en: "The night that lit Tölm Records. Our first showcase — the label's official opening — gathered the community at Fauno Bar Coctelería to set the starting point: house and tech house with groove, palms and attitude.",
+    },
+    gallery: [opening1.url, opening2.url, opening3.url, cube.url, liveDj.url],
   },
   {
     n: "002",
@@ -39,8 +51,10 @@ const SHOWCASES: Showcase[] = [
     date: "13 · SEP · 2025",
     img: s002.url,
     lineup: ["Katal", "Oscar K", "Tropikos", "Redhead"],
-    description:
-      "El segundo capítulo del sello aterrizó en Tito Club. Una noche cargada de percusiones, low-end contundente y selecciones que empujaron a la pista sin descanso. La primera colaboración con la casa que se convertiría en aliada del proyecto.",
+    description: {
+      es: "El segundo capítulo del sello aterrizó en Tito Club. Una noche cargada de percusiones, low-end contundente y selecciones que empujaron a la pista sin descanso.",
+      en: "The label's second chapter landed at Tito Club. A night loaded with percussion, punchy low-end and selections that pushed the floor nonstop.",
+    },
   },
   {
     n: "003",
@@ -56,8 +70,10 @@ const SHOWCASES: Showcase[] = [
       "Sr. Gallo",
       "Guille Sagrado",
     ],
-    description:
-      "Tölm Records & Aferravers presentaron un ritual al aire libre en Los Gallos Garden: un viaje espiritual a través del sonido, el ritmo y la conexión. Grooves, energía tribal y vibraciones de afro house honrando la vida y a los espíritus ancestrales que guían la pista.",
+    description: {
+      es: "Tölm Records & Aferravers presentaron un ritual al aire libre en Los Gallos Garden: un viaje espiritual a través del sonido, el ritmo y la conexión.",
+      en: "Tölm Records & Aferravers presented an open-air ritual at Los Gallos Garden: a spiritual journey through sound, rhythm and connection.",
+    },
   },
   {
     n: "004",
@@ -67,8 +83,10 @@ const SHOWCASES: Showcase[] = [
     date: "27 · MAR · 2026",
     img: s004.url,
     lineup: ["Tropikos", "Oskr", "The Kazilics"],
-    description:
-      "Takeover total en El Rey Mezcalería. Una noche donde el sello tomó las tornas de principio a fin, con residentes al frente y una selección afilada para una pista intensa y comprometida con el groove.",
+    description: {
+      es: "Takeover total en El Rey Mezcalería. Una noche donde el sello tomó las tornas de principio a fin, con residentes al frente y una selección afilada.",
+      en: "Total takeover at El Rey Mezcalería. A night where the label took the reins from start to finish, with residents up front and a sharp selection.",
+    },
   },
   {
     n: "005",
@@ -85,8 +103,10 @@ const SHOWCASES: Showcase[] = [
       "Yañez",
       "Vargas",
     ],
-    description:
-      "El quinto capítulo llegó a NØVA con el line-up más amplio hasta la fecha. Seis artistas del roster y aliados del sello marcando el paso de una escena que crece con cada showcase.",
+    description: {
+      es: "El quinto capítulo llegó a NØVA con el line-up más amplio hasta la fecha. Seis artistas del roster y aliados del sello marcando el paso de una escena que crece con cada showcase.",
+      en: "The fifth chapter landed at NØVA with the widest line-up to date. Six artists from the roster and label allies setting the pace of a scene that grows with each showcase.",
+    },
   },
   {
     n: "006",
@@ -103,8 +123,10 @@ const SHOWCASES: Showcase[] = [
       "Tropikos",
       "Yañez",
     ],
-    description:
-      "Regresamos a Tito Club para el sexto showcase: Bruja de Mentira. De 9 PM a 3 AM, seis artistas del universo Tölm dándole al tech house con actitud, dirección y muchísima cera para la pista.",
+    description: {
+      es: "Regresamos a Tito Club para el sexto showcase: Bruja de Mentira. De 9 PM a 3 AM, seis artistas del universo Tölm dándole al tech house con actitud.",
+      en: "Back at Tito Club for the sixth showcase: Bruja de Mentira. From 9 PM to 3 AM, six artists from the Tölm universe delivering tech house with attitude.",
+    },
   },
 ];
 
@@ -131,20 +153,39 @@ export const Route = createFileRoute("/showcases")({
 });
 
 function ShowcasesPage() {
+  const { t, lang } = useI18n();
+  const [openGallery, setOpenGallery] = useState<string | null>(null);
   return (
     <main className="grain min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Tölm Records" className="h-12 w-auto md:h-14" />
+            <span
+              className="inline-block h-10 w-10"
+              style={{
+                backgroundColor: "var(--flame)",
+                WebkitMaskImage: `url(${introMascot.url})`,
+                maskImage: `url(${introMascot.url})`,
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+              }}
+            />
+            <img src={logoAsset.url} alt="Tölm Records" className="h-10 w-auto md:h-12" />
           </Link>
           <div className="flex items-center gap-4">
             <LangToggle />
+            <Link to="/roster" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:inline">
+              {t("nav.roster")}
+            </Link>
             <Link
               to="/"
               className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent"
             >
-              ← Volver
+              {t("nav.back")}
             </Link>
           </div>
         </div>
@@ -153,14 +194,13 @@ function ShowcasesPage() {
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
-            — Archivo
+            {t("sc.archive")}
           </p>
           <h1 className="mt-3 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">
-            Nuestros <span className="text-accent">showcases</span>
+            {t("sc.title1")} <span className="text-accent">{t("sc.title2")}</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base text-foreground/75 md:text-lg">
-            Cada noche que ha construido a Tölm Records. Line-ups, venues y la
-            memoria de una escena que crece con cada capítulo.
+            {t("sc.desc")}
           </p>
         </div>
       </section>
@@ -200,12 +240,12 @@ function ShowcasesPage() {
                   {s.venue}
                 </p>
                 <p className="mt-6 max-w-xl text-base text-foreground/80 md:text-lg">
-                  {s.description}
+                  {s.description[lang]}
                 </p>
 
                 <div className="mt-8">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
-                    Line-up
+                    {t("sc.lineup")}
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {s.lineup.map((name) => (
@@ -218,6 +258,19 @@ function ShowcasesPage() {
                     ))}
                   </ul>
                 </div>
+
+                {s.gallery && s.gallery.length > 0 && (
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => setOpenGallery(s.n)}
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-accent transition hover:bg-accent hover:text-ink"
+                    >
+                      {t("sc.gallery")} · {s.gallery.length}
+                      <span>→</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -227,25 +280,46 @@ function ShowcasesPage() {
       <section className="bg-accent text-ink">
         <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 px-6 py-16 md:flex-row md:items-center">
           <h2 className="font-display text-4xl leading-tight tracking-tight md:text-6xl">
-            ¿Vienes al siguiente?
+            {t("sc.cta.next")}
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link
-              to="/tienda"
+            <a
+              href="mailto:mailto@tolmrecords.com"
               className="rounded-full border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:bg-transparent hover:text-ink"
             >
-              Tienda · Boletos
-            </Link>
+              {t("nav.contact")}
+            </a>
             <Link
               to="/"
               hash="agenda"
               className="rounded-full border-2 border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-ink transition hover:bg-ink hover:text-accent"
             >
-              Ver agenda
+              {t("art.agendaCta")}
             </Link>
           </div>
         </div>
       </section>
+
+      {openGallery && (() => {
+        const s = SHOWCASES.find((x) => x.n === openGallery);
+        if (!s?.gallery) return null;
+        return (
+          <div className="fixed inset-0 z-[150] bg-ink/95 backdrop-blur overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => setOpenGallery(null)}
+              className="fixed right-4 top-4 z-10 h-10 w-10 border border-accent text-accent hover:bg-accent hover:text-ink"
+            >✕</button>
+            <div className="mx-auto max-w-[1400px] px-6 py-16">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">Showcase {s.n} · {s.title}</p>
+              <h3 className="mt-3 font-display text-4xl tracking-tight text-cream md:text-6xl">{t("sc.gallery")}</h3>
+              <div className="mt-10">
+                <Lightbox images={s.gallery} alt={s.title} className="grid grid-cols-2 gap-4 md:grid-cols-3" />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </main>
   );
 }
