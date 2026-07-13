@@ -97,11 +97,11 @@ function Index() {
           className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-20 w-20 items-center justify-center md:flex"
           style={{ willChange: "transform" }}
         >
-          <span className="absolute inset-0 rounded-full bg-accent/25 blur-lg" />
+          <span className="absolute inset-0 rounded-full bg-black/40 blur-lg" />
           <span
-            className="cursor-shape relative h-16 w-16 drop-shadow-[0_0_12px_rgba(46,220,120,0.7)]"
+            className="cursor-shape relative h-16 w-16 drop-shadow-[0_0_10px_rgba(0,0,0,0.9)]"
             style={{
-              backgroundColor: "var(--flame)",
+              backgroundColor: "#000",
               WebkitMaskImage: `url(${introMascot.url})`,
               maskImage: `url(${introMascot.url})`,
               WebkitMaskRepeat: "no-repeat",
