@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { LangToggle, useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
@@ -284,7 +284,7 @@ function ShowcasesPage() {
           </h2>
           <div className="flex flex-wrap gap-3">
             <a
-              href="mailto:mailto@tolmrecords.com"
+              href="mailto:demos@tolmrecords.com"
               className="rounded-full border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:bg-transparent hover:text-ink"
             >
               {t("nav.contact")}

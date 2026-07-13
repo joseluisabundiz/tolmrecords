@@ -118,6 +118,60 @@ export const T: Dict = {
   "ft.listen": { es: "Escucha", en: "Listen" },
   "ft.contact": { es: "Contacto", en: "Contact" },
   "ft.madewith": { es: "Hecho con cariño en Guadalajara, MX", en: "Made with love in Guadalajara, MX" },
+  "ft.powered": { es: "POWERED BY: TÖLM RECORDS", en: "POWERED BY: TÖLM RECORDS" },
+  "ft.rights": { es: "Todos los derechos reservados", en: "All rights reserved" },
+  "ft.privacy": { es: "Aviso de Privacidad", en: "Privacy Notice" },
+  // contact
+  "contact.title": { es: "Bookings & demos.", en: "Bookings & demos." },
+  "contact.desc": {
+    es: "Escríbenos para bookings, demos y colaboraciones. Síguenos en nuestras redes.",
+    en: "Write us for bookings, demos and collaborations. Follow us on our socials.",
+  },
+  // showcases callout
+  "sc.watch.eyebrow": { es: "— Archivo en vivo", en: "— Live archive" },
+  "sc.watch.title": { es: "Mira nuestros showcases", en: "Watch our showcases" },
+  "sc.watch.desc": {
+    es: "Cada noche que hemos construido. Line-ups, venues y galería de todos los capítulos.",
+    en: "Every night we have built. Line-ups, venues and gallery of all the chapters.",
+  },
+  "sc.watch.cta": { es: "Ver todos los showcases →", en: "See all showcases →" },
+  // privacy
+  "pr.title": { es: "Aviso de Privacidad", en: "Privacy Notice" },
+  "pr.intro": {
+    es: "Tölm Records, con domicilio en Guadalajara, Jalisco, México, es responsable del uso y protección de sus datos personales, y al respecto le informamos lo siguiente:",
+    en: "Tölm Records, based in Guadalajara, Jalisco, Mexico, is responsible for the use and protection of your personal data. We inform you of the following:",
+  },
+  "pr.s1.t": { es: "Datos personales que recabamos", en: "Personal data we collect" },
+  "pr.s1.b": {
+    es: "Podemos recabar los siguientes datos personales: nombre, correo electrónico, información de contacto y material musical enviado (en caso de demos).",
+    en: "We may collect the following personal data: name, email, contact information and submitted music material (for demos).",
+  },
+  "pr.s2.t": { es: "Finalidad del tratamiento", en: "Purpose of processing" },
+  "pr.s2.b": {
+    es: "Los datos personales que recabamos serán utilizados para: evaluación de demos musicales, contacto para bookings o colaboraciones, comunicación relacionada con nuestros servicios y eventos, y atención a solicitudes o mensajes.",
+    en: "The personal data collected will be used for: evaluation of music demos, contact for bookings or collaborations, communication regarding our services and events, and handling requests or messages.",
+  },
+  "pr.s3.t": { es: "Uso de la información", en: "Use of information" },
+  "pr.s3.b": {
+    es: "Sus datos no serán compartidos con terceros sin su consentimiento, salvo cuando sea necesario para cumplir obligaciones legales.",
+    en: "Your data will not be shared with third parties without your consent, except when required to comply with legal obligations.",
+  },
+  "pr.s4.t": { es: "Protección de datos", en: "Data protection" },
+  "pr.s4.b": {
+    es: "Tölm Records implementa medidas de seguridad administrativas, técnicas y físicas para proteger sus datos personales contra daño, pérdida o uso no autorizado.",
+    en: "Tölm Records implements administrative, technical and physical security measures to protect your personal data against damage, loss or unauthorized use.",
+  },
+  "pr.s5.t": { es: "Derechos ARCO", en: "ARCO rights" },
+  "pr.s5.b": {
+    es: "Usted tiene derecho a: acceder a sus datos personales, rectificarlos, cancelarlos u oponerse a su uso. Para ejercer estos derechos, escriba a demos@tolmrecords.com.",
+    en: "You have the right to: access your personal data, rectify it, cancel it or object to its use. To exercise these rights, write to demos@tolmrecords.com.",
+  },
+  "pr.s6.t": { es: "Cambios al aviso de privacidad", en: "Changes to this notice" },
+  "pr.s6.b": {
+    es: "Nos reservamos el derecho de modificar este aviso en cualquier momento. Las modificaciones estarán disponibles en nuestro sitio web.",
+    en: "We reserve the right to modify this notice at any time. Modifications will be available on our website.",
+  },
+  "pr.updated": { es: "Última actualización: 2026", en: "Last updated: 2026" },
   // artist page
   "art.eyebrow": { es: "— Artista", en: "— Artist" },
   "art.rosterTag": { es: "Roster · Tölm", en: "Roster · Tölm" },

@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import heroImg from "@/assets/hero-cube.jpg.asset.json";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
-import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
-import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
+import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
+import manifesto2 from "@/assets/manifesto-2.jpg.asset.json";
+import manifesto3 from "@/assets/manifesto-3.jpg.asset.json";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
@@ -36,7 +39,7 @@ const LABEL_SOCIALS = {
   instagram: "https://www.instagram.com/tolmrecords/",
   youtube: "https://www.youtube.com/@T%C3%B6lmRecords",
   ra: "https://es.ra.co/labels/27454",
-  email: "mailto@tolmrecords.com",
+  email: "demos@tolmrecords.com",
 };
 
 function Index() {
@@ -94,11 +97,11 @@ function Index() {
           className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-20 w-20 items-center justify-center md:flex"
           style={{ willChange: "transform" }}
         >
-          <span className="absolute inset-0 rounded-full bg-accent/25 blur-lg" />
+          <span className="absolute inset-0 rounded-full bg-black/40 blur-lg" />
           <span
-            className="cursor-shape relative h-16 w-16 drop-shadow-[0_0_12px_rgba(46,220,120,0.7)]"
+            className="cursor-shape relative h-16 w-16 drop-shadow-[0_0_10px_rgba(0,0,0,0.9)]"
             style={{
-              backgroundColor: "var(--flame)",
+              backgroundColor: "#000",
               WebkitMaskImage: `url(${introMascot.url})`,
               maskImage: `url(${introMascot.url})`,
               WebkitMaskRepeat: "no-repeat",
@@ -129,26 +132,8 @@ function Index() {
         {/* Nav — three logos aligned */}
         <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-            <a href="#top" className="flex items-center gap-4">
-              {/* 1: main mascot (new intro image) */}
-              <span
-                className="inline-block h-12 w-12 md:h-14 md:w-14"
-                style={{
-                  backgroundColor: "var(--flame)",
-                  WebkitMaskImage: `url(${introMascot.url})`,
-                  maskImage: `url(${introMascot.url})`,
-                  WebkitMaskRepeat: "no-repeat",
-                  maskRepeat: "no-repeat",
-                  WebkitMaskPosition: "center",
-                  maskPosition: "center",
-                  WebkitMaskSize: "contain",
-                  maskSize: "contain",
-                }}
-              />
-              {/* 2: existing mascot */}
-              <img src={mascotAsset.url} alt="" aria-hidden className="hidden h-12 w-auto sm:block md:h-14" />
-              {/* 3: wordmark */}
-              <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto md:block md:h-12" />
+            <a href="#top" className="flex items-center gap-3">
+              <img src={mainLogo.url} alt="Tölm Records" className="h-12 w-auto md:h-16" />
             </a>
             <nav className="hidden gap-8 lg:flex">
               <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
@@ -169,11 +154,12 @@ function Index() {
         {/* HERO */}
         <section id="top" className="relative overflow-hidden border-b border-foreground/15">
           <img
-            src={mascotAsset.url}
+            src={bgHero.url}
             alt=""
             aria-hidden
-            className="pointer-events-none absolute -right-20 -top-10 hidden h-[680px] w-auto opacity-[0.08] lg:block"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-[0.14] lg:block"
           />
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/75 via-background/85 to-background lg:block" />
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-10 md:pt-16">
             <div className="col-span-12 lg:col-span-7">
               <div className="mb-8 flex items-center gap-4">
@@ -182,15 +168,14 @@ function Index() {
                   {t("hero.season")}<br />{t("hero.season2")}
                 </p>
               </div>
-              <h1 className="font-display text-[14vw] leading-[0.85] tracking-tight md:text-[9vw] lg:text-[8.2rem]">
-                {t("hero.h1a")}<br />
-                <span className="text-accent">{t("hero.h1b")}</span><br />
-                {t("hero.h1c")}<br />
-                {t("hero.h1d")}
+              <h1 className="font-display text-[12vw] leading-[0.85] tracking-tight md:text-[8.5vw] lg:text-[7.2rem]">
+                TÖLM RECORDS<br />
+                <span className="text-accent">HOUSE / TECH HOUSE</span><br />
+                {t("hero.h1c")} {t("hero.h1d")}
               </h1>
               <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
-                <a href="#showcases" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+                <a href="#showcases-callout" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                   <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
                     {t("hero.cta")}
                   </span>
@@ -200,8 +185,16 @@ function Index() {
             </div>
 
             <div className="col-span-12 lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-4 border-accent bg-foreground">
-                <img src={heroImg.url} alt="Tölm Records showcase" className="h-full w-full object-cover opacity-90" />
+              <div className="relative aspect-[9/12] w-full overflow-hidden border-4 border-accent bg-foreground md:aspect-[16/10] lg:aspect-[9/12]">
+                <video
+                  src={heroVideo.url}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   <span>{t("hero.hq")}</span>
                   <span>N 20.67° / W 103.36°</span>
@@ -319,8 +312,21 @@ function Index() {
         <section id="nosotros" className="border-b border-foreground/15">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-5">
-              <div className="aspect-square w-full overflow-hidden bg-foreground border-4 border-accent">
-                <img src={vinylImg.url} alt="Cabina Tölm Records en vivo" loading="lazy" className="h-full w-full object-cover" />
+              <div className="sticky top-24 flex flex-col gap-4">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-foreground border-4 border-accent">
+                  <img src={manifesto1.url} alt="Showcase Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
+                    <img src={manifesto2.url} alt="DJs en cabina Tölm" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                  <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
+                    <img src={manifesto3.url} alt="Pista de baile Tölm" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                </div>
+                <div className="hidden aspect-[16/9] overflow-hidden bg-foreground border border-accent/40 md:block">
+                  <img src={vinylImg.url} alt="Cabina Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                </div>
               </div>
             </div>
             <div className="col-span-12 md:col-span-7 md:pl-8">
@@ -434,10 +440,10 @@ function Index() {
           <img src={mascotAsset.url} alt="" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block" />
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— {t("nav.contact")}</p>
-              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">Bookings & demos.</h2>
-              <p className="mt-6 max-w-md text-ink/80">Escríbenos para bookings, demos y colaboraciones. Síguenos en nuestras redes.</p>
-              <a href={`mailto:${LABEL_SOCIALS.email}`} className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm hover:text-cream">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink">— {t("nav.contact")}</p>
+              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight text-ink md:text-7xl">{t("contact.title")}</h2>
+              <p className="mt-6 max-w-md text-ink">{t("contact.desc")}</p>
+              <a href={`mailto:${LABEL_SOCIALS.email}`} className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm text-ink hover:opacity-70">
                 {LABEL_SOCIALS.email}
               </a>
             </div>
@@ -449,12 +455,44 @@ function Index() {
           </div>
         </section>
 
+        {/* SHOWCASES CALLOUT */}
+        <section id="showcases-callout" className="relative overflow-hidden border-b border-foreground/15 bg-background">
+          <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
+            <div className="col-span-12 md:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("sc.watch.eyebrow")}</p>
+              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
+                {t("sc.watch.title")}
+              </h2>
+              <p className="mt-6 max-w-lg text-foreground/80 md:text-lg">{t("sc.watch.desc")}</p>
+              <Link to="/showcases" className="mt-8 inline-flex items-center gap-3 border-b-2 border-accent pb-1 font-mono text-xs uppercase tracking-[0.22em] text-accent hover:opacity-80">
+                {t("sc.watch.cta")}
+              </Link>
+            </div>
+            <div className="col-span-12 md:col-span-6">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="aspect-square overflow-hidden border border-accent/40">
+                  <img src={manifesto1.url} alt="Showcase 1" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
+                  <img src={manifesto3.url} alt="Showcase 2" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40">
+                  <img src={manifesto2.url} alt="Showcase 3" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
+                  <img src={vinylImg.url} alt="Showcase 4" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FOOTER */}
         <footer className="bg-cream text-ink">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <img src={logoAsset.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
+                <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
@@ -489,9 +527,12 @@ function Index() {
             </div>
           </div>
           <div className="border-t border-ink/15">
-            <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
-              <span>© {new Date().getFullYear()} Tölm Records</span>
-              <span>{t("ft.madewith")}</span>
+            <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70 md:flex-row md:items-center">
+              <span>© {new Date().getFullYear()} Tölm Records — {t("ft.rights")}</span>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link to="/aviso-privacidad" className="hover:text-accent">{t("ft.privacy")}</Link>
+                <span className="text-ink">{t("ft.powered")}</span>
+              </div>
             </div>
           </div>
         </footer>

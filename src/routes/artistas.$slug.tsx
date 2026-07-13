@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTIST_MAP } from "@/lib/artists";
@@ -128,7 +128,7 @@ function ArtistPage() {
 
             <div className="mt-12 flex flex-wrap gap-3">
               <a
-                href="mailto:mailto@tolmrecords.com"
+                href="mailto:demos@tolmrecords.com"
                 className="rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
               >
                 {t("art.contactCta")}

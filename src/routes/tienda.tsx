@@ -2,7 +2,7 @@ import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 
-import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import release1 from "@/assets/release-1.jpg";
