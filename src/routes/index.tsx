@@ -132,26 +132,8 @@ function Index() {
         {/* Nav — three logos aligned */}
         <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-            <a href="#top" className="flex items-center gap-4">
-              {/* 1: main mascot (new intro image) */}
-              <span
-                className="inline-block h-12 w-12 md:h-14 md:w-14"
-                style={{
-                  backgroundColor: "var(--flame)",
-                  WebkitMaskImage: `url(${introMascot.url})`,
-                  maskImage: `url(${introMascot.url})`,
-                  WebkitMaskRepeat: "no-repeat",
-                  maskRepeat: "no-repeat",
-                  WebkitMaskPosition: "center",
-                  maskPosition: "center",
-                  WebkitMaskSize: "contain",
-                  maskSize: "contain",
-                }}
-              />
-              {/* 2: existing mascot */}
-              <img src={mascotAsset.url} alt="" aria-hidden className="hidden h-12 w-auto sm:block md:h-14" />
-              {/* 3: wordmark */}
-              <img src={wordmarkGreenAsset.url} alt="Tölm Records" className="hidden h-10 w-auto md:block md:h-12" />
+            <a href="#top" className="flex items-center gap-3">
+              <img src={mainLogo.url} alt="Tölm Records" className="h-12 w-auto md:h-16" />
             </a>
             <nav className="hidden gap-8 lg:flex">
               <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
