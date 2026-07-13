@@ -440,10 +440,10 @@ function Index() {
           <img src={mascotAsset.url} alt="" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block" />
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/70">— {t("nav.contact")}</p>
-              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">Bookings & demos.</h2>
-              <p className="mt-6 max-w-md text-ink/80">Escríbenos para bookings, demos y colaboraciones. Síguenos en nuestras redes.</p>
-              <a href={`mailto:${LABEL_SOCIALS.email}`} className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm hover:text-cream">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink">— {t("nav.contact")}</p>
+              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight text-ink md:text-7xl">{t("contact.title")}</h2>
+              <p className="mt-6 max-w-md text-ink">{t("contact.desc")}</p>
+              <a href={`mailto:${LABEL_SOCIALS.email}`} className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm text-ink hover:opacity-70">
                 {LABEL_SOCIALS.email}
               </a>
             </div>
@@ -455,12 +455,44 @@ function Index() {
           </div>
         </section>
 
+        {/* SHOWCASES CALLOUT */}
+        <section id="showcases-callout" className="relative overflow-hidden border-b border-foreground/15 bg-background">
+          <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
+            <div className="col-span-12 md:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("sc.watch.eyebrow")}</p>
+              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
+                {t("sc.watch.title")}
+              </h2>
+              <p className="mt-6 max-w-lg text-foreground/80 md:text-lg">{t("sc.watch.desc")}</p>
+              <Link to="/showcases" className="mt-8 inline-flex items-center gap-3 border-b-2 border-accent pb-1 font-mono text-xs uppercase tracking-[0.22em] text-accent hover:opacity-80">
+                {t("sc.watch.cta")}
+              </Link>
+            </div>
+            <div className="col-span-12 md:col-span-6">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="aspect-square overflow-hidden border border-accent/40">
+                  <img src={manifesto1.url} alt="Showcase 1" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
+                  <img src={manifesto3.url} alt="Showcase 2" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40">
+                  <img src={manifesto2.url} alt="Showcase 3" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
+                  <img src={vinylImg.url} alt="Showcase 4" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FOOTER */}
         <footer className="bg-cream text-ink">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <img src={logoAsset.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
+                <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" style={{ filter: "invert(1)" }} />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
@@ -495,9 +527,12 @@ function Index() {
             </div>
           </div>
           <div className="border-t border-ink/15">
-            <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">
-              <span>© {new Date().getFullYear()} Tölm Records</span>
-              <span>{t("ft.madewith")}</span>
+            <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70 md:flex-row md:items-center">
+              <span>© {new Date().getFullYear()} Tölm Records — {t("ft.rights")}</span>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link to="/aviso-privacidad" className="hover:text-accent">{t("ft.privacy")}</Link>
+                <span className="text-ink">{t("ft.powered")}</span>
+              </div>
             </div>
           </div>
         </footer>
