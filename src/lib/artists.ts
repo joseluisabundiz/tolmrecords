@@ -31,7 +31,7 @@ export const ARTISTS: Artist[] = [
       soundcloud: "https://soundcloud.com/tropikos",
       ra: "https://es.ra.co/dj/tropikos",
       youtube: "https://www.youtube.com/@tropikos",
-      email: "mailto@tolmrecords.com",
+      email: "demos@tolmrecords.com",
     },
     bio: {
       es: [
@@ -59,7 +59,7 @@ export const ARTISTS: Artist[] = [
     socials: {
       instagram: "https://www.instagram.com/____oskr____/",
       soundcloud: "https://soundcloud.com/oskr-107703889",
-      email: "mailto@tolmrecords.com",
+      email: "demos@tolmrecords.com",
     },
     bio: {
       es: [
@@ -88,7 +88,7 @@ export const ARTISTS: Artist[] = [
       instagram: "https://www.instagram.com/osca_rk_/",
       soundcloud: "https://soundcloud.com/yanez-o",
       ra: "https://ra.co",
-      email: "mailto@tolmrecords.com",
+      email: "demos@tolmrecords.com",
     },
     bio: {
       es: [
