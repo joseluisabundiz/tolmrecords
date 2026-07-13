@@ -312,8 +312,21 @@ function Index() {
         <section id="nosotros" className="border-b border-foreground/15">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-5">
-              <div className="aspect-square w-full overflow-hidden bg-foreground border-4 border-accent">
-                <img src={vinylImg.url} alt="Cabina Tölm Records en vivo" loading="lazy" className="h-full w-full object-cover" />
+              <div className="sticky top-24 flex flex-col gap-4">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-foreground border-4 border-accent">
+                  <img src={manifesto1.url} alt="Showcase Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
+                    <img src={manifesto2.url} alt="DJs en cabina Tölm" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                  <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
+                    <img src={manifesto3.url} alt="Pista de baile Tölm" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                </div>
+                <div className="hidden aspect-[16/9] overflow-hidden bg-foreground border border-accent/40 md:block">
+                  <img src={vinylImg.url} alt="Cabina Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                </div>
               </div>
             </div>
             <div className="col-span-12 md:col-span-7 md:pl-8">
