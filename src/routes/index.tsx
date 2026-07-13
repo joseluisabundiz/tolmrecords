@@ -492,7 +492,7 @@ function Index() {
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" style={{ filter: "invert(1)" }} />
+                <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
