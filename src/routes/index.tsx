@@ -154,11 +154,12 @@ function Index() {
         {/* HERO */}
         <section id="top" className="relative overflow-hidden border-b border-foreground/15">
           <img
-            src={mascotAsset.url}
+            src={bgHero.url}
             alt=""
             aria-hidden
-            className="pointer-events-none absolute -right-20 -top-10 hidden h-[680px] w-auto opacity-[0.08] lg:block"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-[0.14] lg:block"
           />
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/75 via-background/85 to-background lg:block" />
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-10 md:pt-16">
             <div className="col-span-12 lg:col-span-7">
               <div className="mb-8 flex items-center gap-4">
@@ -167,15 +168,14 @@ function Index() {
                   {t("hero.season")}<br />{t("hero.season2")}
                 </p>
               </div>
-              <h1 className="font-display text-[14vw] leading-[0.85] tracking-tight md:text-[9vw] lg:text-[8.2rem]">
-                {t("hero.h1a")}<br />
-                <span className="text-accent">{t("hero.h1b")}</span><br />
-                {t("hero.h1c")}<br />
-                {t("hero.h1d")}
+              <h1 className="font-display text-[12vw] leading-[0.85] tracking-tight md:text-[8.5vw] lg:text-[7.2rem]">
+                TÖLM RECORDS<br />
+                <span className="text-accent">HOUSE / TECH HOUSE</span><br />
+                {t("hero.h1c")} {t("hero.h1d")}
               </h1>
               <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
-                <a href="#showcases" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+                <a href="#showcases-callout" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                   <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
                     {t("hero.cta")}
                   </span>
@@ -185,8 +185,16 @@ function Index() {
             </div>
 
             <div className="col-span-12 lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-4 border-accent bg-foreground">
-                <img src={heroImg.url} alt="Tölm Records showcase" className="h-full w-full object-cover opacity-90" />
+              <div className="relative aspect-[9/12] w-full overflow-hidden border-4 border-accent bg-foreground md:aspect-[16/10] lg:aspect-[9/12]">
+                <video
+                  src={heroVideo.url}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   <span>{t("hero.hq")}</span>
                   <span>N 20.67° / W 103.36°</span>
