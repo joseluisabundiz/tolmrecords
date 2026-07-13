@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import heroImg from "@/assets/hero-cube.jpg.asset.json";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
-import logoAsset from "@/assets/tolm-logo.png.asset.json";
+import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
-import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
+import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
+import manifesto2 from "@/assets/manifesto-2.jpg.asset.json";
+import manifesto3 from "@/assets/manifesto-3.jpg.asset.json";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
@@ -36,7 +39,7 @@ const LABEL_SOCIALS = {
   instagram: "https://www.instagram.com/tolmrecords/",
   youtube: "https://www.youtube.com/@T%C3%B6lmRecords",
   ra: "https://es.ra.co/labels/27454",
-  email: "mailto@tolmrecords.com",
+  email: "demos@tolmrecords.com",
 };
 
 function Index() {
