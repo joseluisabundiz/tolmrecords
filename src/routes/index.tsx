@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
@@ -8,7 +7,8 @@ import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
 import manifesto2 from "@/assets/manifesto-2.jpg.asset.json";
 import manifesto3 from "@/assets/manifesto-3.jpg.asset.json";
-import introMascot from "@/assets/intro-mascot.png.asset.json";
+import brandMono from "@/assets/brand-monogram.png.asset.json";
+import brandCircles from "@/assets/brand-circles.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
 import { SocialIcons } from "@/components/SocialIcons";
@@ -44,76 +44,11 @@ const LABEL_SOCIALS = {
 
 function Index() {
   const { t } = useI18n();
-  const cursorRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const el = cursorRef.current;
-    if (!el) return;
-
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let tx = x;
-    let ty = y;
-    let rot = 0;
-    let raf = 0;
-
-    const onMove = (e: MouseEvent) => { tx = e.clientX; ty = e.clientY; };
-    const onDown = () => el.classList.add("cursor-active");
-    const onUp = () => el.classList.remove("cursor-active");
-
-    const tick = () => {
-      x += (tx - x) * 0.18;
-      y += (ty - y) * 0.18;
-      rot += 1.2;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot}deg)`;
-      raf = requestAnimationFrame(tick);
-    };
-
-    document.documentElement.classList.add("has-tolm-cursor");
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mousedown", onDown);
-    window.addEventListener("mouseup", onUp);
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      document.documentElement.classList.remove("has-tolm-cursor");
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mousedown", onDown);
-      window.removeEventListener("mouseup", onUp);
-    };
-  }, []);
 
   return (
     <>
       <IntroScreen />
       <main className="grain min-h-screen bg-background text-foreground">
-        {/* Custom cursor — larger, uses new mascot */}
-        <div
-          ref={cursorRef}
-          aria-hidden
-          className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-20 w-20 items-center justify-center md:flex"
-          style={{ willChange: "transform" }}
-        >
-          <span className="absolute inset-0 rounded-full bg-black/40 blur-lg" />
-          <span
-            className="cursor-shape relative h-16 w-16 drop-shadow-[0_0_10px_rgba(0,0,0,0.9)]"
-            style={{
-              backgroundColor: "#000",
-              WebkitMaskImage: `url(${introMascot.url})`,
-              maskImage: `url(${introMascot.url})`,
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              WebkitMaskPosition: "center",
-              maskPosition: "center",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-            }}
-          />
-        </div>
-
         {/* Top utility bar */}
         <div className="border-b border-foreground/15 bg-background">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
@@ -134,6 +69,9 @@ function Index() {
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
             <a href="#top" className="flex items-center gap-3">
               <img src={mainLogo.url} alt="Tölm Records" className="h-12 w-auto md:h-16" />
+              <span className="hidden h-10 w-px bg-accent/40 md:block" />
+              <img src={brandMono.url} alt="" aria-hidden className="hidden h-10 w-auto md:block md:h-12" />
+              <img src={brandCircles.url} alt="" aria-hidden className="hidden h-8 w-auto md:block md:h-10" />
             </a>
             <nav className="hidden gap-8 lg:flex">
               <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
@@ -160,6 +98,21 @@ function Index() {
             className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-[0.14] lg:block"
           />
           <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/75 via-background/85 to-background lg:block" />
+          {/* Hero social — always visible IG shortcut */}
+          <a
+            href={LABEL_SOCIALS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram Tölm Records"
+            className="absolute right-6 top-6 z-20 inline-flex items-center gap-2 border-2 border-accent bg-background/70 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent backdrop-blur transition hover:bg-accent hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            @tolmrecords
+          </a>
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-10 md:pt-16">
             <div className="col-span-12 lg:col-span-7">
               <div className="mb-8 flex items-center gap-4">
@@ -171,7 +124,7 @@ function Index() {
               <h1 className="font-display text-[12vw] leading-[0.85] tracking-tight md:text-[8.5vw] lg:text-[7.2rem]">
                 TÖLM RECORDS<br />
                 <span className="text-accent">HOUSE / TECH HOUSE</span><br />
-                {t("hero.h1c")} {t("hero.h1d")}
+                {t("hero.h1c")} MÉXICO.
               </h1>
               <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
@@ -448,9 +401,7 @@ function Index() {
               </a>
             </div>
             <div className="col-span-12 md:col-span-6 md:flex md:items-end md:justify-end">
-              <div className="text-ink">
-                <SocialIcons socials={LABEL_SOCIALS} />
-              </div>
+              <SocialIcons socials={LABEL_SOCIALS} variant="dark" />
             </div>
           </div>
         </section>
@@ -493,6 +444,8 @@ function Index() {
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
                 <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
+                <img src={brandMono.url} alt="" aria-hidden className="h-14 w-auto md:h-16" />
+                <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto md:h-12" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
