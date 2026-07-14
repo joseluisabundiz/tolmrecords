@@ -13,6 +13,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import faviconAsset from "../assets/tolm-favicon.png.asset.json";
 import { I18nProvider } from "../lib/i18n";
+import { TolmCursor } from "../components/TolmCursor";
+import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 
 function NotFoundComponent() {
   return (
@@ -133,8 +135,22 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
+        {/* Global textured background */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage: `url(${bgTexture.url})`,
+            backgroundRepeat: "repeat",
+            backgroundSize: "420px auto",
+            opacity: 0.04,
+          }}
+        />
+        <TolmCursor />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <div className="relative z-10">
+          <Outlet />
+        </div>
       </I18nProvider>
     </QueryClientProvider>
   );
