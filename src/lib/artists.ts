@@ -7,6 +7,15 @@ import oskr3 from "@/assets/oskr-3.jpg.asset.json";
 import yanezImg from "@/assets/yanez.jpg.asset.json";
 import yanez2Img from "@/assets/yanez-2.jpg.asset.json";
 import yanez3Img from "@/assets/yanez-3.jpg.asset.json";
+import ng1 from "@/assets/negroguerra-1.jpg.asset.json";
+import ng2 from "@/assets/negroguerra-2.jpg.asset.json";
+import ng3 from "@/assets/negroguerra-3.jpg.asset.json";
+import vg1 from "@/assets/vargas-1.png.asset.json";
+import vg2 from "@/assets/vargas-2.png.asset.json";
+import vg3 from "@/assets/vargas-3.png.asset.json";
+import kz1 from "@/assets/kazilics-1.jpg.asset.json";
+import kz2 from "@/assets/kazilics-2.jpg.asset.json";
+import kz3 from "@/assets/kazilics-3.jpg.asset.json";
 import type { Socials } from "@/components/SocialIcons";
 
 export type Artist = {
@@ -108,6 +117,96 @@ export const ARTISTS: Artist[] = [
     },
   },
 ];
+
+ARTISTS.push(
+  {
+    slug: "elnegroguerra",
+    name: "ELNEGROGUERRA",
+    genre: "House / Tech House",
+    img: ng1.url,
+    gallery: [ng2.url, ng3.url],
+    socials: {
+      instagram: "https://www.instagram.com/el.ng.aka.kazilic/",
+      soundcloud: "https://soundcloud.com/elnegroguerra",
+      email: "booking@tolmrecords.com",
+    },
+    bio: {
+      es: [
+        "ELNEGROGUERRA entiende el DJing como una forma de expresar una visión: compartir energía, emociones y todo aquello que lo inspira. La música es su lenguaje para conectar con las personas, creando atmósferas donde todos se sienten parte de un mismo momento.",
+        "Su sonido nace desde el universo del house, con una curaduría que combina groove, elegancia y una identidad definida. Encuentra inspiración en la cultura, la moda y el diseño, elementos que también forman parte de su propuesta artística dentro y fuera de la cabina.",
+        "Se ha presentado en venues como Tito Club, PIMP y El Rey Mezcalería, consolidando una presencia en la escena local. Además, es fundador de JUUM Records, sello desde el cual impulsa su visión musical. También forma parte del dúo The Kazilics, proyecto con el que expande su identidad sonora hacia nuevas propuestas.",
+        "Fuera de la música, incursiona en la moda con SIC, una marca de ropa underground que ha mostrado un crecimiento destacado y refuerza su visión estética.",
+        "Más allá de seguir tendencias, su enfoque es transmitir música que lo representa y generar espacios donde la gente pueda sentirse libre, conectada y completamente presente.",
+      ],
+      en: [
+        "ELNEGROGUERRA understands DJing as a way to express a vision: sharing energy, emotions and everything that inspires him. Music is his language to connect with people, creating atmospheres where everyone feels part of the same moment.",
+        "His sound is born from the house universe, with a curation that blends groove, elegance and a defined identity. He finds inspiration in culture, fashion and design — elements that are also part of his artistic proposal inside and outside the booth.",
+        "He has performed at venues such as Tito Club, PIMP and El Rey Mezcalería, consolidating a presence in the local scene. He is also founder of JUUM Records, the label through which he pushes his musical vision, and part of the duo The Kazilics, a project that expands his sonic identity toward new directions.",
+        "Beyond music, he ventures into fashion with SIC, an underground clothing brand with remarkable growth that reinforces his aesthetic vision.",
+        "More than following trends, his focus is to deliver music that represents him and to create spaces where people can feel free, connected and fully present.",
+      ],
+    },
+  },
+  {
+    slug: "vargas",
+    name: "VARGAS",
+    genre: "House / Tech House",
+    img: vg1.url,
+    gallery: [vg2.url, vg3.url],
+    socials: {
+      instagram: "https://www.instagram.com/angelvargas11",
+      soundcloud: "https://soundcloud.com/vargas312",
+      youtube: "https://www.youtube.com/watch?v=ze9t9TjfHxk",
+      email: "booking@tolmrecords.com",
+    },
+    bio: {
+      es: [
+        "Vargas es DJ y cofundador de Pandemic Sessions, proyecto que se ha consolidado como una plataforma clave dentro de la escena underground de Guadalajara, impulsando propuestas enfocadas en la exploración sonora y la construcción de experiencias inmersivas.",
+        "Autodidacta por naturaleza, inició su camino en la música a través de la mezcla y la creación de mixtapes, desarrollando una identidad marcada por los sonidos oscuros y envolventes del techno y el house. Su estilo se caracteriza por sets hipnóticos, donde el groove, la tensión y la narrativa musical se combinan para crear viajes sonoros profundos y progresivos.",
+        "A lo largo de su trayectoria, ha formado parte de showcases y eventos relevantes dentro de la escena local, destacando su participación en distintas ediciones de Pandemic Sessions y colaboraciones con colectivos de la ciudad. Su crecimiento lo ha llevado a presentarse en venues como Tito Club, PIMP y El Rey Mezcalería, además de escenarios independientes y locaciones alternativas que forman parte del circuito underground.",
+        "Como parte de su evolución artística, Vargas también ha llevado su sonido a plataformas de mayor escala, participando en el festival Dreamfields México, uno de los encuentros de música electrónica más importantes del país, reconocido por reunir talento internacional y miles de asistentes en Guadalajara.",
+        "Apasionado por el arte de la mezcla, su enfoque va más allá de la música: busca crear experiencias donde el público se sumerge completamente en el momento, conectando con la energía colectiva del dancefloor.",
+      ],
+      en: [
+        "Vargas is a DJ and co-founder of Pandemic Sessions, a project that has become a key platform within Guadalajara's underground scene, pushing proposals focused on sonic exploration and immersive experiences.",
+        "Self-taught by nature, he started his path through mixing and making mixtapes, developing an identity marked by the dark, enveloping sounds of techno and house. His style is defined by hypnotic sets where groove, tension and musical narrative combine into deep, progressive sonic journeys.",
+        "Along his career he has been part of relevant showcases and events in the local scene, notably several editions of Pandemic Sessions and collaborations with city collectives. His growth has taken him to venues such as Tito Club, PIMP and El Rey Mezcalería, plus independent stages and alternative locations within the underground circuit.",
+        "As part of his artistic evolution, Vargas has also taken his sound to larger platforms, playing at Dreamfields México, one of the country's most important electronic music festivals, known for gathering international talent and thousands of attendees in Guadalajara.",
+        "Passionate about the art of mixing, his focus goes beyond music: he seeks to create experiences where the audience is fully immersed in the moment, connecting with the collective energy of the dancefloor.",
+      ],
+    },
+  },
+  {
+    slug: "the-kazilics",
+    name: "THE KAZILICS",
+    genre: "House / Tech House",
+    img: kz1.url,
+    gallery: [kz2.url, kz3.url],
+    socials: {
+      instagram: "https://www.instagram.com/thekazilicsmusic/",
+      soundcloud: "https://soundcloud.com/kazilics-mx",
+      email: "booking@tolmrecords.com",
+    },
+    bio: {
+      es: [
+        "THE KAZILICS nace de la conexión y pasión por la música de Andrés Guerra y Oscar Yáñez, dos visiones que convergen para crear una propuesta enfocada en la energía, la narrativa y la experiencia dentro del dancefloor.",
+        "Este proyecto fusiona ideas, ritmos y atmósferas, construyendo sets que van más allá de la selección musical, buscando generar una experiencia inmersiva donde cada elemento conecta con el público. Su esencia radica en transmitir ese \"feeling\" especial a través de cada beat, creando espacios donde la música no solo se escucha, sino se vive.",
+        "Más que un dúo, THE KAZILICS representa la unión de dos mentes que se complementan para formar una identidad sólida, con una curaduría que combina el house y sus derivados con una visión fresca y en constante evolución.",
+        "A lo largo de su trayectoria, han participado en distintos showcases y eventos dentro de la escena underground de Guadalajara, destacando presentaciones como Tito Club x Lo Oculto (2025), Fauno Showcase por JUUM Records, Antesala by Lo Oculto, PIMP Bar Speakeasy, así como eventos privados y experiencias conceptuales como JUUM Records Pop Up, In The Woods y The First Time.",
+        "Su propuesta también se ha extendido a plataformas digitales con sets como The Kazilics – Antesala Vol. 2, reflejando su identidad sonora y su enfoque en la construcción de viajes musicales.",
+        "Con una visión clara y una evolución constante, THE KAZILICS busca consolidarse como un proyecto que trasciende la cabina, llevando su sonido a nuevos espacios y audiencias, manteniendo siempre el enfoque en la conexión real con la pista.",
+      ],
+      en: [
+        "THE KAZILICS is born from the connection and passion for music of Andrés Guerra and Oscar Yáñez, two visions converging into a proposal focused on energy, narrative and the dancefloor experience.",
+        "The project fuses ideas, rhythms and atmospheres, building sets that go beyond track selection and aim to generate an immersive experience where every element connects with the crowd. Its essence lies in transmitting that special feeling through every beat, creating spaces where music is not only heard, but lived.",
+        "More than a duo, THE KAZILICS represents the union of two complementary minds forming a solid identity, with a curation that blends house and its derivatives with a fresh, constantly evolving vision.",
+        "Throughout their career they have taken part in showcases and events within Guadalajara's underground scene, including Tito Club x Lo Oculto (2025), Fauno Showcase by JUUM Records, Antesala by Lo Oculto, PIMP Bar Speakeasy, as well as private events and conceptual experiences such as JUUM Records Pop Up, In The Woods and The First Time.",
+        "Their proposal has also extended to digital platforms with sets like The Kazilics – Antesala Vol. 2, reflecting their sonic identity and their focus on building musical journeys.",
+        "With a clear vision and constant evolution, THE KAZILICS aims to consolidate as a project that transcends the booth, taking their sound to new spaces and audiences while always keeping the focus on a real connection with the floor.",
+      ],
+    },
+  },
+);
 
 export const ARTIST_MAP: Record<string, Artist> = Object.fromEntries(
   ARTISTS.map((a) => [a.slug, a])
