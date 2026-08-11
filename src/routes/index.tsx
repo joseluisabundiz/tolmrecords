@@ -113,21 +113,21 @@ function Index() {
             </svg>
             @tolmrecords
           </a>
-          <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 pb-16 pt-10 md:pt-16">
-            <div className="col-span-12 lg:col-span-7">
+          <div className="relative mx-auto max-w-[1400px] px-6 pb-16 pt-10 md:pt-16">
+            <div className="w-full">
               <div className="mb-8 flex items-center gap-4">
                 <img src={mascotAsset.url} alt="Tölm mascota" className="h-16 w-auto md:h-20" />
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
                   {t("hero.season")}<br />{t("hero.season2")}
                 </p>
               </div>
-              <h1 className="font-display text-[12vw] leading-[0.85] tracking-tight md:text-[8.5vw] lg:text-[7.2rem]">
+              <h1 className="w-full font-display text-[13vw] leading-[0.86] tracking-[-0.01em] md:text-[10.5vw] lg:text-[9.2vw]">
                 TÖLM RECORDS<br />
                 <span className="text-accent">HOUSE / TECH HOUSE</span><br />
                 {t("hero.h1c")} MÉXICO.
               </h1>
-              <div className="mt-8 flex max-w-xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                <p className="text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
+              <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <p className="max-w-xl text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
                 <a href="#showcases-callout" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
                   <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
                     {t("hero.cta")}
@@ -137,8 +137,8 @@ function Index() {
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-5">
-              <div className="relative aspect-[9/12] w-full overflow-hidden border-4 border-accent bg-foreground md:aspect-[16/10] lg:aspect-[9/12]">
+            <div className="mt-12 w-full">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-4 border-accent bg-foreground lg:aspect-[21/9]">
                 <video
                   src={heroVideo.url}
                   autoPlay
