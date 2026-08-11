@@ -39,7 +39,7 @@ const LABEL_SOCIALS = {
   instagram: "https://www.instagram.com/tolmrecords/",
   youtube: "https://www.youtube.com/@T%C3%B6lmRecords",
   ra: "https://es.ra.co/labels/27454",
-  email: "demos@tolmrecords.com",
+  email: "info@tolmrecords.com",
 };
 
 function Index() {

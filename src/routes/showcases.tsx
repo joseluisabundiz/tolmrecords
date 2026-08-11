@@ -41,7 +41,7 @@ const SHOWCASES: Showcase[] = [
       es: "La noche que encendió a Tölm Records. Nuestro primer showcase — la apertura oficial del sello — reunió a la comunidad en Fauno Bar Coctelería para trazar el punto de partida: house y tech house con groove, palmeras y actitud.",
       en: "The night that lit Tölm Records. Our first showcase — the label's official opening — gathered the community at Fauno Bar Coctelería to set the starting point: house and tech house with groove, palms and attitude.",
     },
-    gallery: [opening1.url, opening2.url, opening3.url, cube.url, liveDj.url],
+    gallery: [opening1.url, opening2.url, opening3.url],
   },
   {
     n: "002",
@@ -55,6 +55,7 @@ const SHOWCASES: Showcase[] = [
       es: "El segundo capítulo del sello aterrizó en Tito Club. Una noche cargada de percusiones, low-end contundente y selecciones que empujaron a la pista sin descanso.",
       en: "The label's second chapter landed at Tito Club. A night loaded with percussion, punchy low-end and selections that pushed the floor nonstop.",
     },
+    gallery: [cube.url, liveDj.url],
   },
   {
     n: "003",
@@ -284,7 +285,7 @@ function ShowcasesPage() {
           </h2>
           <div className="flex flex-wrap gap-3">
             <a
-              href="mailto:demos@tolmrecords.com"
+              href="mailto:info@tolmrecords.com"
               className="rounded-full border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:bg-transparent hover:text-ink"
             >
               {t("nav.contact")}

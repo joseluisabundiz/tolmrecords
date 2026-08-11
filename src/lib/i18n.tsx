@@ -163,8 +163,8 @@ export const T: Dict = {
   },
   "pr.s5.t": { es: "Derechos ARCO", en: "ARCO rights" },
   "pr.s5.b": {
-    es: "Usted tiene derecho a: acceder a sus datos personales, rectificarlos, cancelarlos u oponerse a su uso. Para ejercer estos derechos, escriba a demos@tolmrecords.com.",
-    en: "You have the right to: access your personal data, rectify it, cancel it or object to its use. To exercise these rights, write to demos@tolmrecords.com.",
+    es: "Usted tiene derecho a: acceder a sus datos personales, rectificarlos, cancelarlos u oponerse a su uso. Para ejercer estos derechos, escriba a info@tolmrecords.com.",
+    en: "You have the right to: access your personal data, rectify it, cancel it or object to its use. To exercise these rights, write to info@tolmrecords.com.",
   },
   "pr.s6.t": { es: "Cambios al aviso de privacidad", en: "Changes to this notice" },
   "pr.s6.b": {
