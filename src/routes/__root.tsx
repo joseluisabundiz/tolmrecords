@@ -11,11 +11,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import faviconAsset from "../assets/tolm-favicon.png.asset.json";
+import faviconAsset from "../assets/TM-07.png";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
-
+import ogImage from "../assets/TM-12 (1).png";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -91,16 +91,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@tolmrecords" },
       { name: "twitter:title", content: "Tölm Records — Música electrónica · Guadalajara" },
       { name: "twitter:description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd47ff01-8f22-4d43-be91-609f8d968b59/id-preview-349b3c16--4c6f01da-5019-4d0e-a146-f2b0f75c90cb.lovable.app-1781663185065.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd47ff01-8f22-4d43-be91-609f8d968b59/id-preview-349b3c16--4c6f01da-5019-4d0e-a146-f2b0f75c90cb.lovable.app-1781663185065.png" },
+      { property: "og:image", content: ogImage },
+      { name: "twitter:image", content: ogImage },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: faviconAsset.url },
-      { rel: "apple-touch-icon", href: faviconAsset.url },
+      { rel: "icon", type: "image/png", href: faviconAsset },
+      { rel: "apple-touch-icon", href: faviconAsset },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
