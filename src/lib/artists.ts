@@ -16,6 +16,16 @@ import vg3 from "@/assets/vargas-3.png.asset.json";
 import kz1 from "@/assets/kazilics-1.jpg.asset.json";
 import kz2 from "@/assets/kazilics-2.jpg.asset.json";
 import kz3 from "@/assets/kazilics-3.jpg.asset.json";
+import vgn1 from "@/assets/vargas-n1.jpg.asset.json";
+import vgn2 from "@/assets/vargas-n2.jpg.asset.json";
+import vgn3 from "@/assets/vargas-n3.jpg.asset.json";
+import or1 from "@/assets/origel-1.webp.asset.json";
+import or2 from "@/assets/origel-2.jpg.asset.json";
+import or3 from "@/assets/origel-3.jpg.asset.json";
+import br1 from "@/assets/bri5a-1.jpg.asset.json";
+import br2 from "@/assets/bri5a-2.jpg.asset.json";
+import br3 from "@/assets/bri5a-3.jpg.asset.json";
+import br4 from "@/assets/bri5a-4.jpg.asset.json";
 import type { Socials } from "@/components/SocialIcons";
 
 export type Artist = {
@@ -40,6 +50,7 @@ export const ARTISTS: Artist[] = [
       soundcloud: "https://soundcloud.com/tropikos",
       ra: "https://es.ra.co/dj/tropikos",
       youtube: "https://www.youtube.com/@tropikos",
+      drive: "https://drive.google.com/drive/folders/1fgW0AWS32yRA9EiB2yxtIChznR4a0jdR?usp=drive_link",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -68,6 +79,7 @@ export const ARTISTS: Artist[] = [
     socials: {
       instagram: "https://www.instagram.com/____oskr____/",
       soundcloud: "https://soundcloud.com/oskr-107703889",
+      drive: "https://drive.google.com/drive/folders/1ttshoROouOBp6oc7vnMuHw45iwdKCRAD",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -97,6 +109,7 @@ export const ARTISTS: Artist[] = [
       instagram: "https://www.instagram.com/osca_rk_/",
       soundcloud: "https://soundcloud.com/yanez-o",
       ra: "https://ra.co",
+      drive: "https://drive.google.com/drive/folders/1N8FvcdfwiwSagsKi9tcQBxCsiPdjxnkE?usp=sharing",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -151,8 +164,8 @@ ARTISTS.push(
     slug: "vargas",
     name: "VARGAS",
     genre: "House / Tech House",
-    img: vg1.url,
-    gallery: [vg2.url, vg3.url],
+    img: vgn1.url,
+    gallery: [vgn2.url, vgn3.url, vg1.url, vg2.url, vg3.url],
     socials: {
       instagram: "https://www.instagram.com/angelvargas11",
       soundcloud: "https://soundcloud.com/vargas312",
@@ -185,6 +198,7 @@ ARTISTS.push(
     socials: {
       instagram: "https://www.instagram.com/thekazilicsmusic/",
       soundcloud: "https://soundcloud.com/kazilics-mx",
+      drive: "https://drive.google.com/drive/folders/1wyAVN4zY945gEWw_0cLeLim5uYCMCVz8?usp=drive_link",
       email: "booking@tolmrecords.com",
     },
     bio: {
