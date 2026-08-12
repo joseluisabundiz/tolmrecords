@@ -6,6 +6,7 @@ export type Socials = {
   youtube?: string;
   spotify?: string;
   ra?: string;
+  drive?: string;
   email?: string;
 };
 
