@@ -198,7 +198,7 @@ ARTISTS.push(
     socials: {
       instagram: "https://www.instagram.com/thekazilicsmusic/",
       soundcloud: "https://soundcloud.com/kazilics-mx",
-      drive: "https://drive.google.com/drive/folders/1wyAVN4zY945gEWw_0cLeLim5uYCMCVz8?usp=drive_link",
+      drive: "https://drive.google.com/drive/folders/1nySyMm_C8V6MtkTR8ucHUvWSnOYjnBpy",
       email: "booking@tolmrecords.com",
     },
     bio: {

@@ -14,6 +14,16 @@ import opening2 from "@/assets/opening-2.jpg.asset.json";
 import opening3 from "@/assets/opening-3.jpg.asset.json";
 import cube from "@/assets/hero-cube.jpg.asset.json";
 import liveDj from "@/assets/live-dj.jpg.asset.json";
+import tito1 from "@/assets/tito-1.jpg.asset.json";
+import tito2 from "@/assets/tito-2.jpg.asset.json";
+import tito3 from "@/assets/tito-3.jpg.asset.json";
+import tito4 from "@/assets/tito-4.jpg.asset.json";
+import tito5 from "@/assets/tito-5.jpg.asset.json";
+import gallos1 from "@/assets/gallos-1.jpg.asset.json";
+import gallos2 from "@/assets/gallos-2.jpg.asset.json";
+import gallos3 from "@/assets/gallos-3.jpg.asset.json";
+import gallos4 from "@/assets/gallos-4.jpg.asset.json";
+import gallos5 from "@/assets/gallos-5.jpg.asset.json";
 import { useState } from "react";
 
 type Showcase = {
@@ -55,7 +65,7 @@ const SHOWCASES: Showcase[] = [
       es: "El segundo capítulo del sello aterrizó en Tito Club. Una noche cargada de percusiones, low-end contundente y selecciones que empujaron a la pista sin descanso.",
       en: "The label's second chapter landed at Tito Club. A night loaded with percussion, punchy low-end and selections that pushed the floor nonstop.",
     },
-    gallery: [cube.url, liveDj.url],
+    gallery: [cube.url, liveDj.url, tito1.url, tito2.url, tito3.url, tito4.url, tito5.url],
   },
   {
     n: "003",
@@ -75,6 +85,7 @@ const SHOWCASES: Showcase[] = [
       es: "Tölm Records & Aferravers presentaron un ritual al aire libre en Los Gallos Garden: un viaje espiritual a través del sonido, el ritmo y la conexión.",
       en: "Tölm Records & Aferravers presented an open-air ritual at Los Gallos Garden: a spiritual journey through sound, rhythm and connection.",
     },
+    gallery: [gallos1.url, gallos2.url, gallos3.url, gallos4.url, gallos5.url],
   },
   {
     n: "004",
@@ -260,7 +271,7 @@ function ShowcasesPage() {
                   </ul>
                 </div>
 
-                {s.gallery && s.gallery.length > 0 && (
+                {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">
                     <button
                       type="button"
@@ -270,6 +281,12 @@ function ShowcasesPage() {
                       {t("sc.gallery")} · {s.gallery.length}
                       <span>→</span>
                     </button>
+                  </div>
+                ) : (
+                  <div className="mt-6">
+                    <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
+                      {lang === "en" ? "Coming soon" : "Próximamente"}
+                    </span>
                   </div>
                 )}
               </div>
