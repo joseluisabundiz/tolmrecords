@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tölm Records — Música electrónica · Guadalajara" },
+      { title: "Tölm Records" },
       { name: "description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
       { name: "author", content: "Tölm Records" },
       { property: "og:title", content: "Tölm Records — Música electrónica · Guadalajara" },
