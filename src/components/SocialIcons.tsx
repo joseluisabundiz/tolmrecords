@@ -79,6 +79,14 @@ export function SocialIcons({ socials, variant = "accent" }: { socials: Socials;
           />
         </IconBtn>
       )}
+      {socials.drive && (
+        <IconBtn href={socials.drive} label="Google Drive" variant={variant}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M3 7l3-3h5l-3 3H3z" />
+            <path d="M3 7h18v12H3z" />
+          </svg>
+        </IconBtn>
+      )}
       {socials.email && (
         <IconBtn href={`mailto:${socials.email}`} label="Email" variant={variant}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
