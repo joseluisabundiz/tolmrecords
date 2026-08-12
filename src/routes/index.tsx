@@ -17,7 +17,7 @@ import { IntroScreen } from "@/components/IntroScreen";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tölm Records — Tech House desde Guadalajara" },
+      { title: "Tölm Records" },
       { name: "description", content: "Sello y colectivo independiente enfocado en el tech house emergente en México. Showcases, artistas y comunidad desde Guadalajara." },
       { property: "og:title", content: "Tölm Records" },
       { property: "og:description", content: "Tech house desde Guadalajara. Sello, colectivo y agencia." },
