@@ -11,11 +11,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import faviconAsset from "../assets/TM-07.png";
+import faviconAsset from "../assets/TM-12 (1).png";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
-import ogImage from "../assets/TM-12 (1).png";
+import ogImage from "../assets/TM-07.png";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
