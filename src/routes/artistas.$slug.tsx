@@ -93,9 +93,14 @@ function ArtistPage() {
       <section className="border-b border-foreground/15">
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16 md:py-24">
           <div className="col-span-12 lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-foreground">
-              <img src={artist.img} alt={artist.name} className="h-full w-full object-cover" />
-              <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+            <div className="relative">
+              <Lightbox
+                images={[artist.img]}
+                alt={artist.name}
+                className="block"
+                itemClassName="group relative block aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-foreground"
+              />
+              <span className="pointer-events-none absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
                 {t("art.rosterTag")}
               </span>
             </div>
