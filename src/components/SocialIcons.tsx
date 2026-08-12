@@ -81,9 +81,11 @@ export function SocialIcons({ socials, variant = "accent" }: { socials: Socials;
       )}
       {socials.drive && (
         <IconBtn href={socials.drive} label="Google Drive" variant={variant}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <path d="M3 7l3-3h5l-3 3H3z" />
-            <path d="M3 7h18v12H3z" />
+          {/* Official Google Drive triangle mark */}
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden>
+            <path d="M8.4 2.5h7.2l7.2 12.5h-7.2L8.4 2.5z" opacity="0.9" />
+            <path d="M1.2 15L4.8 8.8 12 21.5H4.8L1.2 15z" opacity="0.65" />
+            <path d="M8.4 21.5h11.2L23.2 15H12l-3.6 6.5z" />
           </svg>
         </IconBtn>
       )}
