@@ -16,6 +16,16 @@ import vg3 from "@/assets/vargas-3.png.asset.json";
 import kz1 from "@/assets/kazilics-1.jpg.asset.json";
 import kz2 from "@/assets/kazilics-2.jpg.asset.json";
 import kz3 from "@/assets/kazilics-3.jpg.asset.json";
+import vgn1 from "@/assets/vargas-n1.jpg.asset.json";
+import vgn2 from "@/assets/vargas-n2.jpg.asset.json";
+import vgn3 from "@/assets/vargas-n3.jpg.asset.json";
+import or1 from "@/assets/origel-1.webp.asset.json";
+import or2 from "@/assets/origel-2.jpg.asset.json";
+import or3 from "@/assets/origel-3.jpg.asset.json";
+import br1 from "@/assets/bri5a-1.jpg.asset.json";
+import br2 from "@/assets/bri5a-2.jpg.asset.json";
+import br3 from "@/assets/bri5a-3.jpg.asset.json";
+import br4 from "@/assets/bri5a-4.jpg.asset.json";
 import type { Socials } from "@/components/SocialIcons";
 
 export type Artist = {
@@ -40,6 +50,7 @@ export const ARTISTS: Artist[] = [
       soundcloud: "https://soundcloud.com/tropikos",
       ra: "https://es.ra.co/dj/tropikos",
       youtube: "https://www.youtube.com/@tropikos",
+      drive: "https://drive.google.com/drive/folders/1fgW0AWS32yRA9EiB2yxtIChznR4a0jdR?usp=drive_link",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -68,6 +79,7 @@ export const ARTISTS: Artist[] = [
     socials: {
       instagram: "https://www.instagram.com/____oskr____/",
       soundcloud: "https://soundcloud.com/oskr-107703889",
+      drive: "https://drive.google.com/drive/folders/1ttshoROouOBp6oc7vnMuHw45iwdKCRAD",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -97,6 +109,7 @@ export const ARTISTS: Artist[] = [
       instagram: "https://www.instagram.com/osca_rk_/",
       soundcloud: "https://soundcloud.com/yanez-o",
       ra: "https://ra.co",
+      drive: "https://drive.google.com/drive/folders/1N8FvcdfwiwSagsKi9tcQBxCsiPdjxnkE?usp=sharing",
       email: "demos@tolmrecords.com",
     },
     bio: {
@@ -151,8 +164,8 @@ ARTISTS.push(
     slug: "vargas",
     name: "VARGAS",
     genre: "House / Tech House",
-    img: vg1.url,
-    gallery: [vg2.url, vg3.url],
+    img: vgn1.url,
+    gallery: [vgn2.url, vgn3.url, vg1.url, vg2.url, vg3.url],
     socials: {
       instagram: "https://www.instagram.com/angelvargas11",
       soundcloud: "https://soundcloud.com/vargas312",
@@ -185,6 +198,7 @@ ARTISTS.push(
     socials: {
       instagram: "https://www.instagram.com/thekazilicsmusic/",
       soundcloud: "https://soundcloud.com/kazilics-mx",
+      drive: "https://drive.google.com/drive/folders/1wyAVN4zY945gEWw_0cLeLim5uYCMCVz8?usp=drive_link",
       email: "booking@tolmrecords.com",
     },
     bio: {
@@ -203,6 +217,69 @@ ARTISTS.push(
         "Throughout their career they have taken part in showcases and events within Guadalajara's underground scene, including Tito Club x Lo Oculto (2025), Fauno Showcase by JUUM Records, Antesala by Lo Oculto, PIMP Bar Speakeasy, as well as private events and conceptual experiences such as JUUM Records Pop Up, In The Woods and The First Time.",
         "Their proposal has also extended to digital platforms with sets like The Kazilics – Antesala Vol. 2, reflecting their sonic identity and their focus on building musical journeys.",
         "With a clear vision and constant evolution, THE KAZILICS aims to consolidate as a project that transcends the booth, taking their sound to new spaces and audiences while always keeping the focus on a real connection with the floor.",
+      ],
+    },
+  },
+);
+
+ARTISTS.push(
+  {
+    slug: "origel",
+    name: "ORIGEL",
+    genre: "Tech House",
+    img: or1.url,
+    gallery: [or2.url, or3.url],
+    socials: {
+      instagram: "https://www.instagram.com/origel__og",
+      soundcloud: "https://soundcloud.com/fernando-origel-876809038",
+      email: "booking@tolmrecords.com",
+    },
+    bio: {
+      es: [
+        "ORIGEL es DJ y productor originario de Michoacán, cuya conexión con la música nace desde temprana edad, influenciado por su entorno y su afinidad con los sonidos y los instrumentos. Su camino en el DJing comienza en 2022, consolidando su proyecto de manera formal en 2023, dando inicio a una trayectoria en constante crecimiento dentro de la escena electrónica.",
+        "Inspirado por su amigo Seblau, figura clave en su desarrollo, ORIGEL ha construido una identidad basada en la evolución sonora y la conexión con el público. Su propuesta se enfoca en sets dinámicos y envolventes, donde la energía, el groove y la narrativa musical juegan un papel central en la experiencia del dancefloor.",
+        "A lo largo de su trayectoria, se ha presentado en distintos venues y plataformas dentro de la escena local y nacional, incluyendo espacios y colectivos como Fauno, Experience Sound, Vizion, Frik Studios, Neon, Green House, Ritmo Nocturno, Beat Electronic Music, Sunset, Vibe Music Room, Lost Paradise, Código Techno, Tito Club, Benito Fortuna, Gallos Garden, Phonetik y Luma Club, entre otros. También ha formado parte de eventos y marcas como Selenum, Enernorx, Aferravers, Pony Fest, Akna, Electronic City, Femmelanuit, Love Star, TOLM y Salas Roma.",
+        "Como parte de su crecimiento, ha llevado su sonido a diferentes ciudades del país, con presentaciones en CDMX, Guadalajara, Puebla, León, Morelia, Pátzcuaro, Lázaro Cárdenas, Zacapu y Uruapan, consolidando una presencia activa dentro del circuito electrónico nacional.",
+        "Uno de los puntos más destacados de su carrera ha sido su participación en Dreamfields México 2025 en Puebla, un festival internacional que reunió a más de 120 artistas en múltiples escenarios, posicionándose como uno de los eventos más importantes de música electrónica en el país.",
+        "Actualmente forma parte de colectivos como Experience Sound y TOLM Records, además de liderar su promotora PHONETIK, desde donde impulsa proyectos y colabora con artistas emergentes, fortaleciendo la escena tanto a nivel local como nacional.",
+        "Con una trayectoria firme y ascendente, ORIGEL continúa consolidando su identidad como artista, llevando su propuesta a nuevos espacios y audiencias, siempre enfocado en generar experiencias auténticas a través de la música.",
+      ],
+      en: [
+        "ORIGEL is a DJ and producer from Michoacán whose connection with music was born early on, shaped by his surroundings and his affinity with sounds and instruments. His DJing path started in 2022 and the project was formally consolidated in 2023, beginning a constantly growing career within the electronic scene.",
+        "Inspired by his friend Seblau, a key figure in his development, ORIGEL has built an identity based on sonic evolution and connection with the crowd. His proposal focuses on dynamic, enveloping sets where energy, groove and musical narrative play a central role in the dancefloor experience.",
+        "Along his career he has performed at venues and platforms across the local and national scene, including Fauno, Experience Sound, Vizion, Frik Studios, Neon, Green House, Ritmo Nocturno, Beat Electronic Music, Sunset, Vibe Music Room, Lost Paradise, Código Techno, Tito Club, Benito Fortuna, Gallos Garden, Phonetik and Luma Club, among others. He has also been part of events and brands such as Selenum, Enernorx, Aferravers, Pony Fest, Akna, Electronic City, Femmelanuit, Love Star, TOLM and Salas Roma.",
+        "As part of his growth, he has taken his sound to several cities across the country, playing in Mexico City, Guadalajara, Puebla, León, Morelia, Pátzcuaro, Lázaro Cárdenas, Zacapu and Uruapan, building an active presence within the national electronic circuit.",
+        "One of the highlights of his career was his participation in Dreamfields México 2025 in Puebla, an international festival gathering more than 120 artists across multiple stages, one of the most important electronic music events in the country.",
+        "He is currently part of collectives such as Experience Sound and TOLM Records, and leads his own promoter PHONETIK, through which he pushes projects and collaborates with emerging artists, strengthening the scene locally and nationally.",
+        "With a solid and rising trajectory, ORIGEL keeps consolidating his identity as an artist, taking his proposal to new spaces and audiences, always focused on creating authentic experiences through music.",
+      ],
+    },
+  },
+  {
+    slug: "bri5a",
+    name: "BRI5A",
+    genre: "House / Funky House / Disco",
+    img: br1.url,
+    gallery: [br2.url, br3.url, br4.url],
+    socials: {
+      instagram: "https://www.instagram.com/bri5a.gro/",
+      drive: "https://drive.google.com/drive/folders/1piAMQzPQYZuz-TcOtYPumgbyHbP9wFtu",
+      email: "booking@tolmrecords.com",
+    },
+    bio: {
+      es: [
+        "BRI5A es una DJ que ha emergido como una de las propuestas más frescas y sorpresivas dentro de la escena electrónica local, destacando por su sensibilidad musical y su capacidad para conectar con el público desde una vibra auténtica.",
+        "Su sonido se mueve entre el house, funky house y disco, construyendo sets cargados de groove, elegancia y energía, donde cada track es seleccionado con intención para crear una experiencia dinámica y envolvente en la pista.",
+        "A lo largo de su trayectoria, se ha presentado en distintos espacios clave de la escena, incluyendo PIMP, Tito Club, Nimbo y Fauno, consolidando una presencia que no ha pasado desapercibida y posicionándose rápidamente como una artista a seguir dentro del circuito.",
+        "Más allá de la música, BRI5A también incursiona en la moda, integrando una propuesta estética que complementa su identidad artística y refuerza su visión dentro de la cultura contemporánea.",
+        "Con un proyecto en crecimiento constante, BRI5A continúa expandiendo su sonido y su alcance, llevando su propuesta a nuevos espacios y audiencias, siempre enfocada en generar conexión, estilo y experiencia en cada presentación.",
+      ],
+      en: [
+        "BRI5A is a DJ who has emerged as one of the freshest and most surprising proposals within the local electronic scene, standing out for her musical sensibility and her ability to connect with the crowd from an authentic vibe.",
+        "Her sound moves between house, funky house and disco, building sets loaded with groove, elegance and energy, where every track is selected with intent to create a dynamic and immersive experience on the floor.",
+        "Along her career she has performed at key spaces of the scene, including PIMP, Tito Club, Nimbo and Fauno, building a presence that has not gone unnoticed and quickly positioning her as an artist to follow within the circuit.",
+        "Beyond music, BRI5A also ventures into fashion, integrating an aesthetic proposal that complements her artistic identity and reinforces her vision within contemporary culture.",
+        "With a constantly growing project, BRI5A keeps expanding her sound and reach, taking her proposal to new spaces and audiences, always focused on creating connection, style and experience in every performance.",
       ],
     },
   },
