@@ -1,0 +1,8 @@
+{
+    "rewrites": [
+          {
+                  "source": "/__l5e/:path*",
+                  "destination": "https://id-preview--4c6f01da-5019-4d0e-a146-f2b0f75c90cb.lovable.app/__l5e/:path*"
+          }
+    ]
+}
