@@ -13,6 +13,7 @@ import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,11 +28,26 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "11 · JUL", cityKey: "gdl", venue: "Tito Club · Showcase 006", status: "info", href: "https://es.ra.co/events/2486342" as string | null },
   { date: "TBA", cityKey: "tba", venue: "Showcase 007", status: "soon", href: null as string | null },
   { date: "TBA", cityKey: "tba", venue: "Showcase 008", status: "soon", href: null as string | null },
   { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
 ];
+
+const VIDEOS = [
+  { id: "CpaG0M-g-Oc", title: "Castt @ Los Gallos Garden" },
+  { id: "Xgmd6Cf8psM", title: "Tropikos B2B OSKR @ Los Gallos Garden" },
+  { id: "XxspYrynKvk", title: "Tropikos B2B OSKR B2B Meza B2B Erick V @ Los Gallos Garden" },
+  { id: "vDDCt_a6RfI", title: "Redhead @ Tito Club" },
+];
+
+const NAV_LINKS = [
+  { kind: "route", to: "/roster", key: "nav.artists" },
+  { kind: "route", to: "/showcases", key: "nav.showcases" },
+  { kind: "hash", to: "#video", key: "nav.video" },
+  { kind: "hash", to: "#agenda", key: "nav.agenda" },
+  { kind: "hash", to: "#nosotros", key: "nav.about" },
+  { kind: "hash", to: "#contacto", key: "nav.contact" },
+] as const;
 
 const RELEASES = ["TLM·004", "TLM·003", "TLM·002", "TLM·001"];
 
