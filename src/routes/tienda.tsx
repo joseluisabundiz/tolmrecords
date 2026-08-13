@@ -3,6 +3,8 @@ import { useState } from "react";
 import { z } from "zod";
 
 import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
+import brandMono from "@/assets/brand-monogram.png.asset.json";
+import brandCircles from "@/assets/brand-circles.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import release1 from "@/assets/release-1.jpg";
@@ -145,12 +147,9 @@ function TiendaPage() {
       <header className="sticky top-0 z-40 border-b-2 border-black bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Link to="/" className="flex items-center gap-3">
-            <img src={mascotAsset.url} alt="Tölm" className="h-10 w-auto" />
-            <img
-              src={wordmarkGreenAsset.url}
-              alt="Tölm Records"
-              className="hidden h-8 w-auto sm:block"
-            />
+          <img src={logoAsset.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
+                      <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
+                      <img src={brandCircles.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
           </Link>
           <div className="flex items-center gap-3">
             <LangToggle />
