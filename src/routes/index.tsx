@@ -60,6 +60,7 @@ const LABEL_SOCIALS = {
 
 function Index() {
   const { t } = useI18n();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
@@ -82,26 +83,57 @@ function Index() {
 
         {/* Nav — three logos aligned */}
         <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-            <a href="#top" className="flex items-center gap-3">
-                        <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-28" />
-                        <span className="hidden h-16 w-px bg-accent/40 md:block" />
-                        <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto md:block md:h-20" />
-                                            <img src={brandCircles.url} alt="" aria-hidden className="hidden h-24 w-auto md:block md:h-28" />
+          <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
+            <a href="#top" className="flex min-w-0 items-center gap-2 md:gap-3">
+              <img src={mainLogo.url} alt="Tölm Records" className="h-11 w-auto shrink-0 sm:h-14 md:h-24 lg:h-28" />
+              <span className="h-8 w-px shrink-0 bg-accent/40 md:h-16" />
+              <img src={brandMono.url} alt="" aria-hidden className="h-9 w-auto shrink-0 sm:h-11 md:h-20" />
+              <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto shrink-0 sm:h-14 md:h-28" />
             </a>
             <nav className="hidden gap-8 lg:flex">
-              <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
-              <Link to="/showcases" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.showcases")}</Link>
-              <a href="#agenda" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.agenda")}</a>
-              <a href="#nosotros" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.about")}</a>
-              <a href="#contacto" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.contact")}</a>
+              {NAV_LINKS.map((l) =>
+                l.kind === "route" ? (
+                  <Link key={l.key} to={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
+                ) : (
+                  <a key={l.key} href={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</a>
+                )
+              )}
             </nav>
             <a
               href={`mailto:${LABEL_SOCIALS.email}`}
-              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent md:inline-block"
+              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block"
             >
               {t("nav.contact")}
             </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-label={t("nav.menu")}
+              className="inline-flex shrink-0 items-center gap-2 border-2 border-accent px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent lg:hidden"
+            >
+              <span className="flex flex-col gap-[3px]">
+                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "translate-y-[5px] rotate-45" : ""}`} />
+                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "opacity-0" : ""}`} />
+                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "-translate-y-[5px] -rotate-45" : ""}`} />
+              </span>
+              {t("nav.menu")}
+            </button>
+          </div>
+          {/* Mobile dropdown */}
+          <div className={`overflow-hidden border-t border-accent/30 bg-background transition-[max-height] duration-300 lg:hidden ${menuOpen ? "max-h-[520px]" : "max-h-0"}`}>
+            <nav className="mx-auto flex max-w-[1400px] flex-col divide-y divide-foreground/15 px-4">
+              {NAV_LINKS.map((l) =>
+                l.kind === "route" ? (
+                  <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
+                ) : (
+                  <a key={l.key} href={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</a>
+                )
+              )}
+              <a href={`mailto:${LABEL_SOCIALS.email}`} onClick={() => setMenuOpen(false)} className="my-4 inline-block border-2 border-accent bg-accent px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
+                {LABEL_SOCIALS.email}
+              </a>
+            </nav>
           </div>
         </header>
 
@@ -120,7 +152,7 @@ function Index() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram Tölm Records"
-            className="absolute right-6 top-6 z-20 inline-flex items-center gap-2 border-2 border-accent bg-background/70 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent backdrop-blur transition hover:bg-accent hover:text-ink"
+            className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 border-2 border-accent bg-background/70 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur transition hover:bg-accent hover:text-ink md:right-6 md:top-6 md:px-3 md:py-2 md:text-[11px]"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -129,7 +161,7 @@ function Index() {
             </svg>
             @tolmrecords
           </a>
-          <div className="relative mx-auto max-w-[1400px] px-6 pb-16 pt-10 md:pt-16">
+          <div className="relative mx-auto max-w-[1400px] px-5 pb-14 pt-16 md:px-6 md:pb-16 md:pt-16">
             <div className="w-full">
               <div className="mb-8 flex items-center gap-4">
                 <img src={mascotAsset.url} alt="Tölm mascota" className="h-16 w-auto md:h-20" />
@@ -137,7 +169,7 @@ function Index() {
                   {t("hero.season")}<br />{t("hero.season2")}
                 </p>
               </div>
-              <h1 className="w-full font-display text-[13vw] leading-[0.86] tracking-[-0.01em] md:text-[10.5vw] lg:text-[9.2vw]">
+              <h1 className="w-full break-words font-display text-[11vw] leading-[1.02] tracking-[-0.01em] md:text-[10.5vw] md:leading-[0.9] lg:text-[9.2vw]">
                 TÖLM RECORDS<br />
                 <span className="text-accent">HOUSE / TECH HOUSE</span><br />
                 {t("hero.h1c")} MÉXICO.
