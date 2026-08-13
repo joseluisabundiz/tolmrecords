@@ -68,10 +68,10 @@ function Index() {
         <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
             <a href="#top" className="flex items-center gap-3">
-              <img src={mainLogo.url} alt="Tölm Records" className="h-12 w-auto md:h-16" />
-              <span className="hidden h-10 w-px bg-accent/40 md:block" />
-              <img src={brandMono.url} alt="" aria-hidden className="hidden h-10 w-auto md:block md:h-12" />
-              <img src={brandCircles.url} alt="" aria-hidden className="hidden h-8 w-auto md:block md:h-10" />
+                        <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-28" />
+                        <span className="hidden h-16 w-px bg-accent/40 md:block" />
+                        <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto md:block md:h-20" />
+                        <img src={brandCircles.url} alt="" aria-hidden className="hidden h-14 w-auto md:block md:h-16" />
             </a>
             <nav className="hidden gap-8 lg:flex">
               <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
