@@ -462,11 +462,11 @@ function Index() {
                 const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
                 const statusLabel = s.status === "info" ? t("ag.info") : t("ag.soon");
                 return (
-                  <li key={s.date + s.venue} className="group grid grid-cols-12 items-center gap-4 py-6 transition hover:bg-foreground hover:text-background">
-                    <span className="col-span-3 font-display text-2xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
-                    <span className="col-span-4 font-display text-2xl tracking-tight md:col-span-3 md:text-3xl">{cityLabel}</span>
-                    <span className="col-span-5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5">{s.venue}</span>
-                    <span className="col-span-12 text-right md:col-span-2 pr-2">
+                  <li key={s.date + s.venue} className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 py-5 transition hover:bg-foreground hover:text-background md:py-6">
+                    <span className="col-span-4 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
+                    <span className="col-span-8 font-display text-xl tracking-tight md:col-span-3 md:text-3xl">{cityLabel}</span>
+                    <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">{s.venue}</span>
+                    <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
                         <a href={s.href} target="_blank" rel="noopener noreferrer"
                           className="inline-block border border-accent bg-accent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition group-hover:bg-cream group-hover:text-ink group-hover:border-cream">
