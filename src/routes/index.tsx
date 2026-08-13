@@ -397,6 +397,55 @@ function Index() {
           </div>
         </section>
 
+        {/* VIDEO */}
+        <section id="video" className="border-b border-foreground/15 bg-background">
+          <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-6 md:py-24">
+            <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("vid.eyebrow")}</p>
+                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("vid.title")}</h2>
+                <p className="mt-4 max-w-xl text-sm text-foreground/75 md:text-base">{t("vid.desc")}</p>
+              </div>
+              <a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
+                {t("vid.all")}
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {VIDEOS.map((v) => (
+                <a
+                  key={v.id}
+                  href={`https://www.youtube.com/watch?v=${v.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
+                >
+                  <div className="relative aspect-video w-full overflow-hidden bg-ink">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&modestbranding=1&playsinline=1&rel=0`}
+                      title={v.title}
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      loading="lazy"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    />
+                    <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
+                    <span className="absolute bottom-3 left-3 bg-accent px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink md:text-[10px]">
+                      {t("vid.muted")}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 p-4">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-display text-lg tracking-tight md:text-2xl">{v.title}</h3>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">Tölm Records</p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.watch")} →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* AGENDA */}
         <section id="agenda" className="border-b border-foreground/15">
           <div className="mx-auto max-w-[1400px] px-6 py-24">
