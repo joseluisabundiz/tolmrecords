@@ -71,7 +71,7 @@ function Index() {
                         <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-28" />
                         <span className="hidden h-16 w-px bg-accent/40 md:block" />
                         <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto md:block md:h-20" />
-                        <img src={brandCircles.url} alt="" aria-hidden className="hidden h-14 w-auto md:block md:h-16" />
+                                  <img src={brandCircles.url} alt="" aria-hidden className="hidden h-16 w-auto md:block md:h-20" />
             </a>
             <nav className="hidden gap-8 lg:flex">
               <Link to="/roster" className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t("nav.artists")}</Link>
@@ -443,9 +443,9 @@ function Index() {
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <img src={mainLogo.url} alt="Tölm Records" className="h-20 w-auto md:h-24" />
-                <img src={brandMono.url} alt="" aria-hidden className="h-14 w-auto md:h-16" />
-                <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto md:h-12" />
+                            <img src={mainLogo.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
+                            <img src={brandMono.url} alt="" aria-hidden className="h-16 w-auto md:h-20" />
+                            <img src={brandCircles.url} alt="" aria-hidden className="h-16 w-auto md:h-20" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
