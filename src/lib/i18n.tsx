@@ -135,6 +135,18 @@ export const T: Dict = {
     en: "Every night we have built. Line-ups, venues and gallery of all the chapters.",
   },
   "sc.watch.cta": { es: "Ver todos los showcases →", en: "See all showcases →" },
+  // videos
+  "vid.eyebrow": { es: "— 05 / Video", en: "— 05 / Video" },
+  "vid.title": { es: "Video", en: "Video" },
+  "vid.desc": {
+    es: "Sets grabados en nuestros showcases. Da click para verlos completos, con audio, en YouTube.",
+    en: "Sets recorded at our showcases. Click to watch them in full, with sound, on YouTube.",
+  },
+  "vid.watch": { es: "Ver en YouTube", en: "Watch on YouTube" },
+  "vid.muted": { es: "Sin audio · click para YouTube", en: "Muted · click for YouTube" },
+  "vid.all": { es: "Ver canal completo →", en: "See full channel →" },
+  "nav.video": { es: "Video", en: "Video" },
+  "nav.menu": { es: "Menú", en: "Menu" },
   // privacy
   "pr.title": { es: "Aviso de Privacidad", en: "Privacy Notice" },
   "pr.intro": {
