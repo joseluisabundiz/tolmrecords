@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
+import brandMono from "@/assets/brand-monogram.png.asset.json";
+import brandCircles from "@/assets/brand-circles.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 export const Route = createFileRoute("/aviso-privacidad")({
@@ -22,7 +24,9 @@ function PrivacyPage() {
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Tölm Records" className="h-12 w-auto md:h-14" />
+                      <img src={logoAsset.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
+                      <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
+                      <img src={brandCircles.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
           </Link>
           <div className="flex items-center gap-4">
             <LangToggle />
