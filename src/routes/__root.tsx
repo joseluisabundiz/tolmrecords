@@ -15,6 +15,7 @@ import faviconAsset from "../assets/tolm-favicon-wordmark.png";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import { InstagramFab } from "../components/InstagramFab";
+import { Header } from "../components/Header";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 import ogImage from "../assets/TM-07.png";
 function NotFoundComponent() {
@@ -112,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
-}),
+  }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -154,9 +155,11 @@ function RootComponent() {
         <InstagramFab />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <div className="relative z-10">
+          <Header />
           <Outlet />
         </div>
       </I18nProvider>
     </QueryClientProvider>
   );
 }
+
