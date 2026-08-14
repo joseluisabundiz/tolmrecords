@@ -529,8 +529,9 @@ function Index() {
               <ul className="mt-4 space-y-2 font-display text-lg">
                 <li><Link to="/roster" className="hover:text-accent">{t("nav.artists")}</Link></li>
                 <li><Link to="/showcases" className="hover:text-accent">{t("nav.showcases")}</Link></li>
-                <li><a href="#agenda" className="hover:text-accent">{t("nav.agenda")}</a></li>
-                <li><a href="#nosotros" className="hover:text-accent">{t("nav.about")}</a></li>
+                <li><Link to="/videos" className="hover:text-accent">{t("nav.video")}</Link></li>
+                <li><Link to="/" hash="agenda" className="hover:text-accent">{t("nav.agenda")}</Link></li>
+                <li><Link to="/" hash="nosotros" className="hover:text-accent">{t("nav.about")}</Link></li>
               </ul>
             </div>
             <div className="col-span-6 md:col-span-2">

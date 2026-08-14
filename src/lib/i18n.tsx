@@ -139,11 +139,11 @@ export const T: Dict = {
   "vid.eyebrow": { es: "— 05 / Video", en: "— 05 / Video" },
   "vid.title": { es: "Video", en: "Video" },
   "vid.desc": {
-    es: "Sets grabados en nuestros showcases. Da click para verlos completos, con audio, en YouTube.",
-    en: "Sets recorded at our showcases. Click to watch them in full, with sound, on YouTube.",
+    es: "Sets grabados en nuestros showcases y radio. Da click para verlos completos, con audio, en nuestra sección de videos.",
+    en: "Sets recorded at our showcases and radio. Click to watch them in full, with sound, in our videos section.",
   },
   "vid.watch": { es: "Ver en YouTube", en: "Watch on YouTube" },
-  "vid.muted": { es: "Sin audio · click para YouTube", en: "Muted · click for YouTube" },
+  "vid.muted": { es: "Sin audio · click para ver", en: "Muted · click to watch" },
   "vid.all": { es: "Ver canal completo →", en: "See full channel →" },
   "vid.page.desc": {
     es: "Todos nuestros sets en video: showcases, radio y sesiones B2B. Da click en cualquiera para reproducirlo aquí mismo.",
