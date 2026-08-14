@@ -130,7 +130,7 @@ const SHOWCASES: Showcase[] = [
     date: "11 · JUL · 2026",
     img: s006.url,
     lineup: [
-      "El Negroguerra",
+      "ElNegroguerra",
       "Geromme",
       "Oskr",
       "Pach",
