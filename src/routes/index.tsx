@@ -89,7 +89,7 @@ function Index() {
                 l.kind === "route" ? (
                   <Link key={l.key} to={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
                 ) : (
-                  <a key={l.key} href={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</a>
+                  <Link key={l.key} to="/" hash={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
                 )
               )}
             </nav>
@@ -97,7 +97,7 @@ function Index() {
               href={`mailto:${LABEL_SOCIALS.email}`}
               className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block"
             >
-              {t("nav.contact")}
+              {t("nav.write")}
             </a>
             <button
               type="button"
@@ -121,7 +121,7 @@ function Index() {
                 l.kind === "route" ? (
                   <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
                 ) : (
-                  <a key={l.key} href={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</a>
+                  <Link key={l.key} to="/" hash={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
                 )
               )}
               <a href={`mailto:${LABEL_SOCIALS.email}`} onClick={() => setMenuOpen(false)} className="my-4 inline-block border-2 border-accent bg-accent px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
@@ -140,21 +140,6 @@ function Index() {
             className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-[0.14] lg:block"
           />
           <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/75 via-background/85 to-background lg:block" />
-          {/* Hero social — always visible IG shortcut */}
-          <a
-            href={LABEL_SOCIALS.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram Tölm Records"
-            className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 border-2 border-accent bg-background/70 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur transition hover:bg-accent hover:text-ink md:right-6 md:top-6 md:px-3 md:py-2 md:text-[11px]"
-          >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            @tolmrecords
-          </a>
           <div className="relative mx-auto max-w-[1400px] px-5 pb-14 pt-16 md:px-6 md:pb-16 md:pt-16">
             <div className="w-full">
               <div className="mb-8 flex items-center gap-4">
