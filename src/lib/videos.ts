@@ -8,7 +8,7 @@ export type TolmVideo = {
 export const VIDEOS: TolmVideo[] = [
   {
     id: "KyLLaKJYHWE",
-    title: "Tropikos @ Rico Atardecer",
+    title: "Tropikos @ Rico AtardesetAtardesetAtardeset",
     artist: "Tropikos",
     context: "Opening Set for Nortec: Bostich + Fussible",
   },
