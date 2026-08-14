@@ -385,18 +385,16 @@ function Index() {
                 <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("vid.title")}</h2>
                 <p className="mt-4 max-w-xl text-sm text-foreground/75 md:text-base">{t("vid.desc")}</p>
               </div>
-              <a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
-                {t("vid.all")}
-              </a>
+              <Link to="/videos" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
+                {t("vid.seeAll")}
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {VIDEOS.map((v) => (
-                <a
+              {VIDEOS.slice(0, 4).map((v) => (
+                <Link
                   key={v.id}
-                  href={`https://www.youtube.com/watch?v=${v.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  to="/videos"
                   className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-ink">
@@ -417,9 +415,9 @@ function Index() {
                       <h3 className="truncate font-display text-lg tracking-tight md:text-2xl">{v.title}</h3>
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">Tölm Records</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.watch")} →</span>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.play")} →</span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
