@@ -11,6 +11,7 @@ import brandMono from "@/assets/brand-monogram.png.asset.json";
 import brandCircles from "@/assets/brand-circles.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
+import { VIDEOS } from "@/lib/videos";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
 import { useState } from "react";
@@ -33,20 +34,13 @@ const SHOWS = [
   { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
 ];
 
-const VIDEOS = [
-  { id: "CpaG0M-g-Oc", title: "Castt @ Los Gallos Garden" },
-  { id: "Xgmd6Cf8psM", title: "Tropikos B2B OSKR @ Los Gallos Garden" },
-  { id: "XxspYrynKvk", title: "Tropikos B2B OSKR B2B Meza B2B Erick V @ Los Gallos Garden" },
-  { id: "vDDCt_a6RfI", title: "Redhead @ Tito Club" },
-];
-
 const NAV_LINKS = [
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
-  { kind: "hash", to: "#video", key: "nav.video" },
-  { kind: "hash", to: "#agenda", key: "nav.agenda" },
-  { kind: "hash", to: "#nosotros", key: "nav.about" },
-  { kind: "hash", to: "#contacto", key: "nav.contact" },
+  { kind: "route", to: "/videos", key: "nav.video" },
+  { kind: "hash", to: "agenda", key: "nav.agenda" },
+  { kind: "hash", to: "nosotros", key: "nav.about" },
+  { kind: "hash", to: "contacto", key: "nav.contact" },
 ] as const;
 
 const RELEASES = ["TLM·004", "TLM·003", "TLM·002", "TLM·001"];
@@ -95,7 +89,7 @@ function Index() {
                 l.kind === "route" ? (
                   <Link key={l.key} to={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
                 ) : (
-                  <a key={l.key} href={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</a>
+                  <Link key={l.key} to="/" hash={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
                 )
               )}
             </nav>
@@ -103,7 +97,7 @@ function Index() {
               href={`mailto:${LABEL_SOCIALS.email}`}
               className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block"
             >
-              {t("nav.contact")}
+              {t("nav.write")}
             </a>
             <button
               type="button"
@@ -127,7 +121,7 @@ function Index() {
                 l.kind === "route" ? (
                   <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
                 ) : (
-                  <a key={l.key} href={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</a>
+                  <Link key={l.key} to="/" hash={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
                 )
               )}
               <a href={`mailto:${LABEL_SOCIALS.email}`} onClick={() => setMenuOpen(false)} className="my-4 inline-block border-2 border-accent bg-accent px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
@@ -146,21 +140,6 @@ function Index() {
             className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-[0.14] lg:block"
           />
           <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/75 via-background/85 to-background lg:block" />
-          {/* Hero social — always visible IG shortcut */}
-          <a
-            href={LABEL_SOCIALS.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram Tölm Records"
-            className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 border-2 border-accent bg-background/70 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur transition hover:bg-accent hover:text-ink md:right-6 md:top-6 md:px-3 md:py-2 md:text-[11px]"
-          >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            @tolmrecords
-          </a>
           <div className="relative mx-auto max-w-[1400px] px-5 pb-14 pt-16 md:px-6 md:pb-16 md:pt-16">
             <div className="w-full">
               <div className="mb-8 flex items-center gap-4">
@@ -406,18 +385,16 @@ function Index() {
                 <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("vid.title")}</h2>
                 <p className="mt-4 max-w-xl text-sm text-foreground/75 md:text-base">{t("vid.desc")}</p>
               </div>
-              <a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
-                {t("vid.all")}
-              </a>
+              <Link to="/videos" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
+                {t("vid.seeAll")}
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {VIDEOS.map((v) => (
-                <a
+              {VIDEOS.slice(0, 4).map((v) => (
+                <Link
                   key={v.id}
-                  href={`https://www.youtube.com/watch?v=${v.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  to="/videos"
                   className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-ink">
@@ -438,9 +415,9 @@ function Index() {
                       <h3 className="truncate font-display text-lg tracking-tight md:text-2xl">{v.title}</h3>
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">Tölm Records</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.watch")} →</span>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.play")} →</span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -552,8 +529,9 @@ function Index() {
               <ul className="mt-4 space-y-2 font-display text-lg">
                 <li><Link to="/roster" className="hover:text-accent">{t("nav.artists")}</Link></li>
                 <li><Link to="/showcases" className="hover:text-accent">{t("nav.showcases")}</Link></li>
-                <li><a href="#agenda" className="hover:text-accent">{t("nav.agenda")}</a></li>
-                <li><a href="#nosotros" className="hover:text-accent">{t("nav.about")}</a></li>
+                <li><Link to="/videos" className="hover:text-accent">{t("nav.video")}</Link></li>
+                <li><Link to="/" hash="agenda" className="hover:text-accent">{t("nav.agenda")}</Link></li>
+                <li><Link to="/" hash="nosotros" className="hover:text-accent">{t("nav.about")}</Link></li>
               </ul>
             </div>
             <div className="col-span-6 md:col-span-2">

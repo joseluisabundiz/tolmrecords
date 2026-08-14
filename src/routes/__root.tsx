@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import faviconAsset from "../assets/tolm-favicon-wordmark.png";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
+import { InstagramFab } from "../components/InstagramFab";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 import ogImage from "../assets/TM-07.png";
 function NotFoundComponent() {
@@ -100,8 +101,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", type: "image/png", href: faviconAsset },
+      { rel: "icon", type: "image/x-icon", sizes: "48x48", href: "/favicon.ico" },
       { rel: "icon", type: "image/png", sizes: "180x180", href: "/favicon.png" },
-      { rel: "shortcut icon", type: "image/png", href: "/favicon.png" },
+      { rel: "shortcut icon", type: "image/x-icon", href: "/favicon.ico" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -149,6 +151,7 @@ function RootComponent() {
           }}
         />
         <TolmCursor />
+        <InstagramFab />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <div className="relative z-10">
           <Outlet />
