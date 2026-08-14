@@ -11,6 +11,7 @@ import brandMono from "@/assets/brand-monogram.png.asset.json";
 import brandCircles from "@/assets/brand-circles.png.asset.json";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
+import { VIDEOS } from "@/lib/videos";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
 import { useState } from "react";
@@ -33,20 +34,13 @@ const SHOWS = [
   { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
 ];
 
-const VIDEOS = [
-  { id: "CpaG0M-g-Oc", title: "Castt @ Los Gallos Garden" },
-  { id: "Xgmd6Cf8psM", title: "Tropikos B2B OSKR @ Los Gallos Garden" },
-  { id: "XxspYrynKvk", title: "Tropikos B2B OSKR B2B Meza B2B Erick V @ Los Gallos Garden" },
-  { id: "vDDCt_a6RfI", title: "Redhead @ Tito Club" },
-];
-
 const NAV_LINKS = [
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
-  { kind: "hash", to: "#video", key: "nav.video" },
-  { kind: "hash", to: "#agenda", key: "nav.agenda" },
-  { kind: "hash", to: "#nosotros", key: "nav.about" },
-  { kind: "hash", to: "#contacto", key: "nav.contact" },
+  { kind: "route", to: "/videos", key: "nav.video" },
+  { kind: "hash", to: "agenda", key: "nav.agenda" },
+  { kind: "hash", to: "nosotros", key: "nav.about" },
+  { kind: "hash", to: "contacto", key: "nav.contact" },
 ] as const;
 
 const RELEASES = ["TLM·004", "TLM·003", "TLM·002", "TLM·001"];
