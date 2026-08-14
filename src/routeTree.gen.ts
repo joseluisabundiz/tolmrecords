@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as ShowcasesRouteImport } from './routes/showcases'
 import { Route as RosterRouteImport } from './routes/roster'
@@ -16,6 +17,11 @@ import { Route as AvisoPrivacidadRouteImport } from './routes/aviso-privacidad'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtistasSlugRouteImport } from './routes/artistas.$slug'
 
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TiendaRoute = TiendaRouteImport.update({
   id: '/tienda',
   path: '/tienda',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
+  '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
+  '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
+  '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/showcases'
     | '/tienda'
+    | '/videos'
     | '/artistas/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/showcases'
     | '/tienda'
+    | '/videos'
     | '/artistas/$slug'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/showcases'
     | '/tienda'
+    | '/videos'
     | '/artistas/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -105,11 +117,19 @@ export interface RootRouteChildren {
   RosterRoute: typeof RosterRoute
   ShowcasesRoute: typeof ShowcasesRoute
   TiendaRoute: typeof TiendaRoute
+  VideosRoute: typeof VideosRoute
   ArtistasSlugRoute: typeof ArtistasSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tienda': {
       id: '/tienda'
       path: '/tienda'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   RosterRoute: RosterRoute,
   ShowcasesRoute: ShowcasesRoute,
   TiendaRoute: TiendaRoute,
+  VideosRoute: VideosRoute,
   ArtistasSlugRoute: ArtistasSlugRoute,
 }
 export const routeTree = rootRouteImport

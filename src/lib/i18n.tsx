@@ -145,6 +145,14 @@ export const T: Dict = {
   "vid.watch": { es: "Ver en YouTube", en: "Watch on YouTube" },
   "vid.muted": { es: "Sin audio · click para YouTube", en: "Muted · click for YouTube" },
   "vid.all": { es: "Ver canal completo →", en: "See full channel →" },
+  "vid.page.desc": {
+    es: "Todos nuestros sets en video: showcases, radio y sesiones B2B. Da click en cualquiera para reproducirlo aquí mismo.",
+    en: "All our video sets: showcases, radio and B2B sessions. Click any of them to play it right here.",
+  },
+  "vid.play": { es: "Reproducir", en: "Play" },
+  "vid.featured": { es: "Destacado", en: "Featured" },
+  "vid.seeAll": { es: "Ver todos los videos →", en: "See all videos →" },
+  "nav.write": { es: "Escríbenos :)", en: "Write to us :)" },
   "nav.video": { es: "Video", en: "Video" },
   "nav.menu": { es: "Menú", en: "Menu" },
   // privacy
