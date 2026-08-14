@@ -266,7 +266,7 @@ function ShowcasesPage() {
           </h2>
           <div className="flex flex-wrap gap-3">
             
-              href="mailto:info@tolmrecords.com"
+              <a href="mailto:info@tolmrecords.com"
               className="rounded-full border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:bg-transparent hover:text-ink"
             >
               {t("nav.contact")}
