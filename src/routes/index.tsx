@@ -43,82 +43,11 @@ const LABEL_SOCIALS = {
 
 function Index() {
   const { t } = useI18n();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
       <IntroScreen />
       <main className="grain min-h-screen bg-background text-foreground">
-        {/* Top utility bar */}
-        <div className="border-b border-foreground/15 bg-background">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
-            <span>{t("top.est")}</span>
-            <div className="hidden gap-6 md:flex">
-              <span>{t("top.tag")}</span>
-              <span>{t("top.collective")}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-accent">{t("top.live")}</span>
-              <LangToggle />
-            </div>
-          </div>
-        </div>
-
-        {/* Nav — three logos aligned */}
-        <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
-            <a href="#top" className="flex min-w-0 items-center gap-2 md:gap-3">
-              <img src={mainLogo.url} alt="Tölm Records" className="h-11 w-auto shrink-0 sm:h-14 md:h-24 lg:h-28" />
-              <span className="h-8 w-px shrink-0 bg-accent/40 md:h-16" />
-              <img src={brandMono.url} alt="" aria-hidden className="h-9 w-auto shrink-0 sm:h-11 md:h-20" />
-              <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto shrink-0 sm:h-14 md:h-28" />
-            </a>
-            <nav className="hidden gap-8 lg:flex">
-              {NAV_LINKS.map((l) =>
-                l.kind === "route" ? (
-                  <Link key={l.key} to={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
-                ) : (
-                  <Link key={l.key} to="/" hash={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
-                )
-              )}
-            </nav>
-            <a
-              href={`mailto:${LABEL_SOCIALS.email}`}
-              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block"
-            >
-              {t("nav.write")}
-            </a>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-expanded={menuOpen}
-              aria-label={t("nav.menu")}
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-accent px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent lg:hidden"
-            >
-              <span className="flex flex-col gap-[3px]">
-                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "translate-y-[5px] rotate-45" : ""}`} />
-                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "opacity-0" : ""}`} />
-                <span className={`block h-[2px] w-4 bg-accent transition ${menuOpen ? "-translate-y-[5px] -rotate-45" : ""}`} />
-              </span>
-              {t("nav.menu")}
-            </button>
-          </div>
-          {/* Mobile dropdown */}
-          <div className={`overflow-hidden border-t border-accent/30 bg-background transition-[max-height] duration-300 lg:hidden ${menuOpen ? "max-h-[520px]" : "max-h-0"}`}>
-            <nav className="mx-auto flex max-w-[1400px] flex-col divide-y divide-foreground/15 px-4">
-              {NAV_LINKS.map((l) =>
-                l.kind === "route" ? (
-                  <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
-                ) : (
-                  <Link key={l.key} to="/" hash={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
-                )
-              )}
-              <a href={`mailto:${LABEL_SOCIALS.email}`} onClick={() => setMenuOpen(false)} className="my-4 inline-block border-2 border-accent bg-accent px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
-                {LABEL_SOCIALS.email}
-              </a>
-            </nav>
-          </div>
-        </header>
 
         {/* HERO */}
         <section id="top" className="relative overflow-hidden border-b border-foreground/15">
