@@ -1,8 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
-import { useI18n, LangToggle } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/aviso-privacidad")({
   head: () => ({

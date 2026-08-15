@@ -1,9 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
-import { useI18n, LangToggle } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { ARTIST_MAP } from "@/lib/artists";
 import { SocialIcons } from "@/components/SocialIcons";
 import { Lightbox } from "@/components/Lightbox";

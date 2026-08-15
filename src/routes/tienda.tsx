@@ -3,15 +3,12 @@ import { useState } from "react";
 import { z } from "zod";
 
 import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import release1 from "@/assets/release-1.jpg";
 import release3 from "@/assets/release-3.jpg";
 import artist1 from "@/assets/artist-1.jpg";
 import { createCheckoutSession } from "@/lib/api/checkout.functions";
-import { LangToggle } from "@/lib/i18n";
 
 const SearchSchema = z.object({
   status: z.enum(["success", "cancel"]).optional(),
