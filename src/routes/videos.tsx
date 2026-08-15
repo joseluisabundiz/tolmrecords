@@ -1,9 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
-import { LangToggle, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { VIDEOS } from "@/lib/videos";
 
 export const Route = createFileRoute("/videos")({
@@ -28,30 +24,9 @@ export const Route = createFileRoute("/videos")({
 
 function VideosPage() {
   const { t } = useI18n();
-  const [active, setActive] = useState<string | null>(null);
 
   return (
     <main className="grain min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
-          <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
-            <img src={logoAsset.url} alt="Tölm Records" className="h-11 w-auto shrink-0 sm:h-14 md:h-20" />
-            <span className="h-8 w-px shrink-0 bg-accent/40 md:h-16" />
-            <img src={brandMono.url} alt="" aria-hidden className="h-9 w-auto shrink-0 sm:h-11 md:h-16" />
-            <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto shrink-0 sm:h-14 md:h-20" />
-          </Link>
-          <div className="flex items-center gap-4">
-            <LangToggle />
-            <Link to="/roster" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:inline">
-              {t("nav.roster")}
-            </Link>
-            <Link to="/" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent">
-              {t("nav.back")}
-            </Link>
-          </div>
-        </div>
-      </header>
-
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-6 md:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("vid.eyebrow")}</p>
@@ -65,42 +40,29 @@ function VideosPage() {
       <section className="border-b border-foreground/15">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 px-5 py-14 md:grid-cols-2 md:px-6 md:py-20">
           {VIDEOS.map((v, i) => (
-            <article
+            <a
               key={v.id}
+              href={`https://www.youtube.com/watch?v=${v.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`border-2 border-accent/40 bg-foreground/5 transition hover:border-accent ${i === 0 ? "md:col-span-2" : ""}`}
             >
-              <div className="relative aspect-video w-full overflow-hidden bg-ink">
-                {active === v.id ? (
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                    title={v.title}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setActive(v.id)}
-                    aria-label={`${t("vid.play")} — ${v.title}`}
-                    className="group absolute inset-0 h-full w-full"
-                  >
-                    <img
-                      src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-                      alt={v.title}
-                      loading={i === 0 ? "eager" : "lazy"}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute inset-0 bg-ink/30 transition group-hover:bg-ink/10" />
-                    <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-background/80 font-display text-2xl text-accent">
-                      ▶
-                    </span>
-                    {i === 0 && (
-                      <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
-                        {t("vid.featured")}
-                      </span>
-                    )}
-                  </button>
+              <div className="group relative aspect-video w-full overflow-hidden bg-ink">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&modestbranding=1&playsinline=1&rel=0`}
+                  title={v.title}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                />
+                <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
+                <span className="absolute bottom-3 left-3 bg-accent px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink md:text-[10px]">
+                  {t("vid.muted")}
+                </span>
+                {i === 0 && (
+                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+                    {t("vid.featured")}
+                  </span>
                 )}
               </div>
               <div className="flex items-center justify-between gap-4 p-4">
@@ -108,15 +70,11 @@ function VideosPage() {
                   <h2 className="truncate font-display text-lg tracking-tight md:text-2xl">{v.title}</h2>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">{v.context}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActive(v.id)}
-                  className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent hover:opacity-80"
-                >
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                   {t("vid.play")} →
-                </button>
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

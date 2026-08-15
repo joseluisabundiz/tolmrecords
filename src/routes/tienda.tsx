@@ -3,15 +3,12 @@ import { useState } from "react";
 import { z } from "zod";
 
 import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import release1 from "@/assets/release-1.jpg";
 import release3 from "@/assets/release-3.jpg";
 import artist1 from "@/assets/artist-1.jpg";
 import { createCheckoutSession } from "@/lib/api/checkout.functions";
-import { LangToggle } from "@/lib/i18n";
 
 const SearchSchema = z.object({
   status: z.enum(["success", "cancel"]).optional(),
@@ -144,24 +141,6 @@ function TiendaPage() {
       className="min-h-screen bg-background text-foreground"
       style={{ cursor: `url(${mascotAsset.url}) 16 16, auto` }}
     >
-      <header className="sticky top-0 z-40 border-b-2 border-black bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
-                      <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
-                      <img src={brandCircles.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
-          </Link>
-          <div className="flex items-center gap-3">
-            <LangToggle />
-            <Link
-              to="/"
-              className="border-2 border-black px-3 py-2 text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-primary-foreground"
-            >
-              ← Volver
-            </Link>
-          </div>
-        </div>
-      </header>
 
       <section className="border-b-2 border-black bg-primary text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
