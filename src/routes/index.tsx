@@ -312,10 +312,12 @@ function Index() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {VIDEOS.slice(0, 4).map((v) => (
-                <Link
+              {FEED_VIDEO_IDS.map((id) => VIDEOS.find((x) => x.id === id)).filter((v): v is (typeof VIDEOS)[number] => Boolean(v)).map((v) => (
+                <a
                   key={v.id}
-                  to="/videos"
+                  href={`https://www.youtube.com/watch?v=${v.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-ink">
@@ -338,7 +340,7 @@ function Index() {
                     </div>
                     <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.play")} →</span>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           </div>
