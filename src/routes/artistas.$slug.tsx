@@ -61,24 +61,6 @@ function ArtistPage() {
 
   return (
     <main className="grain min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-          <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
-                      <img src={brandMono.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
-                      <img src={brandCircles.url} alt="" aria-hidden className="hidden h-16 w-auto sm:block md:h-20" />
-          </Link>
-          <div className="flex items-center gap-4">
-            <LangToggle />
-            <Link to="/roster" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:inline">
-              {t("nav.roster")}
-            </Link>
-            <Link to="/" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent">
-              {t("nav.back")}
-            </Link>
-          </div>
-        </div>
-      </header>
 
       <section className="border-b border-foreground/15">
         <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16 md:py-24">
