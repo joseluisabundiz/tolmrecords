@@ -1,20 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
-import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
 import manifesto2 from "@/assets/manifesto-2.jpg.asset.json";
 import manifesto3 from "@/assets/manifesto-3.jpg.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
-import { useI18n, LangToggle } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { ARTISTS } from "@/lib/artists";
 import { VIDEOS } from "@/lib/videos";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
-import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,14 +30,7 @@ const SHOWS = [
   { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
 ];
 
-const NAV_LINKS = [
-  { kind: "route", to: "/roster", key: "nav.artists" },
-  { kind: "route", to: "/showcases", key: "nav.showcases" },
-  { kind: "route", to: "/videos", key: "nav.video" },
-  { kind: "hash", to: "agenda", key: "nav.agenda" },
-  { kind: "hash", to: "nosotros", key: "nav.about" },
-  { kind: "hash", to: "contacto", key: "nav.contact" },
-] as const;
+const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
 
 const RELEASES = ["TLM·004", "TLM·003", "TLM·002", "TLM·001"];
 
