@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
+import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
+import brandMono from "@/assets/brand-monogram.png.asset.json";
+import brandCircles from "@/assets/brand-circles.png.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
