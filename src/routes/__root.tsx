@@ -11,7 +11,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import faviconAsset from "../assets/tolm-favicon-wordmark.png";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import { InstagramFab } from "../components/InstagramFab";
