@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
-import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -96,6 +94,9 @@ function Index() {
                   preload="metadata"
                   className="h-full w-full object-cover"
                 />
+                <div className="pointer-events-none absolute left-4 top-4 rounded-xl bg-ink/35 px-3 py-2 backdrop-blur-sm">
+                  <AnimatedLogo height={40} heightMd={64} ratio={2.6} onMedia />
+                </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   <span>{t("hero.hq")}</span>
                   <span>N 20.67° / W 103.36°</span>
@@ -440,9 +441,7 @@ function Index() {
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                            <img src={mainLogo.url} alt="Tölm Records" className="h-16 w-auto md:h-20" />
-                            <img src={brandMono.url} alt="" aria-hidden className="h-16 w-auto md:h-20" />
-                                      <img src={brandCircles.url} alt="" aria-hidden className="h-24 w-auto md:h-28" />
+                <AnimatedLogo height={64} heightMd={80} ratio={2.6} />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>

@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
-import brandMono from "@/assets/brand-monogram.png.asset.json";
-import brandCircles from "@/assets/brand-circles.png.asset.json";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 const NAV_LINKS = [
@@ -41,10 +39,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
           <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
-            <img src={mainLogo.url} alt="Tölm Records" className="h-11 w-auto shrink-0 sm:h-14 md:h-24 lg:h-28" />
-            <span className="h-8 w-px shrink-0 bg-accent/40 md:h-16" />
-            <img src={brandMono.url} alt="" aria-hidden className="h-9 w-auto shrink-0 sm:h-11 md:h-20" />
-            <img src={brandCircles.url} alt="" aria-hidden className="h-10 w-auto shrink-0 sm:h-14 md:h-28" />
+            <AnimatedLogo height={48} heightMd={92} ratio={2.6} />
           </Link>
           <nav className="hidden gap-8 lg:flex">
             {NAV_LINKS.map((l) =>
