@@ -36,37 +36,19 @@ export function AnimatedLogo({
     const update = () => setReduced(mq.matches);
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (reduced) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % LOGOS.length);
-    }, HOLD_MS);
-    return () => window.clearInterval(id);
-  }, [reduced]);
-
-  const h = heightMd ?? height;
+    const hMd = heightMd ?? height;
 
   return (
     <span
-      className={`relative inline-block shrink-0 align-middle ${className}`}
+      className={`relative inline-block shrink-0 align-middle h-[var(--logo-h)] w-[calc(var(--logo-h)*var(--logo-ratio))] md:h-[var(--logo-h-md)] md:w-[calc(var(--logo-h-md)*var(--logo-ratio))] ${className}`}
       style={
         {
           "--logo-h": `${height}px`,
-          "--logo-h-md": `${h}px`,
-          height: "var(--logo-h)",
-          width: `calc(var(--logo-h) * ${ratio})`,
+          "--logo-h-md": `${hMd}px`,
+          "--logo-ratio": ratio,
         } as React.CSSProperties
       }
     >
-      <style>{`@media (min-width: 768px){[data-animated-logo]{height:var(--logo-h-md)!important;width:calc(var(--logo-h-md) * var(--logo-ratio))!important}}`}</style>
-      <span
-        data-animated-logo
-        className="absolute inset-0 block"
-        style={{ "--logo-ratio": ratio } as React.CSSProperties}
-      />
       {LOGOS.map((src, i) => (
         <img
           key={src}
