@@ -167,7 +167,7 @@ function TiendaPage() {
 
         <div className="mt-14 border-2 border-black bg-black p-6 text-white md:p-10">
           <div className="flex items-center gap-4">
-            <AnimatedLogo height={56} ratio={2.6} onMedia />
+            <AnimatedLogo height={72} ratio={2.8} onMedia />
             <div>
               <p className="text-xs font-black uppercase tracking-[0.3em] text-primary">
                 ¿Cómo funciona?

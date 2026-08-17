@@ -39,7 +39,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
           <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
-            <AnimatedLogo height={48} heightMd={92} ratio={2.6} />
+            <AnimatedLogo height={64} heightMd={120} ratio={2.8} />
           </Link>
           <nav className="hidden gap-8 lg:flex">
             {NAV_LINKS.map((l) =>
