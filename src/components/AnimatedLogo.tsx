@@ -5,7 +5,7 @@ import brandCircles from "@/assets/brand-circles.png.asset.json";
 
 const LOGOS = [mainLogo.url, brandMono.url, brandCircles.url];
 
-const HOLD_MS = 2200;
+const HOLD_MS = 1300;
 
 type Props = {
   /** Alto del contenedor en px (mobile) */
