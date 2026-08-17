@@ -4,6 +4,7 @@ import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 const NAV_LINKS = [
+  { kind: "route", to: "/", key: "nav.home" },
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
   { kind: "route", to: "/videos", key: "nav.video" },
