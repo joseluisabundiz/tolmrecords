@@ -36,7 +36,18 @@ export function AnimatedLogo({
     const update = () => setReduced(mq.matches);
     update();
     mq.addEventListener("change", update);
-    const hMd = heightMd ?? height;
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % LOGOS.length);
+    }, HOLD_MS);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  const hMd = heightMd ?? height;
 
   return (
     <span
