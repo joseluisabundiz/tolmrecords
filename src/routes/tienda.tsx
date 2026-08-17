@@ -2,7 +2,7 @@ import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 
-import logoAsset from "@/assets/tolm-main-logo.png.asset.json";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import wordmarkGreenAsset from "@/assets/tolm-wordmark-green.png.asset.json";
 import release1 from "@/assets/release-1.jpg";
@@ -167,7 +167,7 @@ function TiendaPage() {
 
         <div className="mt-14 border-2 border-black bg-black p-6 text-white md:p-10">
           <div className="flex items-center gap-4">
-            <img src={logoAsset.url} alt="" className="h-14 w-auto" />
+            <AnimatedLogo height={56} ratio={2.6} onMedia />
             <div>
               <p className="text-xs font-black uppercase tracking-[0.3em] text-primary">
                 ¿Cómo funciona?
