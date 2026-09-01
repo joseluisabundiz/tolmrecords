@@ -295,7 +295,7 @@ function ShowcasesPage() {
                       <span>→</span>
                     </button>
                   </div>
-                ) : (
+                ) : s.ticketUrl ? null : (
                   <div className="mt-6">
                     <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
                       {lang === "en" ? "Coming soon" : "Próximamente"}
