@@ -256,6 +256,34 @@ function ShowcasesPage() {
                   </ul>
                 </div>
 
+                {s.collabLogo ? (
+                  <div className="mt-8 flex items-center gap-4">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
+                      {lang === "en" ? "In collaboration with" : "En colaboración con"}
+                    </span>
+                    <img
+                      src={s.collabLogo}
+                      alt={s.collabName ?? ""}
+                      loading="lazy"
+                      className="h-5 w-auto invert md:h-6"
+                    />
+                  </div>
+                ) : null}
+
+                {s.ticketUrl ? (
+                  <div className="mt-6">
+                    <a
+                      href={s.ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
+                    >
+                      Tickets · RA
+                      <span>→</span>
+                    </a>
+                  </div>
+                ) : null}
+
                 {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">
                     <button
