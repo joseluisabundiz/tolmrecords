@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { EventTicker } from "@/components/EventTicker";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 const NAV_LINKS = [
