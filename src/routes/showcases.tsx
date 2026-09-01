@@ -7,6 +7,8 @@ import s003 from "@/assets/showcase-003.jpg.asset.json";
 import s004 from "@/assets/showcase-004.jpg.asset.json";
 import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
+import s007 from "@/assets/showcase-007-sakro.png.asset.json";
+import grooveLogo from "@/assets/groove-selektors.png.asset.json";
 import opening1 from "@/assets/opening-1.jpg.asset.json";
 import opening2 from "@/assets/opening-2.jpg.asset.json";
 import opening3 from "@/assets/opening-3.jpg.asset.json";
