@@ -143,6 +143,22 @@ const SHOWCASES: Showcase[] = [
       en: "Back at Tito Club for the sixth showcase: Bruja de Mentira. From 9 PM to 3 AM, six artists from the Tölm universe delivering tech house with attitude.",
     },
   },
+  {
+    n: "007",
+    title: "Sakro",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "05 · SEP · 2026",
+    img: s007.url,
+    lineup: ["Anguiano", "Ibid J", "Tropikos", "Yañez"],
+    description: {
+      es: "Séptimo capítulo: Sakro, una colaboración de Tölm Records con Groove Selektors en Tito Club. De 21:00 a 03:00, cuatro selectores marcando el ritual de la noche.",
+      en: "Seventh chapter: Sakro, a Tölm Records collaboration with Groove Selektors at Tito Club. From 21:00 to 03:00, four selectors driving the ritual of the night.",
+    },
+    ticketUrl: "https://es.ra.co/events/2523992",
+    collabLogo: grooveLogo.url,
+    collabName: "Groove Selektors",
+  },
 ];
 
 export const Route = createFileRoute("/showcases")({
