@@ -7,6 +7,8 @@ import s003 from "@/assets/showcase-003.jpg.asset.json";
 import s004 from "@/assets/showcase-004.jpg.asset.json";
 import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
+import s007 from "@/assets/showcase-007-sakro.png.asset.json";
+import grooveLogo from "@/assets/groove-selektors.png.asset.json";
 import opening1 from "@/assets/opening-1.jpg.asset.json";
 import opening2 from "@/assets/opening-2.jpg.asset.json";
 import opening3 from "@/assets/opening-3.jpg.asset.json";
@@ -34,6 +36,9 @@ type Showcase = {
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
+  ticketUrl?: string;
+  collabLogo?: string;
+  collabName?: string;
 };
 
 const SHOWCASES: Showcase[] = [
@@ -138,6 +143,22 @@ const SHOWCASES: Showcase[] = [
       en: "Back at Tito Club for the sixth showcase: Bruja de Mentira. From 9 PM to 3 AM, six artists from the Tölm universe delivering tech house with attitude.",
     },
   },
+  {
+    n: "007",
+    title: "Sakro",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "05 · SEP · 2026",
+    img: s007.url,
+    lineup: ["Anguiano", "Ibid J", "Tropikos", "Yañez"],
+    description: {
+      es: "Séptimo capítulo: Sakro, una colaboración de Tölm Records con Groove Selektors en Tito Club. De 21:00 a 03:00, cuatro selectores marcando el ritual de la noche.",
+      en: "Seventh chapter: Sakro, a Tölm Records collaboration with Groove Selektors at Tito Club. From 21:00 to 03:00, four selectors driving the ritual of the night.",
+    },
+    ticketUrl: "https://es.ra.co/events/2523992",
+    collabLogo: grooveLogo.url,
+    collabName: "Groove Selektors",
+  },
 ];
 
 export const Route = createFileRoute("/showcases")({
@@ -235,6 +256,34 @@ function ShowcasesPage() {
                   </ul>
                 </div>
 
+                {s.collabLogo ? (
+                  <div className="mt-8 flex items-center gap-4">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
+                      {lang === "en" ? "In collaboration with" : "En colaboración con"}
+                    </span>
+                    <img
+                      src={s.collabLogo}
+                      alt={s.collabName ?? ""}
+                      loading="lazy"
+                      className="h-5 w-auto invert md:h-6"
+                    />
+                  </div>
+                ) : null}
+
+                {s.ticketUrl ? (
+                  <div className="mt-6">
+                    <a
+                      href={s.ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
+                    >
+                      Tickets · RA
+                      <span>→</span>
+                    </a>
+                  </div>
+                ) : null}
+
                 {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">
                     <button
@@ -246,7 +295,7 @@ function ShowcasesPage() {
                       <span>→</span>
                     </button>
                   </div>
-                ) : (
+                ) : s.ticketUrl ? null : (
                   <div className="mt-6">
                     <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
                       {lang === "en" ? "Coming soon" : "Próximamente"}
