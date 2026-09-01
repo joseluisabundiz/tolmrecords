@@ -22,8 +22,6 @@ export function Header() {
 
   return (
     <>
-      <EventTicker />
-
       {/* Top utility bar */}
       <div className="border-b border-foreground/15 bg-background">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">
@@ -39,8 +37,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Nav — three logos aligned */}
+      {/* Nav — three logos aligned; ticker stays pinned while scrolling */}
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
+        <EventTicker />
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
           <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
             <AnimatedLogo height={64} heightMd={120} ratio={2.8} />
