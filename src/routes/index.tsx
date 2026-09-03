@@ -94,9 +94,6 @@ function Index() {
                   preload="metadata"
                   className="h-full w-full object-cover"
                 />
-                <div className="pointer-events-none absolute left-4 top-4 rounded-xl bg-ink/35 px-3 py-2 backdrop-blur-sm">
-                  <AnimatedLogo height={56} heightMd={88} ratio={2.8} onMedia />
-                </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   <span>{t("hero.hq")}</span>
                   <span>N 20.67° / W 103.36°</span>
