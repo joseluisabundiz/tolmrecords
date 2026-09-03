@@ -38,21 +38,7 @@ type Showcase = {
   city: string;
   date: string;
   img: string;
-  lineup: string[  {
-    n: "SESSIONS",
-    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
-    title: "Tölm Sessions — Tito Club",
-    venue: "Tito Club",
-    city: "Guadalajara",
-    date: "20 · NOV · 2026",
-    img: sSessionsTito.url,
-    lineup: ["Castt", "Sonic Bomer b2b Quimérico", "Oskr"],
-    description: {
-      es: "Jueves 20, de 9 PM a 3 AM en Tito Club. Tölm Sessions es nuestro formato pensado para la experiencia de club: en cada edición invitamos a artistas y DJs a tomar el control de la curaduría musical. Cada uno trae su propio sonido, su identidad y su visión de lo que debe sonar en la pista.",
-      en: "Thursday 20, 9 PM to 3 AM at Tito Club. Tölm Sessions is our club-focused format: each edition we invite artists and DJs to take control of the musical curation. Everyone brings their own sound, identity and vision of what the floor should hear.",
-    },
-  },
-];
+  lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
   ticketUrl?: string;
