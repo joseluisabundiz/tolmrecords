@@ -9,6 +9,9 @@ import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
 import s007 from "@/assets/showcase-007-sakro.png.asset.json";
 import sMejia from "@/assets/showcase-mejia.png.asset.json";
+import sBipBip from "@/assets/showcase-bipbip.jpg.asset.json";
+import sSunday from "@/assets/showcase-sunday-sessions.png.asset.json";
+import sSessionsTito from "@/assets/showcase-tolm-sessions-tito.png.asset.json";
 import grooveLogo from "@/assets/groove-selektors.png.asset.json";
 import opening1 from "@/assets/opening-1.jpg.asset.json";
 import opening2 from "@/assets/opening-2.jpg.asset.json";
@@ -73,6 +76,20 @@ const SHOWCASES: Showcase[] = [
     gallery: [cube.url, liveDj.url, tito1.url, tito2.url, tito3.url, tito4.url, tito5.url],
   },
   {
+    n: "BIPBIP",
+    label: { es: "Colaboración especial", en: "Special collaboration" },
+    title: "Tölm Records x Bip Bip Radio",
+    venue: "Bip Bip Radio",
+    city: "Guadalajara",
+    date: "02 · OCT · 2025",
+    img: sBipBip.url,
+    lineup: ["Tropikos", "Oskr", "Quimérico", "Kevin Zaf"],
+    description: {
+      es: "Colaboración especial con Bip Bip Radio, la radio independiente en línea que transmite sets y programas de la escena electrónica local. Cuatro selectores del universo Tölm tomaron la cabina para una transmisión de house y tech house sin filtros, pensada para escucharse en casa o en la carretera.",
+      en: "Special collaboration with Bip Bip Radio, the independent online radio broadcasting sets and shows from the local electronic scene. Four selectors from the Tölm universe took over the booth for an unfiltered house and tech house broadcast, made for listening at home or on the road.",
+    },
+  },
+  {
     n: "003",
     title: "Ritual of Souls",
     venue: "Gallos Garden",
@@ -103,6 +120,20 @@ const SHOWCASES: Showcase[] = [
     description: {
       es: "Takeover total en El Rey Mezcalería. Una noche donde el sello tomó las tornas de principio a fin, con residentes al frente y una selección afilada.",
       en: "Total takeover at El Rey Mezcalería. A night where the label took the reins from start to finish, with residents up front and a sharp selection.",
+    },
+  },
+  {
+    n: "SUNDAY",
+    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
+    title: "Sunday Sessions",
+    venue: "Tölm Records",
+    city: "Guadalajara",
+    date: "26 · ABR · 2026",
+    img: sSunday.url,
+    lineup: ["Bri5a", "Oskr", "Ana Julia"],
+    description: {
+      es: "Edición dominical de Tölm Sessions: a las 7:00 PM y sin cover, tres selectores toman la curaduría para una tarde-noche relajada donde el house se escucha en su versión más íntima.",
+      en: "Sunday edition of Tölm Sessions: 7:00 PM, no cover, three selectors take over the curation for a laid-back evening where house is heard in its most intimate form.",
     },
   },
   {
@@ -169,12 +200,26 @@ const SHOWCASES: Showcase[] = [
     img: s007.url,
     lineup: ["Sakro", "Anguiano", "Ibid J", "Tropikos", "Yañez"],
     description: {
-      es: "Colaboración especial: el DJ Sakro llega a Tito Club en noche de Tölm Records junto a Groove Selektors. De 21:00 a 03:00, cuatro selectores marcando el ritual de la noche.",
-      en: "Special collaboration: DJ Sakro lands at Tito Club for a Tölm Records night together with Groove Selektors. From 21:00 to 03:00, four selectors driving the ritual of the night.",
+      es: "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del House y Minimal. Con lanzamientos en Raum…Musik, Half Baked, Bon Vivant y Rawax, su sonido combina la profundidad de texturas crudas e influencias del Jazz, Soul y Hip-Hop. El 5 de septiembre llega a Tito Club con Groove Selektors® y TÖLM.",
+      en: "From Aguascalientes, Sakro has become one of Mexico's key references in House and Minimal. With releases on Raum…Musik, Half Baked, Bon Vivant and Rawax, his sound blends the depth of raw textures with Jazz, Soul and Hip-Hop influences. On September 5th he lands at Tito Club with Groove Selektors® and TÖLM.",
     },
     ticketUrl: "https://es.ra.co/events/2523992",
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
+  },
+  {
+    n: "SESSIONS",
+    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
+    title: "Tölm Sessions — Tito Club",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "20 · NOV · 2026",
+    img: sSessionsTito.url,
+    lineup: ["Castt", "Sonic Bomer b2b Quimérico", "Oskr"],
+    description: {
+      es: "Jueves 20, de 9 PM a 3 AM en Tito Club. Tölm Sessions es nuestro nuevo formato pensado especialmente para la experiencia de club: en cada edición invitamos a artistas y DJs a tomar el control de la curaduría musical. Cada uno trae su propio sonido, su propia identidad y su visión particular de lo que debe sonar en la pista.",
+      en: "Thursday 20, 9 PM to 3 AM at Tito Club. Tölm Sessions is our new club-focused format: each edition we invite artists and DJs to take control of the musical curation. Everyone brings their own sound, their own identity and their particular vision of what the floor should hear.",
+    },
   },
 ];
 
