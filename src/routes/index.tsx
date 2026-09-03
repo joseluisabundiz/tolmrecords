@@ -27,8 +27,7 @@ export const Route = createFileRoute("/")({
 
 const SHOWS = [
   { date: "05 SEP", cityKey: "gdl", venue: "Sakro · Tito Club — Tölm x Groove Selektors", status: "info", href: "https://es.ra.co/events/2523992" },
-  { date: "TBA", cityKey: "tba", venue: "Showcase 008", status: "soon", href: null as string | null },
-  { date: "TBA", cityKey: "tba", venue: "Tölm invita", status: "soon", href: null as string | null },
+  { date: "TBA", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", href: null as string | null },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -94,9 +93,6 @@ function Index() {
                   preload="metadata"
                   className="h-full w-full object-cover"
                 />
-                <div className="pointer-events-none absolute left-4 top-4 rounded-xl bg-ink/35 px-3 py-2 backdrop-blur-sm">
-                  <AnimatedLogo height={56} heightMd={88} ratio={2.8} onMedia />
-                </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   <span>{t("hero.hq")}</span>
                   <span>N 20.67° / W 103.36°</span>
@@ -374,7 +370,7 @@ function Index() {
                           {statusLabel}
                         </a>
                       ) : (
-                        <span className={`inline-block border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] ${muted ? "border-foreground/30 text-foreground/40 group-hover:border-background/30 group-hover:text-background/40" : "border-accent bg-accent text-ink"}`}>
+                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted ? "animate-pulse border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_45%,transparent)]" : "border-2 border-accent bg-accent text-ink"}`}>
                           {statusLabel}
                         </span>
                       )}

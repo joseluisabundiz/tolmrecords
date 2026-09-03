@@ -22,7 +22,7 @@ function TickerItem() {
         <img
           src={grooveLogo.url}
           alt="Groove Selektors"
-          className="h-7 w-auto md:h-9"
+          className="h-12 w-auto md:h-16"
         />
       </span>
       <span>·</span>
