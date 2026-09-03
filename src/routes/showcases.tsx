@@ -8,6 +8,7 @@ import s004 from "@/assets/showcase-004.jpg.asset.json";
 import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
 import s007 from "@/assets/showcase-007-sakro.png.asset.json";
+import sMejia from "@/assets/showcase-mejia.png.asset.json";
 import grooveLogo from "@/assets/groove-selektors.png.asset.json";
 import opening1 from "@/assets/opening-1.jpg.asset.json";
 import opening2 from "@/assets/opening-2.jpg.asset.json";
@@ -28,6 +29,7 @@ import { useState } from "react";
 
 type Showcase = {
   n: string;
+  label?: { es: string; en: string };
   title: string;
   venue: string;
   city: string;
@@ -124,6 +126,20 @@ const SHOWCASES: Showcase[] = [
     },
   },
   {
+    n: "ANIV",
+    label: { es: "Aniversario · Colaboración", en: "Anniversary · Collaboration" },
+    title: "Mejia — Tropikos First Anniversary",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "26 · JUN · 2026",
+    img: sMejia.url,
+    lineup: ["Mejia (Fünk Club)", "Geromme & Sergio", "Tropikos"],
+    description: {
+      es: "Tito Club presenta a Mejia (Fünk Club) en una noche muy especial: el primer aniversario de Tropikos. De 9 PM a 3 AM, una celebración de la música, la gente y todo lo que hemos construido juntos.",
+      en: "Tito Club presents Mejia (Fünk Club) on a very special night: Tropikos' first anniversary. From 9 PM to 3 AM, a celebration of the music, the people and everything we have built together.",
+    },
+  },
+  {
     n: "006",
     title: "Bruja de Mentira",
     venue: "Tito Club",
@@ -144,16 +160,17 @@ const SHOWCASES: Showcase[] = [
     },
   },
   {
-    n: "007",
+    n: "COLAB",
+    label: { es: "Colaboración especial", en: "Special collaboration" },
     title: "Sakro",
     venue: "Tito Club",
     city: "Guadalajara",
     date: "05 · SEP · 2026",
     img: s007.url,
-    lineup: ["Anguiano", "Ibid J", "Tropikos", "Yañez"],
+    lineup: ["Sakro", "Anguiano", "Ibid J", "Tropikos", "Yañez"],
     description: {
-      es: "Séptimo capítulo: Sakro, una colaboración de Tölm Records con Groove Selektors en Tito Club. De 21:00 a 03:00, cuatro selectores marcando el ritual de la noche.",
-      en: "Seventh chapter: Sakro, a Tölm Records collaboration with Groove Selektors at Tito Club. From 21:00 to 03:00, four selectors driving the ritual of the night.",
+      es: "Colaboración especial: el DJ Sakro llega a Tito Club en noche de Tölm Records junto a Groove Selektors. De 21:00 a 03:00, cuatro selectores marcando el ritual de la noche.",
+      en: "Special collaboration: DJ Sakro lands at Tito Club for a Tölm Records night together with Groove Selektors. From 21:00 to 03:00, four selectors driving the ritual of the night.",
     },
     ticketUrl: "https://es.ra.co/events/2523992",
     collabLogo: grooveLogo.url,
@@ -221,7 +238,7 @@ function ShowcasesPage() {
                     className="h-full w-full object-cover"
                   />
                   <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
-                    Showcase {s.n}
+                    {s.label ? s.label[lang] : `Showcase ${s.n}`}
                   </span>
                 </div>
               </div>
@@ -257,7 +274,7 @@ function ShowcasesPage() {
                 </div>
 
                 {s.collabLogo ? (
-                  <div className="mt-8 flex items-center gap-4">
+                  <div className="mt-8 flex flex-col items-start gap-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
                       {lang === "en" ? "In collaboration with" : "En colaboración con"}
                     </span>
@@ -265,7 +282,7 @@ function ShowcasesPage() {
                       src={s.collabLogo}
                       alt={s.collabName ?? ""}
                       loading="lazy"
-                      className="h-5 w-auto invert md:h-6"
+                      className="h-20 w-auto invert md:h-32"
                     />
                   </div>
                 ) : null}
