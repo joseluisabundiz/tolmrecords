@@ -370,7 +370,7 @@ function Index() {
                           {statusLabel}
                         </a>
                       ) : (
-                        <span className={`inline-block border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] ${muted ? "border-foreground/30 text-foreground/40 group-hover:border-background/30 group-hover:text-background/40" : "border-accent bg-accent text-ink"}`}>
+                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted ? "animate-pulse border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_45%,transparent)]" : "border-2 border-accent bg-accent text-ink"}`}>
                           {statusLabel}
                         </span>
                       )}
