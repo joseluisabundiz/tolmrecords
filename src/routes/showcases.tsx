@@ -207,6 +207,20 @@ const SHOWCASES: Showcase[] = [
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
   },
+  {
+    n: "SESSIONS",
+    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
+    title: "Tölm Sessions — Tito Club",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "20 · NOV · 2026",
+    img: sSessionsTito.url,
+    lineup: ["Castt", "Sonic Bomer b2b Quimérico", "Oskr"],
+    description: {
+      es: "Jueves 20, de 9 PM a 3 AM en Tito Club. Tölm Sessions es nuestro nuevo formato pensado especialmente para la experiencia de club: en cada edición invitamos a artistas y DJs a tomar el control de la curaduría musical. Cada uno trae su propio sonido, su propia identidad y su visión particular de lo que debe sonar en la pista.",
+      en: "Thursday 20, 9 PM to 3 AM at Tito Club. Tölm Sessions is our new club-focused format: each edition we invite artists and DJs to take control of the musical curation. Everyone brings their own sound, their own identity and their particular vision of what the floor should hear.",
+    },
+  },
 ];
 
 export const Route = createFileRoute("/showcases")({
