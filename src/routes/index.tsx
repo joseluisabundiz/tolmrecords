@@ -371,7 +371,7 @@ function Index() {
                           {statusLabel}
                         </a>
                       ) : (
-                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted ? "animate-pulse border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_45%,transparent)]" : "border-2 border-accent bg-accent text-ink"}`}>
+                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted && s.tone !== "light" ? "border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] group-hover:bg-ink" : "border-2 border-accent bg-accent text-ink"}`}>
                           {statusLabel}
                         </span>
                       )}
