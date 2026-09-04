@@ -10,6 +10,8 @@ import s006 from "@/assets/showcase-006.jpg.asset.json";
 import s007 from "@/assets/showcase-007-sakro.png.asset.json";
 import sMejia from "@/assets/showcase-mejia.png.asset.json";
 import sBipBip from "@/assets/showcase-bipbip.jpg.asset.json";
+import sInoportuno from "@/assets/showcase-inoportuno.mp4.asset.json";
+import sInoportunoPoster from "@/assets/showcase-inoportuno.jpg.asset.json";
 import sSunday from "@/assets/showcase-sunday-sessions.png.asset.json";
 import sSessionsTito from "@/assets/showcase-tolm-sessions-tito.png.asset.json";
 import grooveLogo from "@/assets/groove-selektors.png.asset.json";
@@ -38,6 +40,7 @@ type Showcase = {
   city: string;
   date: string;
   img: string;
+  video?: string;
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
@@ -56,8 +59,8 @@ const SHOWCASES: Showcase[] = [
     img: s001.url,
     lineup: ["Bruno Montaño", "The Kazilics", "Tropikos", "Tornero"],
     description: {
-      es: "La noche que encendió a Tölm Records. Nuestro primer showcase — la apertura oficial del sello — reunió a la comunidad en Fauno Bar Coctelería para trazar el punto de partida: house y tech house con groove, palmeras y actitud.",
-      en: "The night that lit Tölm Records. Our first showcase — the label's official opening — gathered the community at Fauno Bar Coctelería to set the starting point: house and tech house with groove, palms and attitude.",
+      es: "La apertura del sello. Cuatro selectores, un aforo pequeño y el punto de partida de todo lo que vino después.",
+      en: "The label's opening night. Four selectors, a small room, and the starting point for everything that followed.",
     },
     gallery: [opening1.url, opening2.url, opening3.url],
   },
@@ -70,14 +73,14 @@ const SHOWCASES: Showcase[] = [
     img: s002.url,
     lineup: ["Katal", "Oscar K", "Tropikos", "Redhead"],
     description: {
-      es: "El segundo capítulo del sello aterrizó en Tito Club. Una noche cargada de percusiones, low-end contundente y selecciones que empujaron a la pista sin descanso.",
-      en: "The label's second chapter landed at Tito Club. A night loaded with percussion, punchy low-end and selections that pushed the floor nonstop.",
+      es: "Segundo capítulo, primera noche en Tito Club. House y tech house de principio a fin.",
+      en: "Second chapter, first night at Tito Club. House and tech house from start to finish.",
     },
     gallery: [cube.url, liveDj.url, tito1.url, tito2.url, tito3.url, tito4.url, tito5.url],
   },
   {
     n: "BIPBIP",
-    label: { es: "Colaboración especial", en: "Special collaboration" },
+    label: { es: "Colaboración", en: "Collaboration" },
     title: "Tölm Records x Bip Bip Radio",
     venue: "Bip Bip Radio",
     city: "Guadalajara",
@@ -85,8 +88,8 @@ const SHOWCASES: Showcase[] = [
     img: sBipBip.url,
     lineup: ["Tropikos", "Oskr", "Quimérico", "Kevin Zaf"],
     description: {
-      es: "Colaboración especial con Bip Bip Radio, la radio independiente en línea que transmite sets y programas de la escena electrónica local. Cuatro selectores del universo Tölm tomaron la cabina para una transmisión de house y tech house sin filtros, pensada para escucharse en casa o en la carretera.",
-      en: "Special collaboration with Bip Bip Radio, the independent online radio broadcasting sets and shows from the local electronic scene. Four selectors from the Tölm universe took over the booth for an unfiltered house and tech house broadcast, made for listening at home or on the road.",
+      es: "Takeover en Bip Bip Radio, plataforma independiente en línea dedicada a la escena electrónica local. Cuatro sets grabados en cabina, sin pista de por medio.",
+      en: "Takeover at Bip Bip Radio, an independent online platform for the local electronic scene. Four booth sets, no dancefloor involved.",
     },
   },
   {
@@ -104,10 +107,24 @@ const SHOWCASES: Showcase[] = [
       "Guille Sagrado",
     ],
     description: {
-      es: "Tölm Records & Aferravers presentaron un ritual al aire libre en Los Gallos Garden: un viaje espiritual a través del sonido, el ritmo y la conexión.",
-      en: "Tölm Records & Aferravers presented an open-air ritual at Los Gallos Garden: a spiritual journey through sound, rhythm and connection.",
+      es: "Al aire libre, junto a Aferravers. Tres b2b y una noche larga en Gallos Garden.",
+      en: "Open air, alongside Aferravers. Three b2b sets and a long night at Gallos Garden.",
     },
     gallery: [gallos1.url, gallos2.url, gallos3.url, gallos4.url, gallos5.url],
+  },
+  {
+    n: "SESSIONS",
+    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
+    title: "Tölm Sessions — Tito Club",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "20 · NOV · 2025",
+    img: sSessionsTito.url,
+    lineup: ["Castt", "Sonic Bomer b2b Quimérico", "Oskr"],
+    description: {
+      es: "Tölm Sessions es nuestro formato de club: invitamos a artistas y DJs a tomar la curaduría de la noche. Jueves, de 9 PM a 3 AM en Tito Club.",
+      en: "Tölm Sessions is our club format: we invite artists and DJs to take over the night's curation. Thursday, 9 PM to 3 AM at Tito Club.",
+    },
   },
   {
     n: "004",
@@ -118,8 +135,23 @@ const SHOWCASES: Showcase[] = [
     img: s004.url,
     lineup: ["Tropikos", "Oskr", "The Kazilics"],
     description: {
-      es: "Takeover total en El Rey Mezcalería. Una noche donde el sello tomó las tornas de principio a fin, con residentes al frente y una selección afilada.",
-      en: "Total takeover at El Rey Mezcalería. A night where the label took the reins from start to finish, with residents up front and a sharp selection.",
+      es: "Noche completa a cargo del sello, con los residentes al frente.",
+      en: "A full night run by the label, with the residents up front.",
+    },
+  },
+  {
+    n: "INOPORTUNO",
+    label: { es: "Colaboración", en: "Collaboration" },
+    title: "Inoportuno",
+    venue: "Inoportuno",
+    city: "Guadalajara",
+    date: "09 · ABR · 2026",
+    img: sInoportunoPoster.url,
+    video: sInoportuno.url,
+    lineup: ["Warm Up: Tropikos b2b Oskr (Tölm Records)", "Bastián (4Letters)", "D'Hor (4Letters)"],
+    description: {
+      es: "Tropikos b2b Oskr abren la noche de Inoportuno, seguidos por Bastián y D'Hor de 4Letters.",
+      en: "Tropikos b2b Oskr open the Inoportuno night, followed by Bastián and D'Hor from 4Letters.",
     },
   },
   {
@@ -132,8 +164,8 @@ const SHOWCASES: Showcase[] = [
     img: sSunday.url,
     lineup: ["Bri5a", "Oskr", "Ana Julia"],
     description: {
-      es: "Edición dominical de Tölm Sessions: a las 7:00 PM y sin cover, tres selectores toman la curaduría para una tarde-noche relajada donde el house se escucha en su versión más íntima.",
-      en: "Sunday edition of Tölm Sessions: 7:00 PM, no cover, three selectors take over the curation for a laid-back evening where house is heard in its most intimate form.",
+      es: "Edición dominical de Tölm Sessions: tres invitados toman la curaduría de la tarde. Desde las 7 PM, sin cover.",
+      en: "Sunday edition of Tölm Sessions: three guests take over the afternoon's curation. From 7 PM, no cover.",
     },
   },
   {
@@ -152,13 +184,13 @@ const SHOWCASES: Showcase[] = [
       "Vargas",
     ],
     description: {
-      es: "El quinto capítulo llegó a NØVA con el line-up más amplio hasta la fecha. Seis artistas del roster y aliados del sello marcando el paso de una escena que crece con cada showcase.",
-      en: "The fifth chapter landed at NØVA with the widest line-up to date. Six artists from the roster and label allies setting the pace of a scene that grows with each showcase.",
+      es: "El line-up más amplio hasta la fecha: seis artistas del roster y aliados del sello en NØVA.",
+      en: "The widest line-up so far: six roster artists and label allies at NØVA.",
     },
   },
   {
     n: "ANIV",
-    label: { es: "Aniversario · Colaboración", en: "Anniversary · Collaboration" },
+    label: { es: "Aniversario", en: "Anniversary" },
     title: "Mejia — Tropikos First Anniversary",
     venue: "Tito Club",
     city: "Guadalajara",
@@ -166,8 +198,8 @@ const SHOWCASES: Showcase[] = [
     img: sMejia.url,
     lineup: ["Mejia (Fünk Club)", "Geromme & Sergio", "Tropikos"],
     description: {
-      es: "Tito Club presenta a Mejia (Fünk Club) en una noche muy especial: el primer aniversario de Tropikos. De 9 PM a 3 AM, una celebración de la música, la gente y todo lo que hemos construido juntos.",
-      en: "Tito Club presents Mejia (Fünk Club) on a very special night: Tropikos' first anniversary. From 9 PM to 3 AM, a celebration of the music, the people and everything we have built together.",
+      es: "Tito Club presenta a Mejia (Fünk Club) en el primer aniversario de Tropikos. De 9 PM a 3 AM.",
+      en: "Tito Club presents Mejia (Fünk Club) for Tropikos' first anniversary. 9 PM to 3 AM.",
     },
   },
   {
@@ -186,13 +218,13 @@ const SHOWCASES: Showcase[] = [
       "Yañez",
     ],
     description: {
-      es: "Regresamos a Tito Club para el sexto showcase: Bruja de Mentira. De 9 PM a 3 AM, seis artistas del universo Tölm dándole al tech house con actitud.",
-      en: "Back at Tito Club for the sixth showcase: Bruja de Mentira. From 9 PM to 3 AM, six artists from the Tölm universe delivering tech house with attitude.",
+      es: "Sexto showcase en Tito Club. Seis artistas del universo Tölm, de 9 PM a 3 AM.",
+      en: "Sixth showcase at Tito Club. Six artists from the Tölm universe, 9 PM to 3 AM.",
     },
   },
   {
     n: "COLAB",
-    label: { es: "Colaboración especial", en: "Special collaboration" },
+    label: { es: "Colaboración", en: "Collaboration" },
     title: "Sakro",
     venue: "Tito Club",
     city: "Guadalajara",
@@ -201,25 +233,11 @@ const SHOWCASES: Showcase[] = [
     lineup: ["Sakro", "Anguiano", "Ibid J", "Tropikos", "Yañez"],
     description: {
       es: "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del House y Minimal. Con lanzamientos en Raum…Musik, Half Baked, Bon Vivant y Rawax, su sonido combina la profundidad de texturas crudas e influencias del Jazz, Soul y Hip-Hop. El 5 de septiembre llega a Tito Club con Groove Selektors® y TÖLM.",
-      en: "From Aguascalientes, Sakro has become one of Mexico's key references in House and Minimal. With releases on Raum…Musik, Half Baked, Bon Vivant and Rawax, his sound blends the depth of raw textures with Jazz, Soul and Hip-Hop influences. On September 5th he lands at Tito Club with Groove Selektors® and TÖLM.",
+      en: "From Aguascalientes, Sakro has become one of Mexico's key references in House and Minimal. With releases on Raum…Musik, Half Baked, Bon Vivant and Rawax, his sound blends raw textures with Jazz, Soul and Hip-Hop influences. On September 5th he lands at Tito Club with Groove Selektors® and TÖLM.",
     },
     ticketUrl: "https://es.ra.co/events/2523992",
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
-  },
-  {
-    n: "SESSIONS",
-    label: { es: "Tölm Sessions", en: "Tölm Sessions" },
-    title: "Tölm Sessions — Tito Club",
-    venue: "Tito Club",
-    city: "Guadalajara",
-    date: "20 · NOV · 2026",
-    img: sSessionsTito.url,
-    lineup: ["Castt", "Sonic Bomer b2b Quimérico", "Oskr"],
-    description: {
-      es: "Jueves 20, de 9 PM a 3 AM en Tito Club. Tölm Sessions es nuestro nuevo formato pensado especialmente para la experiencia de club: en cada edición invitamos a artistas y DJs a tomar el control de la curaduría musical. Cada uno trae su propio sonido, su propia identidad y su visión particular de lo que debe sonar en la pista.",
-      en: "Thursday 20, 9 PM to 3 AM at Tito Club. Tölm Sessions is our new club-focused format: each edition we invite artists and DJs to take control of the musical curation. Everyone brings their own sound, their own identity and their particular vision of what the floor should hear.",
-    },
   },
 ];
 
@@ -276,12 +294,26 @@ function ShowcasesPage() {
             >
               <div className="col-span-12 md:col-span-5">
                 <div className="relative aspect-[3/4] w-full overflow-hidden border-4 border-accent bg-foreground">
-                  <img
-                    src={s.img}
-                    alt={`Showcase ${s.n} — ${s.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                  {s.video ? (
+                    <video
+                      src={s.video}
+                      poster={s.img}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${s.title} — ${s.venue}`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={s.img}
+                      alt={`Showcase ${s.n} — ${s.title}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                   <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
                     {s.label ? s.label[lang] : `Showcase ${s.n}`}
                   </span>

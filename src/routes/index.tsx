@@ -27,7 +27,8 @@ export const Route = createFileRoute("/")({
 
 const SHOWS = [
   { date: "05 SEP", cityKey: "gdl", venue: "Sakro · Tito Club — Tölm x Groove Selektors", status: "info", href: "https://es.ra.co/events/2523992" },
-  { date: "TBA", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", href: null as string | null },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", tone: "dark", href: null as string | null },
+  { date: "TBA", cityKey: "gdl", venue: "Tölm Sessions", status: "soon", tone: "light", href: null as string | null },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -370,7 +371,7 @@ function Index() {
                           {statusLabel}
                         </a>
                       ) : (
-                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted ? "animate-pulse border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_45%,transparent)]" : "border-2 border-accent bg-accent text-ink"}`}>
+                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted && s.tone !== "light" ? "border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] group-hover:bg-ink" : "border-2 border-accent bg-accent text-ink"}`}>
                           {statusLabel}
                         </span>
                       )}
