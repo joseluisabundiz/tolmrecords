@@ -38,6 +38,7 @@ type Showcase = {
   city: string;
   date: string;
   img: string;
+  video?: string;
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
