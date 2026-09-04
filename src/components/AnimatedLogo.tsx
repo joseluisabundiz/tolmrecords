@@ -3,14 +3,12 @@ import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import brandMono from "@/assets/brand-monogram.png.asset.json";
 import brandCircles from "@/assets/brand-circles.png.asset.json";
 import logoCubo from "@/assets/tolm-logo-cubo.png.asset.json";
-import logoPills from "@/assets/tolm-logo-pills.png.asset.json";
 
 const LOGOS = [
   mainLogo.url,
   brandMono.url,
   brandCircles.url,
   logoCubo.url,
-  logoPills.url,
 ];
 
 const HOLD_MS = 1300;
