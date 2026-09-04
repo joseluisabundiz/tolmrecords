@@ -294,12 +294,26 @@ function ShowcasesPage() {
             >
               <div className="col-span-12 md:col-span-5">
                 <div className="relative aspect-[3/4] w-full overflow-hidden border-4 border-accent bg-foreground">
-                  <img
-                    src={s.img}
-                    alt={`Showcase ${s.n} — ${s.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                  {s.video ? (
+                    <video
+                      src={s.video}
+                      poster={s.img}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${s.title} — ${s.venue}`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={s.img}
+                      alt={`Showcase ${s.n} — ${s.title}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                   <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
                     {s.label ? s.label[lang] : `Showcase ${s.n}`}
                   </span>
