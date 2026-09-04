@@ -27,7 +27,8 @@ export const Route = createFileRoute("/")({
 
 const SHOWS = [
   { date: "05 SEP", cityKey: "gdl", venue: "Sakro · Tito Club — Tölm x Groove Selektors", status: "info", href: "https://es.ra.co/events/2523992" },
-  { date: "TBA", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", href: null as string | null },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", tone: "dark", href: null as string | null },
+  { date: "TBA", cityKey: "gdl", venue: "Tölm Sessions", status: "soon", tone: "light", href: null as string | null },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
