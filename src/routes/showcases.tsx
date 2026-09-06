@@ -44,7 +44,6 @@ type Showcase = {
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
-  ticketUrl?: string;
   collabLogo?: string;
   collabName?: string;
 };
