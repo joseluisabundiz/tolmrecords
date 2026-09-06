@@ -234,7 +234,6 @@ const SHOWCASES: Showcase[] = [
       es: "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del House y Minimal. Con lanzamientos en Raum…Musik, Half Baked, Bon Vivant y Rawax, su sonido combina la profundidad de texturas crudas e influencias del Jazz, Soul y Hip-Hop. El 5 de septiembre llega a Tito Club con Groove Selektors® y TÖLM.",
       en: "From Aguascalientes, Sakro has become one of Mexico's key references in House and Minimal. With releases on Raum…Musik, Half Baked, Bon Vivant and Rawax, his sound blends raw textures with Jazz, Soul and Hip-Hop influences. On September 5th he lands at Tito Club with Groove Selektors® and TÖLM.",
     },
-    ticketUrl: "https://es.ra.co/events/2523992",
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
   },
