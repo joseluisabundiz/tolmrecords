@@ -5,6 +5,9 @@ export type Lang = "es" | "en";
 type Dict = Record<string, { es: string; en: string }>;
 
 export const T: Dict = {
+  // ticker
+  "ticker.label": { es: "Próximo evento", en: "Next event" },
+  "ticker.text": { es: "first anniversary, 17 de octubre, pronto mas informacion", en: "first anniversary, october 17, more info soon" },
   // top bar
   "top.est": { es: "Est. 2025 — Guadalajara, MX", en: "Est. 2025 — Guadalajara, MX" },
   "top.tag": { es: "House · Tech House · Showcases", en: "House · Tech House · Showcases" },
