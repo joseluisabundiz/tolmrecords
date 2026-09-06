@@ -44,7 +44,6 @@ type Showcase = {
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
-  ticketUrl?: string;
   collabLogo?: string;
   collabName?: string;
 };
@@ -235,7 +234,6 @@ const SHOWCASES: Showcase[] = [
       es: "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del House y Minimal. Con lanzamientos en Raum…Musik, Half Baked, Bon Vivant y Rawax, su sonido combina la profundidad de texturas crudas e influencias del Jazz, Soul y Hip-Hop. El 5 de septiembre llega a Tito Club con Groove Selektors® y TÖLM.",
       en: "From Aguascalientes, Sakro has become one of Mexico's key references in House and Minimal. With releases on Raum…Musik, Half Baked, Bon Vivant and Rawax, his sound blends raw textures with Jazz, Soul and Hip-Hop influences. On September 5th he lands at Tito Club with Groove Selektors® and TÖLM.",
     },
-    ticketUrl: "https://es.ra.co/events/2523992",
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
   },
@@ -364,20 +362,6 @@ function ShowcasesPage() {
                   </div>
                 ) : null}
 
-                {s.ticketUrl ? (
-                  <div className="mt-6">
-                    <a
-                      href={s.ticketUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
-                    >
-                      Tickets · RA
-                      <span>→</span>
-                    </a>
-                  </div>
-                ) : null}
-
                 {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">
                     <button
@@ -389,7 +373,7 @@ function ShowcasesPage() {
                       <span>→</span>
                     </button>
                   </div>
-                ) : s.ticketUrl ? null : (
+                ) : (
                   <div className="mt-6">
                     <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
                       {lang === "en" ? "Coming soon" : "Próximamente"}
