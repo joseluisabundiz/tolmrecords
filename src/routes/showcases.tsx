@@ -362,20 +362,6 @@ function ShowcasesPage() {
                   </div>
                 ) : null}
 
-                {s.ticketUrl ? (
-                  <div className="mt-6">
-                    <a
-                      href={s.ticketUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
-                    >
-                      Tickets · RA
-                      <span>→</span>
-                    </a>
-                  </div>
-                ) : null}
-
                 {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">
                     <button
@@ -387,7 +373,7 @@ function ShowcasesPage() {
                       <span>→</span>
                     </button>
                   </div>
-                ) : s.ticketUrl ? null : (
+                ) : (
                   <div className="mt-6">
                     <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
                       {lang === "en" ? "Coming soon" : "Próximamente"}
