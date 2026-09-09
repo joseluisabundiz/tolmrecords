@@ -102,6 +102,8 @@ export const T: Dict = {
   "ag.title": { es: "Agenda en vivo", en: "Live agenda" },
   "ag.info": { es: "Info", en: "Info" },
   "ag.soon": { es: "Próximamente", en: "Coming soon" },
+  "ag.prereg": { es: "Pre-registro aniversario", en: "Anniversary pre-registration" },
+
   "ag.tba": { es: "Por anunciar", en: "TBA" },
   // newsletter
   "nl.eyebrow": { es: "— 05 / Boletín", en: "— 05 / Newsletter" },
