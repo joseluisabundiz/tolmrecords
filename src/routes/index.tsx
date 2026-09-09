@@ -345,12 +345,19 @@ function Index() {
         {/* AGENDA */}
         <section id="agenda" className="border-b border-foreground/15">
           <div className="mx-auto max-w-[1400px] px-6 py-24">
-            <div className="mb-10 flex items-end justify-between">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("ag.eyebrow")}</p>
                 <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("ag.title")}</h2>
               </div>
+              <Link
+                to="/pre-registro"
+                className="inline-block border-2 border-accent bg-accent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition hover:bg-transparent hover:text-accent"
+              >
+                {t("ag.prereg")}
+              </Link>
             </div>
+
 
             <ul className="divide-y divide-foreground/20 border-y border-foreground/30">
               {SHOWS.map((s) => {
