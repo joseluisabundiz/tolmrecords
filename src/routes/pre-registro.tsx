@@ -8,16 +8,16 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/pre-registro")({
   head: () => ({
     meta: [
-      { title: "Pre-registro · 1er Aniversario — Tölm Records" },
+      { title: "Primer Aniversario — Tölm Records ★" },
       {
         name: "description",
         content:
-          "Regístrate para recibir line up, boletos y updates del 1er Aniversario de Tölm Records: 17 de octubre en Tito Club, Guadalajara.",
+          "Un año de comunidad, tech house y noches inolvidables. 17 de octubre, lugar por anunciar. Regístrate y obtén información y precio preferencial antes que nadie.",
       },
-      { property: "og:title", content: "Pre-registro · 1er Aniversario — Tölm Records" },
+      { property: "og:title", content: "Primer Aniversario — Tölm Records ★" },
       {
         property: "og:description",
-        content: "17 de octubre · Tito Club · Guadalajara. Sé el primero en enterarte.",
+        content: "17 de octubre — Lugar: por anunciar. Regístrate antes que nadie.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -36,9 +36,17 @@ const schema = z.object({
 const COPY = {
   es: {
     eyebrow: "— Pre-registro",
-    title: "1er Aniversario Tölm Records",
-    when: "17 de octubre · Tito Club · Guadalajara",
-    lead: "Un año de showcases, pista y sonido propio. Déjanos tus datos y recibe line up, boletos y updates antes que nadie.",
+    title: "Primer Aniversario — Tölm Records ★",
+    when: "17 de octubre — Lugar: por anunciar",
+    leadParagraphs: [
+      "Queremos agradecer a cada una de las personas que han formado parte de esta gran comunidad. Ha sido todo un viaje sonoro y de muchas noches inigualables.",
+      "Para este primer aniversario hemos decidido dar un paso gigantesco: contamos con un artista firmado en Paradise Ibiza, cuyos tracks han sido supporteados por Marco Carola, The Martinez Brothers, Jamie Jones y Michael Bibi, por nombrar algunos.",
+      "Es una fecha que llevamos meses trabajando, cuidando cada uno de los detalles: desde la curaduría sonora, una decoración inmersiva, el lugar, y esos detalles que nos caracterizan como Tölm.",
+      "Es una noche dedicada a nuestra comunidad, al tech house y a todos los pioneros de este género dentro de esta ciudad, y por todo lo construido en este año inolvidable gracias a ustedes.",
+    ],
+    closing: "Gracias por formar parte de TÖLM.",
+    tagline: "nothing can be us. ★",
+    ctaNote: "Regístrate y obtén información y precio preferencial antes que nadie.",
     nombre: "Nombre completo",
     email: "Correo electrónico",
     telefono: "Teléfono / WhatsApp (opcional)",
@@ -55,9 +63,17 @@ const COPY = {
   },
   en: {
     eyebrow: "— Pre-registration",
-    title: "Tölm Records 1st Anniversary",
-    when: "October 17 · Tito Club · Guadalajara",
-    lead: "One year of showcases, dancefloor and our own sound. Leave your details and get line up, tickets and updates first.",
+    title: "First Anniversary — Tölm Records ★",
+    when: "October 17 — Venue: to be announced",
+    leadParagraphs: [
+      "We want to thank every single person who has been part of this incredible community. It's been a sonic journey full of unforgettable nights.",
+      "For this first anniversary we've decided to take a huge step: we have an artist signed to Paradise Ibiza, whose tracks have been supported by Marco Carola, The Martinez Brothers, Jamie Jones and Michael Bibi, to name a few.",
+      "This is a date we've been working on for months, taking care of every detail: from the sound curation, an immersive decor, the venue, and the little things that make us Tölm.",
+      "This is a night dedicated to our community, to tech house, and to every pioneer of this genre in this city — and to everything we've built this unforgettable year thanks to you.",
+    ],
+    closing: "Thank you for being part of TÖLM.",
+    tagline: "nothing can be us. ★",
+    ctaNote: "Register now and get info and preferential pricing before anyone else.",
     nombre: "Full name",
     email: "Email",
     telefono: "Phone / WhatsApp (optional)",
@@ -128,7 +144,18 @@ function PreRegistroPage() {
           <p className="mt-6 inline-block border-2 border-accent bg-accent px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-ink">
             {c.when}
           </p>
-          <p className="mt-8 max-w-md text-base text-foreground/80 md:text-lg">{c.lead}</p>
+
+          <div className="mt-8 max-w-md space-y-4 text-base text-foreground/80 md:text-lg">
+            {c.leadParagraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="mt-8 max-w-md border-l-2 border-accent/60 pl-4">
+            <p className="font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">{c.closing}</p>
+            <p className="mt-1 font-display text-lg tracking-tight text-accent">{c.tagline}</p>
+          </div>
+
           <Link
             to="/"
             className="mt-10 inline-block border-b-2 border-foreground/40 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 hover:border-accent hover:text-accent"
@@ -145,6 +172,7 @@ function PreRegistroPage() {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-5 border-2 border-foreground/20 p-6 md:p-8">
+              <p className="font-mono text-sm text-foreground/80">{c.ctaNote}</p>
               <div>
                 <label htmlFor="nombre" className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
                   {c.nombre}
