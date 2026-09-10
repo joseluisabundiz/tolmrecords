@@ -177,6 +177,11 @@
 
   @keyframes spin-slow { to { transform: rotate(360deg); } }
   .animate-spin-slow { animation: spin-slow 14s linear infinite; }
+
+  @keyframes preregPromptIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 @media (pointer: fine) {

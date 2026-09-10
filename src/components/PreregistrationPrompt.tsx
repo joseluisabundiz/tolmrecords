@@ -39,14 +39,16 @@ export function PreregistrationPrompt() {
       aria-labelledby="prereg-prompt-title"
       className="fixed inset-x-3 bottom-3 z-[140] border-2 border-accent bg-background p-5 text-foreground shadow-2xl motion-safe:animate-[preregPromptIn_400ms_ease-out] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[390px]"
     >
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         onClick={() => setVisible(false)}
         aria-label={lang === "en" ? "Close pre-registration notice" : "Cerrar aviso de pre-registro"}
-        className="absolute right-3 top-3 grid h-8 w-8 place-items-center border border-foreground/30 font-mono text-sm text-foreground transition hover:border-accent hover:text-accent"
+        className="absolute right-3 top-3 h-8 w-8 rounded-none border border-foreground/30 font-mono text-sm text-foreground hover:border-accent hover:bg-transparent hover:text-accent"
       >
         ×
-      </button>
+      </Button>
       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
         {lang === "en" ? "October 17 · First anniversary" : "17 de octubre · Primer aniversario"}
       </p>

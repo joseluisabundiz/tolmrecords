@@ -103,6 +103,7 @@ export const T: Dict = {
   "ag.info": { es: "Info", en: "Info" },
   "ag.soon": { es: "Próximamente", en: "Coming soon" },
   "ag.prereg": { es: "Pre-registro aniversario", en: "Anniversary pre-registration" },
+  "ag.preregOpen": { es: "Registro ya disponible", en: "Registration now open" },
 
   "ag.tba": { es: "Por anunciar", en: "TBA" },
   // newsletter
