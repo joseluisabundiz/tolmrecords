@@ -375,9 +375,13 @@ function ShowcasesPage() {
                   </div>
                 ) : (
                   <div className="mt-6">
-                    <span className="inline-flex items-center rounded-full border-2 border-foreground/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/50">
-                      {lang === "en" ? "Coming soon" : "Próximamente"}
-                    </span>
+                    <Link
+                      to="/pre-registro"
+                      className="inline-flex items-center gap-2 border-2 border-accent bg-accent px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-ink shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] transition motion-safe:animate-pulse hover:bg-transparent hover:text-accent"
+                    >
+                      {lang === "en" ? "Registration now open" : "Registro ya disponible"}
+                      <span aria-hidden>→</span>
+                    </Link>
                   </div>
                 )}
               </div>

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", tone: "dark", href: null as string | null },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "prereg", tone: "dark", href: "/pre-registro" },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -361,9 +361,8 @@ function Index() {
 
             <ul className="divide-y divide-foreground/20 border-y border-foreground/30">
               {SHOWS.map((s) => {
-                const muted = s.status === "soon";
                 const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
-                const statusLabel = s.status === "info" ? t("ag.info") : t("ag.soon");
+                const statusLabel = s.status === "prereg" ? t("ag.preregOpen") : t("ag.soon");
                 return (
                   <li key={s.date + s.venue} className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 py-5 transition hover:bg-foreground hover:text-background md:py-6">
                     <span className="col-span-4 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
@@ -371,12 +370,12 @@ function Index() {
                     <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">{s.venue}</span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
-                        <a href={s.href} target="_blank" rel="noopener noreferrer"
-                          className="inline-block border border-accent bg-accent px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition group-hover:bg-cream group-hover:text-ink group-hover:border-cream">
+                        <Link to="/pre-registro"
+                          className="inline-block border-2 border-accent bg-accent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition motion-safe:animate-pulse group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                           {statusLabel}
-                        </a>
+                        </Link>
                       ) : (
-                        <span className={`inline-block px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${muted && s.tone !== "light" ? "border-2 border-accent bg-ink text-accent shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] group-hover:bg-ink" : "border-2 border-accent bg-accent text-ink"}`}>
+                        <span className="inline-block border-2 border-accent bg-ink px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                           {statusLabel}
                         </span>
                       )}
