@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 function TickerItem() {
@@ -15,7 +16,7 @@ function TickerItem() {
 
 export function EventTicker() {
   return (
-    <div className="block overflow-hidden border-b-2 border-ink bg-accent py-3 text-ink">
+    <Link to="/pre-registro" aria-label="Pre-registro primer aniversario" className="block overflow-hidden border-b-2 border-ink bg-accent py-3 text-ink transition hover:bg-cream">
       <div className="flex w-max animate-[ticker_50s_linear_infinite] motion-reduce:animate-none">
         <div className="flex shrink-0">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -28,6 +29,6 @@ export function EventTicker() {
           ))}
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

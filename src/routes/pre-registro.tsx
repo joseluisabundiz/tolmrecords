@@ -137,23 +137,23 @@ function PreRegistroPage() {
 
   return (
     <main className="grain min-h-screen bg-background text-foreground">
-      <section className="mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-6 py-20 md:py-28">
-        <div className="col-span-12 md:col-span-6">
+      <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.08fr)_minmax(380px,0.92fr)] lg:gap-20">
+        <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">{c.eyebrow}</p>
-          <h1 className="mt-3 font-display text-5xl leading-[0.92] tracking-tight md:text-7xl">{c.title}</h1>
-          <p className="mt-6 inline-block border-2 border-accent bg-accent px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-ink">
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[0.96] tracking-normal sm:text-5xl md:text-6xl">{c.title}</h1>
+          <p className="mt-6 inline-flex max-w-full flex-wrap border-2 border-accent bg-accent px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink sm:text-xs">
             {c.when}
           </p>
 
-          <div className="mt-8 max-w-md space-y-4 text-base text-foreground/80 md:text-lg">
+          <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-7 text-foreground/80 md:text-base md:leading-7">
             {c.leadParagraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="mt-8 max-w-md border-l-2 border-accent/60 pl-4">
+          <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
             <p className="font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">{c.closing}</p>
-            <p className="mt-1 font-display text-lg tracking-tight text-accent">{c.tagline}</p>
+            <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
           </div>
 
           <Link
@@ -164,15 +164,15 @@ function PreRegistroPage() {
           </Link>
         </div>
 
-        <div className="col-span-12 md:col-span-6">
+        <div className="mx-auto w-full max-w-[520px] lg:sticky lg:top-48">
           {status === "done" ? (
             <div className="border-2 border-accent bg-accent/10 p-8">
               <p className="font-display text-4xl tracking-tight text-accent">{c.okTitle}</p>
               <p className="mt-3 text-base text-foreground/85">{c.okBody}</p>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="space-y-5 border-2 border-foreground/20 p-6 md:p-8">
-              <p className="font-mono text-sm text-foreground/80">{c.ctaNote}</p>
+            <form onSubmit={onSubmit} className="space-y-5 border-2 border-accent/60 bg-background/85 p-5 shadow-2xl backdrop-blur sm:p-8">
+              <p className="border-b border-foreground/20 pb-5 font-mono text-sm leading-6 text-foreground/85">{c.ctaNote}</p>
               <div>
                 <label htmlFor="nombre" className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
                   {c.nombre}
