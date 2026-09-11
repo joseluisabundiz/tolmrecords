@@ -30,6 +30,15 @@ import gallos2 from "@/assets/gallos-2.jpg.asset.json";
 import gallos3 from "@/assets/gallos-3.jpg.asset.json";
 import gallos4 from "@/assets/gallos-4.jpg.asset.json";
 import gallos5 from "@/assets/gallos-5.jpg.asset.json";
+import titoVideo from "@/assets/showcase-002-tito.mp4.asset.json";
+import ino1 from "@/assets/inoportuno-00009853.jpg.asset.json";
+import ino2 from "@/assets/inoportuno-00009859.jpg.asset.json";
+import ino3 from "@/assets/inoportuno-00009868.jpg.asset.json";
+import ino4 from "@/assets/inoportuno-00009869.jpg.asset.json";
+import ino5 from "@/assets/inoportuno-00009874.jpg.asset.json";
+import ino6 from "@/assets/inoportuno-00009883.jpg.asset.json";
+import ino7 from "@/assets/inoportuno-00009890.jpg.asset.json";
+import ino8 from "@/assets/inoportuno-00009903.jpg.asset.json";
 import { useState } from "react";
 
 type Showcase = {
