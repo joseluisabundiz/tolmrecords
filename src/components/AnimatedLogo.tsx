@@ -22,6 +22,8 @@ type Props = {
   ratio?: number;
   /** Sombra para legibilidad sobre video/imagen */
   onMedia?: boolean;
+  /** "black" fuerza los 4 logos a negro solido (mejor contraste sobre fondos claros). */
+  tone?: "brand" | "black";
   className?: string;
   alt?: string;
 };
@@ -31,6 +33,7 @@ export function AnimatedLogo({
   heightMd,
   ratio = 3,
   onMedia = false,
+  tone = "brand",
   className = "",
   alt = "Tölm Records",
 }: Props) {
@@ -75,7 +78,14 @@ export function AnimatedLogo({
           className="absolute inset-0 h-full w-full object-contain transition-opacity duration-[400ms] ease-in-out"
           style={{
             opacity: reduced ? (i === 0 ? 1 : 0) : i === index ? 1 : 0,
-            filter: onMedia ? "drop-shadow(0 2px 10px rgba(0,0,0,0.75))" : undefined,
+            filter:
+              tone === "black"
+                ? onMedia
+                  ? "brightness(0) drop-shadow(0 2px 10px rgba(0,0,0,0.75))"
+                  : "brightness(0)"
+                : onMedia
+                  ? "drop-shadow(0 2px 10px rgba(0,0,0,0.75))"
+                  : undefined,
           }}
         />
       ))}

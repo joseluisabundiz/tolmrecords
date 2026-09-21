@@ -24,7 +24,7 @@ export const T: Dict = {
   "nav.roster": { es: "Ver todo el roster", en: "See full roster" },
   "nav.back": { es: "← Volver", en: "← Back" },
   // hero
-  "hero.season": { es: "Vol. 005", en: "Vol. 005" },
+  "hero.season": { es: "Vol. 006", en: "Vol. 006" },
   "hero.season2": { es: "Temporada 2026", en: "Season 2026" },
   "hero.h1a": { es: "HOUSE.", en: "HOUSE." },
   "hero.h1b": { es: "TECH HOUSE.", en: "TECH HOUSE." },

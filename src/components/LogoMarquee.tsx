@@ -1,6 +1,10 @@
 type LogoItem = {
   src: string;
   alt: string;
+  /** Known width/height ratio. Only needed for the masked ("ink") variant,
+   * since a CSS-masked div can't auto-size from the image's own intrinsic
+   * ratio the way a plain <img> does. */
+  ratio?: number;
 };
 
 type Props = {
@@ -28,11 +32,12 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
   const isAccent = variant === "accent";
   const sectionBg = isAccent ? "bg-accent" : "bg-ink";
   const labelColor = isAccent ? "text-ink/70" : "text-accent/70";
-  // Render every logo in solid ink (on the green band) or solid cream (on the
-  // black band) so mixed-source logos read as one cohesive, monochrome set.
-  const logoTreatment = isAccent
-    ? "brightness-0 opacity-90 group-hover:opacity-100"
-    : "brightness-0 invert opacity-80 group-hover:opacity-100";
+  // Brands: solid ink logos on the green band. Clubs: solid accent-green
+  // logos on the black band, recolored via CSS mask (a filter can't turn a
+  // black silhouette into an arbitrary hue, but a mask + background-color
+  // can, and it stays pixel-exact to the site's real accent green).
+  const imgTreatment = "brightness-0 opacity-90 transition duration-300 group-hover:opacity-100";
+  const maskTreatment = "bg-accent opacity-90 transition duration-300 group-hover:opacity-100";
 
   const repeatCount = Math.max(1, Math.ceil(MIN_LOGOS_PER_TRACK / logos.length));
   const trackLogos = Array.from({ length: repeatCount }, () => logos).flat();
@@ -44,17 +49,38 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
 
   const renderTrack = (hidden: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
-      {trackLogos.map((logo, idx) => (
-        <div key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`} className="group mx-8 flex shrink-0 items-center md:mx-12">
-          <img
-            src={logo.src}
-            alt={hidden ? "" : logo.alt}
-            loading="eager"
-            decoding="async"
-            className={`h-20 w-auto object-contain transition duration-300 md:h-28 lg:h-32 ${logoTreatment}`}
-          />
-        </div>
-      ))}
+      {trackLogos.map((logo, idx) =>
+        isAccent ? (
+          <div key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`} className="group mx-8 flex shrink-0 items-center md:mx-12">
+            <img
+              src={logo.src}
+              alt={hidden ? "" : logo.alt}
+              loading="eager"
+              decoding="async"
+              className={`h-20 w-auto object-contain md:h-28 lg:h-32 ${imgTreatment}`}
+            />
+          </div>
+        ) : (
+          <div key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`} className="group mx-8 flex shrink-0 items-center md:mx-12">
+            <div
+              role="img"
+              aria-label={hidden ? undefined : logo.alt}
+              className={`h-20 md:h-28 lg:h-32 ${maskTreatment}`}
+              style={{
+                aspectRatio: logo.ratio ?? 1,
+                WebkitMaskImage: `url(${logo.src})`,
+                maskImage: `url(${logo.src})`,
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+              }}
+            />
+          </div>
+        ),
+      )}
     </div>
   );
 

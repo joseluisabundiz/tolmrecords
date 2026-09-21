@@ -50,13 +50,13 @@ const BRAND_LOGOS = [
 ];
 
 const CLUB_LOGOS = [
-  { src: "/logos/clubs/bip-bip-radio.png", alt: "Bip Bip Radio" },
-  { src: "/logos/clubs/gallos-garden.png", alt: "Gallos Garden" },
-  { src: "/logos/clubs/fauno.png", alt: "Fauno" },
-  { src: "/logos/clubs/inoportuno.png", alt: "INoportuno" },
-  { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records" },
-  { src: "/logos/clubs/nova.png", alt: "NØVA" },
-  { src: "/logos/clubs/tito-club.png", alt: "Tito Club" },
+  { src: "/logos/clubs/bip-bip-radio.png", alt: "Bip Bip Radio", ratio: 448 / 405 },
+  { src: "/logos/clubs/gallos-garden.png", alt: "Gallos Garden", ratio: 641 / 263 },
+  { src: "/logos/clubs/fauno.png", alt: "Fauno", ratio: 904 / 402 },
+  { src: "/logos/clubs/inoportuno.png", alt: "INoportuno", ratio: 867 / 273 },
+  { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records", ratio: 167 / 206 },
+  { src: "/logos/clubs/nova.png", alt: "NØVA", ratio: 808 / 893 },
+  { src: "/logos/clubs/tito-club.png", alt: "Tito Club", ratio: 3222 / 3207 },
 ];
 
 function Index() {
@@ -464,7 +464,7 @@ function Index() {
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <AnimatedLogo height={88} heightMd={112} ratio={2.8} />
+                <AnimatedLogo height={88} heightMd={112} ratio={2.8} tone="black" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
             </div>
