@@ -54,6 +54,11 @@ type Showcase = {
   gallery?: string[];
   collabLogo?: string;
   collabName?: string;
+  /** Most collab logos are solid black on transparent and need CSS invert
+   * to read white on the dark card. Some (e.g. a logo whose art is already
+   * white with a soft black outline) must NOT be inverted, or the white
+   * fill turns black and only the fuzzy outline halo remains visible. */
+  collabLogoInvert?: boolean;
   /** Known width/height ratio (e.g. 9/16). When set, skips runtime detection
    * entirely so vertical/horizontal pieces render at their correct shape
    * immediately, with no black letterbox while JS loads/hydrates. */
@@ -218,6 +223,7 @@ const SHOWCASES: Showcase[] = [
     },
     collabLogo: "/logos/collab/aferravers.png",
     collabName: "Aferravers",
+    collabLogoInvert: false,
     gallery: [gallos1.url, gallos2.url, gallos3.url, gallos4.url, gallos5.url],
   },
   {
@@ -454,7 +460,7 @@ function ShowcasesPage() {
                       src={s.collabLogo}
                       alt={s.collabName ?? ""}
                       loading="lazy"
-                      className="h-20 w-auto invert md:h-32"
+                      className={`h-20 w-auto md:h-32 ${s.collabLogoInvert === false ? "" : "invert"}`}
                     />
                   </div>
                 ) : null}
