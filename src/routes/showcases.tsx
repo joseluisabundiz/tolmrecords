@@ -115,7 +115,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const v = e.currentTarget;
             if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight);
           }}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       ) : (
         <img
@@ -128,7 +128,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
           }}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       )}
       <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">

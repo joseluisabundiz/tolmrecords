@@ -465,7 +465,7 @@ function Index() {
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
-                <AnimatedLogo height={88} heightMd={112} ratio={2.8} tone="black" />
+                <AnimatedLogo height={132} heightMd={160} ratio={2.8} tone="black" />
               </a>
               <p className="mt-6 max-w-sm text-sm text-ink">{t("ft.about")}</p>
             </div>
