@@ -38,7 +38,7 @@ import ino5 from "@/assets/inoportuno-00009874.jpg.asset.json";
 import ino6 from "@/assets/inoportuno-00009883.jpg.asset.json";
 import ino7 from "@/assets/inoportuno-00009890.jpg.asset.json";
 import ino8 from "@/assets/inoportuno-00009903.jpg.asset.json";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Showcase = {
   n: string;
@@ -54,6 +54,10 @@ type Showcase = {
   gallery?: string[];
   collabLogo?: string;
   collabName?: string;
+  /** Known width/height ratio (e.g. 9/16). When set, skips runtime detection
+   * entirely so vertical/horizontal pieces render at their correct shape
+   * immediately, with no black letterbox while JS loads/hydrates. */
+  ratio?: number;
 };
 
 /**
@@ -65,8 +69,26 @@ type Showcase = {
  * already close to 3:4.
  */
 function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
-  const [ratio, setRatio] = useState<number | null>(null);
+  const [ratio, setRatio] = useState<number | null>(s.ratio ?? null);
+  const mediaRef = useRef<HTMLVideoElement | HTMLImageElement>(null);
   const isPortrait = ratio !== null && ratio < 0.85;
+
+  // Covers the case where the browser already loaded/decoded the image or
+  // video (e.g. from cache, or before React finished hydrating) so the
+  // onLoad/onLoadedMetadata event never fires after our handler attaches —
+  // without this, that item stays stuck at the fallback 3:4 box forever.
+  useEffect(() => {
+    if (s.ratio) return; // already known, nothing to detect
+    const el = mediaRef.current;
+    if (!el) return;
+    if (el instanceof HTMLVideoElement) {
+      if (el.readyState >= 1 && el.videoWidth && el.videoHeight) {
+        setRatio(el.videoWidth / el.videoHeight);
+      }
+    } else if (el.complete && el.naturalWidth && el.naturalHeight) {
+      setRatio(el.naturalWidth / el.naturalHeight);
+    }
+  }, [s.ratio]);
 
   return (
     <div
@@ -79,6 +101,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
     >
       {s.video ? (
         <video
+          ref={mediaRef as React.RefObject<HTMLVideoElement>}
           src={s.video}
           poster={s.img}
           autoPlay
@@ -88,21 +111,24 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
           preload="metadata"
           aria-label={`${s.title} — ${s.venue}`}
           onLoadedMetadata={(e) => {
+            if (s.ratio) return;
             const v = e.currentTarget;
             if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight);
           }}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       ) : (
         <img
+          ref={mediaRef as React.RefObject<HTMLImageElement>}
           src={s.img}
           alt={`Showcase ${s.n} — ${s.title}`}
           loading="lazy"
           onLoad={(e) => {
+            if (s.ratio) return;
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
           }}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
       )}
       <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
@@ -164,6 +190,7 @@ const SHOWCASES: Showcase[] = [
     date: "02 · NOV · 2025",
     img: s003.url,
     video: "/media/ritual-of-souls.mp4",
+    ratio: 9 / 16,
     lineup: [
       "Meza b2b Erick V",
       "Katal b2b Castt",
@@ -271,6 +298,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "26 · JUN · 2026",
     img: "/media/tropikos-1er-aniversario.jpg",
+    ratio: 3240 / 4050,
     lineup: ["Mejia (Fünk Club)", "Geromme & Sergio", "Tropikos"],
     description: {
       es: "Tito Club presenta a Mejía (Fünk Club) en el primer aniversario de Tropikos. Una curaduría fina donde el minimal, el house y el tech house se entrelazan en un viaje sonoro preciso y envolvente: un punto de encuentro entre sonidos, artistas y público. De 9 PM a 3 AM.",

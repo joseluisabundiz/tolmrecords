@@ -54,6 +54,7 @@ const CLUB_LOGOS = [
   { src: "/logos/clubs/inoportuno.png", alt: "INoportuno" },
   { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records" },
   { src: "/logos/clubs/nova.png", alt: "NØVA" },
+  { src: "/logos/clubs/tito-club.png", alt: "Tito Club" },
 ];
 
 function Index() {
@@ -453,8 +454,8 @@ function Index() {
           </div>
         </section>
 
-        <LogoMarquee logos={BRAND_LOGOS} label={t("ft.brands")} variant="accent" duration={30} />
-        <LogoMarquee logos={CLUB_LOGOS} label={t("ft.clubs")} variant="ink" duration={38} />
+        <LogoMarquee logos={BRAND_LOGOS} label={t("ft.brands")} variant="accent" />
+        <LogoMarquee logos={CLUB_LOGOS} label={t("ft.clubs")} variant="ink" />
 
         {/* FOOTER */}
         <footer className="bg-cream text-ink">
