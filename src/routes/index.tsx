@@ -45,6 +45,8 @@ const BRAND_LOGOS = [
   { src: "/logos/brands/ojo-de-tigre.png", alt: "Ojo de Tigre Mezcal Artesanal" },
   { src: "/logos/brands/jagermeister.png", alt: "Jägermeister" },
   { src: "/logos/brands/red-bull.png", alt: "Red Bull" },
+  { src: "/logos/brands/sic.png", alt: "SiC" },
+  { src: "/logos/brands/pandemic.png", alt: "Pandemic" },
 ];
 
 const CLUB_LOGOS = [
