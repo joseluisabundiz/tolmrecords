@@ -124,6 +124,8 @@ export const T: Dict = {
   "ft.label": { es: "Sello", en: "Label" },
   "ft.listen": { es: "Escucha", en: "Listen" },
   "ft.contact": { es: "Contacto", en: "Contact" },
+  "ft.brands": { es: "Marcas con las que hemos trabajado", en: "Brands we've worked with" },
+  "ft.clubs": { es: "Clubs con los que hemos colaborado", en: "Clubs we've collaborated with" },
   "ft.madewith": { es: "Hecho con cariño en Guadalajara, MX", en: "Made with love in Guadalajara, MX" },
   "ft.powered": { es: "POWERED BY: TÖLM RECORDS", en: "POWERED BY: TÖLM RECORDS" },
   "ft.rights": { es: "Todos los derechos reservados", en: "All rights reserved" },

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { LogoMarquee } from "@/components/LogoMarquee";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -39,6 +40,21 @@ const LABEL_SOCIALS = {
   ra: "https://es.ra.co/labels/27454",
   email: "info@tolmrecords.com",
 };
+
+const BRAND_LOGOS = [
+  { src: "/logos/brands/ojo-de-tigre.png", alt: "Ojo de Tigre Mezcal Artesanal" },
+  { src: "/logos/brands/jagermeister.png", alt: "Jägermeister" },
+  { src: "/logos/brands/red-bull.png", alt: "Red Bull" },
+];
+
+const CLUB_LOGOS = [
+  { src: "/logos/clubs/bip-bip-radio.png", alt: "Bip Bip Radio" },
+  { src: "/logos/clubs/gallos-garden.png", alt: "Gallos Garden" },
+  { src: "/logos/clubs/fauno.png", alt: "Fauno" },
+  { src: "/logos/clubs/inoportuno.png", alt: "INoportuno" },
+  { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records" },
+  { src: "/logos/clubs/nova.png", alt: "NØVA" },
+];
 
 function Index() {
   const { t } = useI18n();
@@ -436,6 +452,9 @@ function Index() {
             </div>
           </div>
         </section>
+
+        <LogoMarquee logos={BRAND_LOGOS} label={t("ft.brands")} variant="accent" duration={30} />
+        <LogoMarquee logos={CLUB_LOGOS} label={t("ft.clubs")} variant="ink" duration={38} />
 
         {/* FOOTER */}
         <footer className="bg-cream text-ink">

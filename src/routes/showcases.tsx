@@ -8,7 +8,6 @@ import s004 from "@/assets/showcase-004.jpg.asset.json";
 import s005 from "@/assets/showcase-005.png.asset.json";
 import s006 from "@/assets/showcase-006.jpg.asset.json";
 import s007 from "@/assets/showcase-007-sakro.png.asset.json";
-import sMejia from "@/assets/showcase-mejia.png.asset.json";
 import sBipBip from "@/assets/showcase-bipbip.jpg.asset.json";
 import sInoportuno from "@/assets/showcase-inoportuno.mp4.asset.json";
 import sInoportunoPoster from "@/assets/showcase-inoportuno.jpg.asset.json";
@@ -56,6 +55,62 @@ type Showcase = {
   collabLogo?: string;
   collabName?: string;
 };
+
+/**
+ * Cover media for a showcase card. Detects the real aspect ratio of the
+ * image/video once it loads and resizes its own container to match it
+ * exactly, so vertical (9:16) pieces show full-height without being cropped,
+ * and horizontal pieces keep their natural widescreen shape — instead of the
+ * old fixed 3:4 + object-cover box, which cut off anything that wasn't
+ * already close to 3:4.
+ */
+function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
+  const [ratio, setRatio] = useState<number | null>(null);
+  const isPortrait = ratio !== null && ratio < 0.85;
+
+  return (
+    <div
+      className="relative mx-auto w-full overflow-hidden border-4 border-accent bg-ink"
+      style={{
+        aspectRatio: ratio ?? 3 / 4,
+        maxHeight: isPortrait ? "min(85vh, 900px)" : undefined,
+        maxWidth: isPortrait ? "min(100%, 520px)" : undefined,
+      }}
+    >
+      {s.video ? (
+        <video
+          src={s.video}
+          poster={s.img}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${s.title} — ${s.venue}`}
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight);
+          }}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <img
+          src={s.img}
+          alt={`Showcase ${s.n} — ${s.title}`}
+          loading="lazy"
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
+          }}
+          className="h-full w-full object-contain"
+        />
+      )}
+      <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+        {label}
+      </span>
+    </div>
+  );
+}
 
 const SHOWCASES: Showcase[] = [
   {
@@ -108,6 +163,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "02 · NOV · 2025",
     img: s003.url,
+    video: "/media/ritual-of-souls.mp4",
     lineup: [
       "Meza b2b Erick V",
       "Katal b2b Castt",
@@ -214,7 +270,7 @@ const SHOWCASES: Showcase[] = [
     venue: "Tito Club",
     city: "Guadalajara",
     date: "26 · JUN · 2026",
-    img: sMejia.url,
+    img: "/media/tropikos-1er-aniversario.jpg",
     lineup: ["Mejia (Fünk Club)", "Geromme & Sergio", "Tropikos"],
     description: {
       es: "Tito Club presenta a Mejía (Fünk Club) en el primer aniversario de Tropikos. Una curaduría fina donde el minimal, el house y el tech house se entrelazan en un viaje sonoro preciso y envolvente: un punto de encuentro entre sonidos, artistas y público. De 9 PM a 3 AM.",
@@ -312,31 +368,7 @@ function ShowcasesPage() {
               }`}
             >
               <div className="col-span-12 md:col-span-5">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border-4 border-accent bg-foreground">
-                  {s.video ? (
-                    <video
-                      src={s.video}
-                      poster={s.img}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-label={`${s.title} — ${s.venue}`}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <img
-                      src={s.img}
-                      alt={`Showcase ${s.n} — ${s.title}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
-                    {s.label ? s.label[lang] : `Showcase ${s.n}`}
-                  </span>
-                </div>
+                <ShowcaseMedia s={s} label={s.label ? s.label[lang] : `Showcase ${s.n}`} />
               </div>
 
               <div className="col-span-12 md:col-span-7">

@@ -45,7 +45,7 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
               src={src}
               alt={`${alt} ${idx + 1}`}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.04]"
             />
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/0 opacity-0 transition group-hover:bg-ink/40 group-hover:opacity-100">
               <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">Ver +</span>
