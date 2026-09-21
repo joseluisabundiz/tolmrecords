@@ -38,7 +38,7 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
             onClick={() => setI(idx)}
             className={
               itemClassName ??
-              "group relative aspect-[3/4] overflow-hidden border-2 border-accent/40 bg-foreground transition hover:border-accent"
+              "group relative aspect-[3/4] overflow-hidden border-2 border-accent/40 bg-ink transition hover:border-accent"
             }
           >
             <img

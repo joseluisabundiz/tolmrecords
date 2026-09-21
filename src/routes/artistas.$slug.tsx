@@ -67,7 +67,7 @@ function ArtistPage() {
                 images={[artist.img]}
                 alt={artist.name}
                 className="block"
-                itemClassName="group relative block aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-foreground"
+                itemClassName="group relative block aspect-[4/5] w-full overflow-hidden border-4 border-accent bg-ink"
               />
               <span className="pointer-events-none absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
                 {t("art.rosterTag")}

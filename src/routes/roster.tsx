@@ -35,7 +35,7 @@ function RosterPage() {
                 params={{ slug: a.slug }}
                 className="group relative block bg-background p-6 transition hover:bg-foreground/5"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-foreground">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
                   <img
                     src={a.img}
                     alt={a.name}

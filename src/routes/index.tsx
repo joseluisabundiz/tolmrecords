@@ -57,6 +57,7 @@ const CLUB_LOGOS = [
   { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records", ratio: 167 / 206 },
   { src: "/logos/clubs/nova.png", alt: "NØVA", ratio: 808 / 893 },
   { src: "/logos/clubs/tito-club.png", alt: "Tito Club", ratio: 3222 / 3207 },
+  { src: "/logos/clubs/g-monogram.png", alt: "Club colaborador de Tölm Records", ratio: 318 / 387 },
 ];
 
 function Index() {
@@ -168,7 +169,7 @@ function Index() {
                   params={{ slug: a.slug }}
                   className="group relative block bg-background p-6 transition hover:bg-foreground/5"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-foreground">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
                     <img
                       src={a.img}
                       alt={a.name}
@@ -460,50 +461,50 @@ function Index() {
         <LogoMarquee logos={CLUB_LOGOS} label={t("ft.clubs")} variant="ink" />
 
         {/* FOOTER */}
-        <footer className="bg-cream text-ink">
+        <footer className="bg-accent text-ink">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 md:col-span-5">
               <a href="#top" className="flex items-center gap-3">
                 <AnimatedLogo height={88} heightMd={112} ratio={2.8} tone="black" />
               </a>
-              <p className="mt-6 max-w-sm text-sm text-ink/70">{t("ft.about")}</p>
+              <p className="mt-6 max-w-sm text-sm text-ink">{t("ft.about")}</p>
             </div>
 
             <div className="col-span-6 md:col-span-2">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.label")}</h4>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.label")}</h4>
               <ul className="mt-4 space-y-2 font-display text-lg">
-                <li><Link to="/roster" className="hover:text-accent">{t("nav.artists")}</Link></li>
-                <li><Link to="/showcases" className="hover:text-accent">{t("nav.showcases")}</Link></li>
-                <li><Link to="/videos" className="hover:text-accent">{t("nav.video")}</Link></li>
-                <li><Link to="/" hash="agenda" className="hover:text-accent">{t("nav.agenda")}</Link></li>
-                <li><Link to="/" hash="nosotros" className="hover:text-accent">{t("nav.about")}</Link></li>
+                <li><Link to="/roster" className="hover:text-cream">{t("nav.artists")}</Link></li>
+                <li><Link to="/showcases" className="hover:text-cream">{t("nav.showcases")}</Link></li>
+                <li><Link to="/videos" className="hover:text-cream">{t("nav.video")}</Link></li>
+                <li><Link to="/" hash="agenda" className="hover:text-cream">{t("nav.agenda")}</Link></li>
+                <li><Link to="/" hash="nosotros" className="hover:text-cream">{t("nav.about")}</Link></li>
               </ul>
             </div>
             <div className="col-span-6 md:col-span-2">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.listen")}</h4>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.listen")}</h4>
               <ul className="mt-4 space-y-2 font-display text-lg">
-                <li><a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-accent">YouTube</a></li>
-                <li><a href={LABEL_SOCIALS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Instagram</a></li>
-                <li><a href={LABEL_SOCIALS.ra} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Resident Advisor</a></li>
+                <li><a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-cream">YouTube</a></li>
+                <li><a href={LABEL_SOCIALS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-cream">Instagram</a></li>
+                <li><a href={LABEL_SOCIALS.ra} target="_blank" rel="noopener noreferrer" className="hover:text-cream">Resident Advisor</a></li>
               </ul>
             </div>
             <div className="col-span-12 md:col-span-3">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{t("ft.contact")}</h4>
-              <ul className="mt-4 space-y-2 text-sm text-ink/80">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.contact")}</h4>
+              <ul className="mt-4 space-y-2 text-sm text-ink">
                 <li>
-                  <a href={`mailto:${LABEL_SOCIALS.email}`} className="hover:text-accent">{LABEL_SOCIALS.email}</a>
+                  <a href={`mailto:${LABEL_SOCIALS.email}`} className="hover:text-cream">{LABEL_SOCIALS.email}</a>
                 </li>
                 <li className="pt-3 text-ink">
-                  <SocialIcons socials={LABEL_SOCIALS} />
+                  <SocialIcons socials={LABEL_SOCIALS} variant="dark" />
                 </li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-ink/15">
-            <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70 md:flex-row md:items-center">
+          <div className="border-t border-ink/25">
+            <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink md:flex-row md:items-center">
               <span>© {new Date().getFullYear()} Tölm Records — {t("ft.rights")}</span>
               <div className="flex flex-wrap items-center gap-5">
-                <Link to="/aviso-privacidad" className="hover:text-accent">{t("ft.privacy")}</Link>
+                <Link to="/aviso-privacidad" className="hover:text-cream">{t("ft.privacy")}</Link>
                 <span className="text-ink">{t("ft.powered")}</span>
               </div>
             </div>
