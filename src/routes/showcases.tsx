@@ -71,7 +71,6 @@ type Showcase = {
 function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
   const [ratio, setRatio] = useState<number | null>(s.ratio ?? null);
   const mediaRef = useRef<HTMLVideoElement | HTMLImageElement>(null);
-  const isPortrait = ratio !== null && ratio < 0.85;
 
   // Covers the case where the browser already loaded/decoded the image or
   // video (e.g. from cache, or before React finished hydrating) so the
@@ -93,11 +92,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
   return (
     <div
       className="relative mx-auto w-full overflow-hidden border-4 border-accent bg-ink"
-      style={{
-        aspectRatio: ratio ?? 3 / 4,
-        maxHeight: isPortrait ? "min(85vh, 900px)" : undefined,
-        maxWidth: isPortrait ? "min(100%, 520px)" : undefined,
-      }}
+      style={{ aspectRatio: ratio ?? 3 / 4 }}
     >
       {s.video ? (
         <video
@@ -115,7 +110,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const v = e.currentTarget;
             if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight);
           }}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       ) : (
         <img
@@ -128,7 +123,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
           }}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       )}
       <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">

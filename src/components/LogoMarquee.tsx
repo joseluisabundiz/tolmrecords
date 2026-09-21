@@ -49,7 +49,8 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
           <img
             src={logo.src}
             alt={hidden ? "" : logo.alt}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             className={`h-20 w-auto object-contain transition duration-300 md:h-28 lg:h-32 ${logoTreatment}`}
           />
         </div>
@@ -63,7 +64,7 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
         {label}
       </p>
       <div
-        className="flex w-max animate-ticker will-change-transform motion-reduce:animate-none group-hover/marquee:[animation-play-state:paused]"
+        className="flex w-max animate-ticker will-change-transform group-hover/marquee:[animation-play-state:paused]"
         style={{ animationDuration: `${duration}s` }}
       >
         {renderTrack(false)}
