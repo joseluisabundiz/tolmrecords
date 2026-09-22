@@ -5,10 +5,14 @@ import brandCircles from "@/assets/brand-circles.png.asset.json";
 import logoCubo from "@/assets/tolm-logo-cubo.png.asset.json";
 
 const LOGOS = [
-  mainLogo.url,
-  brandMono.url,
-  brandCircles.url,
-  logoCubo.url,
+  // scale compensates for how much internal transparent padding each source
+  // PNG has around its own artwork — without it, the monogram/circles marks
+  // (which sit centered in a lot of empty canvas) render far smaller than
+  // the wordmark and cube marks, even though the box size is identical.
+  { src: mainLogo.url, scale: 1.35 },
+  { src: brandMono.url, scale: 2.2 },
+  { src: brandCircles.url, scale: 1.6 },
+  { src: logoCubo.url, scale: 0.85 },
 ];
 
 const HOLD_MS = 1300;
@@ -100,7 +104,7 @@ export function AnimatedLogo({
         aspectRatio: `${ratio}`,
       }}
     >
-      {LOGOS.map((src, i) => (
+      {LOGOS.map(({ src, scale }, i) => (
         <img
           key={src}
           src={src}
@@ -109,6 +113,7 @@ export function AnimatedLogo({
           className="absolute inset-0 h-full w-full object-contain transition-opacity duration-[400ms] ease-in-out"
           style={{
             opacity: reduced ? (i === 0 ? 1 : 0) : i === index ? 1 : 0,
+            transform: `scale(${scale})`,
             filter:
               tone === "black"
                 ? onMedia
