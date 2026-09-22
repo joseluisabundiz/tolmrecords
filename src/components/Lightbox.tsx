@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Props = {
   images: string[];
@@ -10,6 +11,10 @@ type Props = {
 export function Lightbox({ images, alt, className, itemClassName }: Props) {
   const [i, setI] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
+  // The modal is rendered via a portal (see below), which needs `document`
+  // to exist — guard it so this component still works during SSR.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (i === null) return;
@@ -19,14 +24,80 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
       if (e.key === "ArrowLeft") setI((v) => (v === null ? v : (v - 1 + images.length) % images.length));
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    // Lock scroll WITHOUT letting the page jump to the top: if you tap a
+    // photo mid-swipe (common on mobile) and we just set overflow:hidden,
+    // the browser can snap the page to scrollY 0 right as the modal opens —
+    // a jarring jump right when it should feel instant. Freezing the body
+    // in place at its current scroll offset (and restoring it on close)
+    // avoids that entirely.
+    const scrollY = window.scrollY;
+    const { body } = document;
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.overflow = "";
+      window.scrollTo(0, scrollY);
     };
   }, [i, images.length]);
 
   useEffect(() => setZoom(1), [i]);
+
+  const modal = i !== null && (
+    <div
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/95 p-4 animate-fade-in"
+      onClick={() => setI(null)}
+    >
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={() => setI(null)}
+        className="absolute right-4 top-4 z-10 h-10 w-10 border border-accent text-accent hover:bg-accent hover:text-ink"
+      >
+        ✕
+      </button>
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label="Prev"
+            onClick={(e) => { e.stopPropagation(); setI((v) => (v === null ? v : (v - 1 + images.length) % images.length)); }}
+            className="absolute left-4 top-1/2 z-10 -translate-y-1/2 h-12 w-12 border border-accent text-accent hover:bg-accent hover:text-ink"
+          >←</button>
+          <button
+            type="button"
+            aria-label="Next"
+            onClick={(e) => { e.stopPropagation(); setI((v) => (v === null ? v : (v + 1) % images.length)); }}
+            className="absolute right-4 top-1/2 z-10 -translate-y-1/2 h-12 w-12 border border-accent text-accent hover:bg-accent hover:text-ink"
+          >→</button>
+        </>
+      )}
+      <div
+        className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" onClick={() => setZoom((z) => Math.max(1, z - 0.25))} className="border border-accent px-3 py-1 font-mono text-xs text-accent hover:bg-accent hover:text-ink">−</button>
+        <span className="border border-accent/40 px-3 py-1 font-mono text-xs text-accent/80">{Math.round(zoom * 100)}%</span>
+        <button type="button" onClick={() => setZoom((z) => Math.min(3, z + 0.25))} className="border border-accent px-3 py-1 font-mono text-xs text-accent hover:bg-accent hover:text-ink">+</button>
+      </div>
+      {i !== null && (
+        <img
+          src={images[i]}
+          alt={`${alt} ${i + 1}`}
+          onClick={(e) => e.stopPropagation()}
+          style={{ transform: `scale(${zoom})`, transition: "transform 0.2s ease-out" }}
+          className="max-h-[85vh] max-w-[90vw] object-contain cursor-zoom-in select-none"
+        />
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -54,52 +125,19 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
         ))}
       </div>
 
-      {i !== null && (
-        <div
-                    className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/95 p-4 animate-fade-in"
-          onClick={() => setI(null)}
-        >
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={() => setI(null)}
-            className="absolute right-4 top-4 z-10 h-10 w-10 border border-accent text-accent hover:bg-accent hover:text-ink"
-          >
-            ✕
-          </button>
-          {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="Prev"
-                onClick={(e) => { e.stopPropagation(); setI((v) => (v === null ? v : (v - 1 + images.length) % images.length)); }}
-                className="absolute left-4 top-1/2 z-10 -translate-y-1/2 h-12 w-12 border border-accent text-accent hover:bg-accent hover:text-ink"
-              >←</button>
-              <button
-                type="button"
-                aria-label="Next"
-                onClick={(e) => { e.stopPropagation(); setI((v) => (v === null ? v : (v + 1) % images.length)); }}
-                className="absolute right-4 top-1/2 z-10 -translate-y-1/2 h-12 w-12 border border-accent text-accent hover:bg-accent hover:text-ink"
-              >→</button>
-            </>
-          )}
-          <div
-            className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button type="button" onClick={() => setZoom((z) => Math.max(1, z - 0.25))} className="border border-accent px-3 py-1 font-mono text-xs text-accent hover:bg-accent hover:text-ink">−</button>
-            <span className="border border-accent/40 px-3 py-1 font-mono text-xs text-accent/80">{Math.round(zoom * 100)}%</span>
-            <button type="button" onClick={() => setZoom((z) => Math.min(3, z + 0.25))} className="border border-accent px-3 py-1 font-mono text-xs text-accent hover:bg-accent hover:text-ink">+</button>
-          </div>
-          <img
-            src={images[i]}
-            alt={`${alt} ${i + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            style={{ transform: `scale(${zoom})`, transition: "transform 0.2s ease-out" }}
-            className="max-h-[85vh] max-w-[90vw] object-contain cursor-zoom-in select-none"
-          />
-        </div>
-      )}
+      {/*
+        Rendered through a portal straight into <body>: the modal uses
+        `position: fixed` to center over the whole viewport, but if ANY
+        ancestor between here and <body> has a CSS `transform`, `filter`,
+        or `will-change` (hover/scale effects on showcase cards, marquees,
+        etc. do this on purpose elsewhere on the site), that ancestor
+        becomes the fixed-position containing block instead of the
+        viewport — so instead of centering on screen, the modal pins itself
+        to wherever that ancestor sits in the page, which is exactly what
+        showed up as "it opens pinned near the top" when clicking a photo
+        while scrolled down. A portal sidesteps the whole ancestor chain.
+      */}
+      {mounted && modal ? createPortal(modal, document.body) : null}
     </>
   );
 }
