@@ -10,9 +10,9 @@ const LOGOS = [
   // (which sit centered in a lot of empty canvas) render far smaller than
   // the wordmark and cube marks, even though the box size is identical.
   { src: mainLogo.url, scale: 1.35 },
-  { src: brandMono.url, scale: 2.2 },
-  { src: brandCircles.url, scale: 1.15 },
-  { src: logoCubo.url, scale: 0.65 },
+  { src: brandMono.url, scale: 1.0 },
+  { src: brandCircles.url, scale: 1.6 },
+  { src: logoCubo.url, scale: 1.15 },
 ];
 
 const HOLD_MS = 1300;
