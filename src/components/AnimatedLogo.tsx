@@ -60,12 +60,13 @@ export function AnimatedLogo({
 
   return (
     <span
-      className={`relative inline-block shrink-0 align-middle h-[var(--logo-h)] w-[calc(var(--logo-h)*var(--logo-ratio))] md:h-[var(--logo-h-md)] md:w-[calc(var(--logo-h-md)*var(--logo-ratio))] ${className}`}
+      className={`relative inline-block max-w-full shrink-0 align-middle w-[min(calc(var(--logo-h)*var(--logo-ratio)),100%)] md:w-[min(calc(var(--logo-h-md)*var(--logo-ratio)),100%)] ${className}`}
       style={
         {
           "--logo-h": `${height}px`,
           "--logo-h-md": `${hMd}px`,
           "--logo-ratio": ratio,
+          aspectRatio: ratio,
         } as React.CSSProperties
       }
     >
