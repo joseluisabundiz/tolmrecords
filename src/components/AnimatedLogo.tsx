@@ -39,10 +39,23 @@ export function AnimatedLogo({
 }: Props) {
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
+  // Tracked in JS (not a Tailwind md: class) so the target width can be
+  // clamped with a plain CSS min(<px>, 100%) in inline style — no nested
+  // calc()/min() arbitrary-value class, which silently failed to compile
+  // and collapsed the logo to 0×0.
+  const [isMdUp, setIsMdUp] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsMdUp(mq.matches);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -57,18 +70,15 @@ export function AnimatedLogo({
   }, [reduced]);
 
   const hMd = heightMd ?? height;
+  const activeHeight = isMdUp ? hMd : height;
 
   return (
     <span
-      className={`relative inline-block max-w-full shrink-0 align-middle w-[min(calc(var(--logo-h)*var(--logo-ratio)),100%)] md:w-[min(calc(var(--logo-h-md)*var(--logo-ratio)),100%)] ${className}`}
-      style={
-        {
-          "--logo-h": `${height}px`,
-          "--logo-h-md": `${hMd}px`,
-          "--logo-ratio": ratio,
-          aspectRatio: ratio,
-        } as React.CSSProperties
-      }
+      className={`relative inline-block max-w-full shrink-0 align-middle ${className}`}
+      style={{
+        width: `min(${activeHeight * ratio}px, 100%)`,
+        aspectRatio: `${ratio}`,
+      }}
     >
       {LOGOS.map((src, i) => (
         <img
