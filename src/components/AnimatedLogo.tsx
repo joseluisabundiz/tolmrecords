@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import brandMono from "@/assets/brand-monogram.png.asset.json";
 import brandCircles from "@/assets/brand-circles.png.asset.json";
@@ -39,11 +39,17 @@ export function AnimatedLogo({
 }: Props) {
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
-  // Tracked in JS (not a Tailwind md: class) so the target width can be
-  // clamped with a plain CSS min(<px>, 100%) in inline style — no nested
-  // calc()/min() arbitrary-value class, which silently failed to compile
-  // and collapsed the logo to 0×0.
   const [isMdUp, setIsMdUp] = useState(false);
+  // Measured in pixels via ResizeObserver instead of a CSS percentage —
+  // a `width: min(Npx, 100%)` depends on the parent having a *definite*
+  // width to resolve the percentage against. Several call sites wrap this
+  // in a flex container that sizes to fit-content (a centering row, a nav
+  // link, etc.), which makes that width indefinite and silently resolves
+  // the percentage branch to 0, collapsing the whole logo. Measuring the
+  // real available width in JS sidesteps that entirely, regardless of the
+  // surrounding layout.
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const [availableWidth, setAvailableWidth] = useState<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,6 +68,17 @@ export function AnimatedLogo({
   }, []);
 
   useEffect(() => {
+    const el = wrapRef.current?.parentElement;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w) setAvailableWidth(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (reduced) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % LOGOS.length);
@@ -71,12 +88,15 @@ export function AnimatedLogo({
 
   const hMd = heightMd ?? height;
   const activeHeight = isMdUp ? hMd : height;
+  const targetWidth = activeHeight * ratio;
+  const width = availableWidth ? Math.min(targetWidth, availableWidth) : targetWidth;
 
   return (
     <span
+      ref={wrapRef}
       className={`relative inline-block max-w-full shrink-0 align-middle ${className}`}
       style={{
-        width: `min(${activeHeight * ratio}px, 100%)`,
+        width: `${width}px`,
         aspectRatio: `${ratio}`,
       }}
     >
