@@ -146,6 +146,8 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "05 · SEP · 2025",
     img: s001.url,
+    video: "/media/tolm-fauno.mp4",
+    ratio: 9 / 16,
     lineup: ["Bruno Montaño", "The Kazilics", "Tropikos", "Tornero"],
     description: {
       es: "El inicio de un proyecto preparado con cuidado: la apertura del sello. Una curaduría selecta y analizada con detalle para este viaje sonoro. Cuatro selectores, un aforo pequeño en Fauno Bar Coctelería y el punto de partida de todo lo que vino después.",

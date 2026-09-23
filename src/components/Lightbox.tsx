@@ -16,20 +16,31 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  const isOpen = i !== null;
+
   useEffect(() => {
-    if (i === null) return;
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setI(null);
       if (e.key === "ArrowRight") setI((v) => (v === null ? v : (v + 1) % images.length));
       if (e.key === "ArrowLeft") setI((v) => (v === null ? v : (v - 1 + images.length) % images.length));
     };
     window.addEventListener("keydown", onKey);
-    // Lock scroll WITHOUT letting the page jump to the top: if you tap a
-    // photo mid-swipe (common on mobile) and we just set overflow:hidden,
-    // the browser can snap the page to scrollY 0 right as the modal opens —
-    // a jarring jump right when it should feel instant. Freezing the body
-    // in place at its current scroll offset (and restoring it on close)
-    // avoids that entirely.
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, images.length]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    // Lock scroll WITHOUT letting the page jump: freeze the body in place at
+    // its current scroll offset and restore it on close. This effect only
+    // depends on `isOpen` (not on which photo is showing) — it used to
+    // depend on `i` directly, which meant every next/prev tap inside the
+    // modal re-ran this lock/unlock cycle and re-captured "where to return
+    // to" from scratch. On a long gallery, by the time you'd paged through
+    // to photo 19 that recaptured position had drifted from the actual
+    // scroll offset the gallery grid sits at, so closing dropped you
+    // somewhere that needed a manual scroll back up to find it again.
+    // Locking/restoring exactly once per open makes the return point exact.
     const scrollY = window.scrollY;
     const { body } = document;
     body.style.position = "fixed";
@@ -38,7 +49,6 @@ export function Lightbox({ images, alt, className, itemClassName }: Props) {
     body.style.right = "0";
     body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
       body.style.position = "";
       body.style.top = "";
       body.style.left = "";
