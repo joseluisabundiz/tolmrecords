@@ -7,7 +7,13 @@
 /*
  * TOLM RECORDS — design system
  * Editorial, brutalist record label aesthetic.
- * Cream paper + ink black + electric orange accent.
+ *
+ * ANNIVERSARY PALETTE (temporary): for the 1er Aniversario event, the
+ * site-wide theme is swapped to the poster's orange + purple instead of
+ * the usual acid-green. Everything below is driven by the same handful of
+ * CSS variables (--ink, --cream, --flame, plus the new --violet), so
+ * reverting after the event is just restoring the "ORIGINAL (year-round)"
+ * values noted in the comments next to each one in :root.
  */
 
 @theme inline {
@@ -54,6 +60,7 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-flame: var(--flame);
+  --color-violet: var(--violet);
   --font-display: "Archivo Black", "Helvetica Neue", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -61,21 +68,30 @@
 
 :root {
   --radius: 0.125rem;
-  --ink: oklch(0.16 0.01 150);
+
+  /* ANNIVERSARY PALETTE — poster orange/purple. To revert after the event,
+     restore these ORIGINAL (year-round) values:
+       --ink:   oklch(0.16 0.01 150);   [near-black]
+       --cream: oklch(0.97 0.01 130);   [off-white, unchanged either way]
+       --flame: oklch(0.88 0.27 138);   [acid green]
+     ...and put --card/--secondary/--muted/--sidebar-accent back to their
+     original oklch hue 150/60 values shown commented below each one. */
+  --ink: #170B2E;
   --cream: oklch(0.97 0.01 130);
-  --flame: oklch(0.88 0.27 138);
+  --flame: #F56429;
+  --violet: #9051EE;
 
   --background: var(--ink);
   --foreground: var(--cream);
-  --card: oklch(0.20 0.012 150);
+  --card: #241143; /* was: oklch(0.20 0.012 150) */
   --card-foreground: var(--ink);
   --popover: var(--cream);
   --popover-foreground: var(--ink);
   --primary: var(--flame);
   --primary-foreground: var(--ink);
-  --secondary: oklch(0.24 0.02 150);
+  --secondary: #2A1450; /* was: oklch(0.24 0.02 150) */
   --secondary-foreground: var(--cream);
-  --muted: oklch(0.24 0.02 150);
+  --muted: #2A1450; /* was: oklch(0.24 0.02 150) */
   --muted-foreground: oklch(0.72 0.02 130);
   --accent: var(--flame);
   --accent-foreground: var(--ink);
@@ -93,7 +109,7 @@
   --sidebar-foreground: var(--cream);
   --sidebar-primary: var(--flame);
   --sidebar-primary-foreground: var(--cream);
-  --sidebar-accent: oklch(0.22 0.01 60);
+  --sidebar-accent: #2A1450; /* was: oklch(0.22 0.01 60) */
   --sidebar-accent-foreground: var(--cream);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: var(--flame);
