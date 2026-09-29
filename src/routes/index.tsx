@@ -80,7 +80,21 @@ function Index() {
           <div className="relative mx-auto max-w-[1400px] px-5 pb-14 pt-16 md:px-6 md:pb-16 md:pt-16">
             <div className="w-full">
               <div className="mb-8 flex items-center gap-4">
-                <img src={mascotAsset.url} alt="Tölm mascota" className="h-16 w-auto md:h-20" />
+                <span
+                  role="img"
+                  aria-label="Tölm mascota"
+                  className="inline-block h-16 w-16 shrink-0 bg-accent md:h-20 md:w-20"
+                  style={{
+                    WebkitMaskImage: `url(${mascotAsset.url})`,
+                    maskImage: `url(${mascotAsset.url})`,
+                    WebkitMaskRepeat: "no-repeat",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskPosition: "center",
+                    maskPosition: "center",
+                    WebkitMaskSize: "contain",
+                    maskSize: "contain",
+                  }}
+                />
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
                   {t("hero.season")}<br />{t("hero.season2")}
                 </p>
