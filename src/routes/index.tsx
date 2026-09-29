@@ -4,7 +4,6 @@ import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { LogoMarquee } from "@/components/LogoMarquee";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
 import manifesto2 from "@/assets/manifesto-2.jpg.asset.json";
 import manifesto3 from "@/assets/manifesto-3.jpg.asset.json";
@@ -118,7 +117,7 @@ function Index() {
             <div className="mt-12 w-full">
               <div className="relative aspect-[16/9] w-full overflow-hidden border-4 border-accent bg-foreground lg:aspect-[21/9]">
                 <video
-                  src={heroVideo.url}
+                  src="/media/hero-bg.mp4"
                   autoPlay
                   muted
                   loop
