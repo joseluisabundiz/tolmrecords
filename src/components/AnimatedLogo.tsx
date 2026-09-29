@@ -105,23 +105,33 @@ export function AnimatedLogo({
       }}
     >
       {LOGOS.map(({ src, scale }, i) => (
-        <img
+        <span
           key={src}
-          src={src}
-          alt={i === 0 ? alt : ""}
-          aria-hidden={i !== 0}
-          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-[400ms] ease-in-out"
+          role={i === 0 ? "img" : undefined}
+          aria-label={i === 0 ? alt : undefined}
+          aria-hidden={i !== 0 || undefined}
+          // Rendered as a CSS mask (the PNG supplies only the shape/alpha;
+          // `background-color` supplies the color) rather than a plain
+          // <img>, so the logo always tracks the live --accent/--ink theme
+          // color instead of showing whatever color happens to be baked
+          // into the source PNG pixels — otherwise a site-wide palette
+          // swap (like the anniversary orange/purple theme) would still
+          // show this logo in the old baked-in green.
+          className={`absolute inset-0 block h-full w-full transition-opacity duration-[400ms] ease-in-out ${
+            tone === "black" ? "bg-ink" : "bg-accent"
+          }`}
           style={{
             opacity: reduced ? (i === 0 ? 1 : 0) : i === index ? 1 : 0,
             transform: `scale(${scale})`,
-            filter:
-              tone === "black"
-                ? onMedia
-                  ? "brightness(0) drop-shadow(0 2px 10px rgba(0,0,0,0.75))"
-                  : "brightness(0)"
-                : onMedia
-                  ? "drop-shadow(0 2px 10px rgba(0,0,0,0.75))"
-                  : undefined,
+            WebkitMaskImage: `url(${src})`,
+            maskImage: `url(${src})`,
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            filter: onMedia ? "drop-shadow(0 2px 10px rgba(0,0,0,0.75))" : undefined,
           }}
         />
       ))}
