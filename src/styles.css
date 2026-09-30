@@ -76,22 +76,22 @@
        --flame: oklch(0.88 0.27 138);   [acid green]
      ...and put --card/--secondary/--muted/--sidebar-accent back to their
      original oklch hue 150/60 values shown commented below each one. */
-  --ink: #120427; /* same hue/saturation as --violet, just darker */
+  --ink: #9051EE; /* the poster's actual purple, used as the main bg everywhere now */
   --cream: oklch(0.97 0.01 130);
   --flame: #F56429;
   --violet: #9051EE;
 
   --background: var(--ink);
   --foreground: var(--cream);
-  --card: #1F0743; /* was: oklch(0.20 0.012 150) */
+  --card: #6B17E8; /* was: oklch(0.20 0.012 150) */
   --card-foreground: var(--ink);
   --popover: var(--cream);
   --popover-foreground: var(--ink);
   --primary: var(--flame);
   --primary-foreground: var(--ink);
-  --secondary: #280856; /* was: oklch(0.24 0.02 150) */
+  --secondary: #5E14CC; /* was: oklch(0.24 0.02 150) */
   --secondary-foreground: var(--cream);
-  --muted: #280856; /* was: oklch(0.24 0.02 150) */
+  --muted: #5E14CC; /* was: oklch(0.24 0.02 150) */
   --muted-foreground: oklch(0.72 0.02 130);
   --accent: var(--flame);
   --accent-foreground: var(--ink);
@@ -109,7 +109,7 @@
   --sidebar-foreground: var(--cream);
   --sidebar-primary: var(--flame);
   --sidebar-primary-foreground: var(--cream);
-  --sidebar-accent: #280856; /* was: oklch(0.22 0.01 60) */
+  --sidebar-accent: #5E14CC; /* was: oklch(0.22 0.01 60) */
   --sidebar-accent-foreground: var(--cream);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: var(--flame);

@@ -12,13 +12,13 @@ Todo pasa por unas pocas variables CSS en `:root`. Los valores originales
 
 | Variable | Original (todo el año) | Aniversario (actual) |
 |---|---|---|
-| `--ink` | `oklch(0.16 0.01 150)` (negro) | `#120427` (morado oscuro) |
+| `--ink` | `oklch(0.16 0.01 150)` (negro) | `#9051EE` (morado vívido exacto del póster) |
 | `--cream` | `oklch(0.97 0.01 130)` | sin cambio |
 | `--flame` (accent) | `oklch(0.88 0.27 138)` (verde ácido) | `#F56429` (naranja del póster) |
-| `--violet` (nueva) | no existía | `#9051EE` (morado vívido del póster) |
-| `--card` | `oklch(0.20 0.012 150)` | `#1F0743` |
-| `--secondary` / `--muted` | `oklch(0.24 0.02 150)` | `#280856` |
-| `--sidebar-accent` | `oklch(0.22 0.01 60)` | `#280856` |
+| `--violet` (nueva) | no existía | `#9051EE` (mismo valor que --ink actualmente) |
+| `--card` | `oklch(0.20 0.012 150)` | `#6B17E8` |
+| `--secondary` / `--muted` | `oklch(0.24 0.02 150)` | `#5E14CC` |
+| `--sidebar-accent` | `oklch(0.22 0.01 60)` | `#5E14CC` |
 
 **Para revertir:** pegar los valores de la columna "Original" de vuelta en
 `:root` (están comentados justo al lado de cada línea nueva, no hay que
@@ -29,9 +29,11 @@ variable) y también se cambiaron:
 - `src/components/TolmCursor.tsx` — cursor personalizado: era `#B6FF3D`
   (verde), ahora `#F56429` (naranja).
 - `src/components/EventTicker.tsx` (la cinta animada de "PRE-REGISTRO YA
-  DISPONIBLE") — antes `bg-accent text-ink`, ahora `bg-violet text-accent`
-  (para lucir la combinación morado+naranja del póster ahí específicamente).
-  Revertir a `bg-accent text-ink`.
+  DISPONIBLE") — antes `bg-accent text-ink`, ahora sigue siendo
+  `bg-accent text-ink` (se probó `bg-violet text-accent` en un punto
+  intermedio, pero al volverse `--ink` el mismo morado que `--violet`, la
+  cinta se mezclaba con el fondo y perdía su función de destacar, así que
+  se dejó en naranja). Revertir a `bg-accent text-ink` (ya está así).
 
 ## 2. Logos recoloreados (`src/components/AnimatedLogo.tsx`, `src/routes/index.tsx`)
 
