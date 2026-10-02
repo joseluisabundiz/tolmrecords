@@ -40,7 +40,7 @@ const COPY = {
     when: "17 de octubre — Lugar: por anunciar",
     leadParagraphs: [
       "Queremos agradecer a cada una de las personas que han formado parte de esta gran comunidad. Ha sido todo un viaje sonoro y de muchas noches inigualables.",
-      "Para este primer aniversario hemos decidido dar un paso gigantesco: contamos con un artista firmado en Paradise Ibiza, cuyos tracks han sido supporteados por Marco Carola, The Martinez Brothers, Jamie Jones y Michael Bibi, por nombrar algunos.",
+      "Para este primer aniversario hemos decidido dar un paso gigantesco: contamos con un artista firmado en Paradise Ibiza, cuyos tracks han sido supporteados por Marco Carola, The Martinez Brothers, Jamie Jones, Seth Troxler, Hot Since 82, Loco Dice, ANOTR, Vintage Culture, Waff, Lexlay, Joey Daniel y Harvy Valencia, por nombrar algunos.",
       "Es una fecha que llevamos meses trabajando, cuidando cada uno de los detalles: desde la curaduría sonora, una decoración inmersiva, el lugar, y esos detalles que nos caracterizan como Tölm.",
       "Es una noche dedicada a nuestra comunidad, al tech house y a todos los pioneros de este género dentro de esta ciudad, y por todo lo construido en este año inolvidable gracias a ustedes.",
     ],
@@ -67,7 +67,7 @@ const COPY = {
     when: "October 17 — Venue: to be announced",
     leadParagraphs: [
       "We want to thank every single person who has been part of this incredible community. It's been a sonic journey full of unforgettable nights.",
-      "For this first anniversary we've decided to take a huge step: we have an artist signed to Paradise Ibiza, whose tracks have been supported by Marco Carola, The Martinez Brothers, Jamie Jones and Michael Bibi, to name a few.",
+      "For this first anniversary we've decided to take a huge step: we have an artist signed to Paradise Ibiza, whose tracks have been supported by Marco Carola, The Martinez Brothers, Jamie Jones, Seth Troxler, Hot Since 82, Loco Dice, ANOTR, Vintage Culture, Waff, Lexlay, Joey Daniel and Harvy Valencia, to name a few.",
       "This is a date we've been working on for months, taking care of every detail: from the sound curation, an immersive decor, the venue, and the little things that make us Tölm.",
       "This is a night dedicated to our community, to tech house, and to every pioneer of this genre in this city — and to everything we've built this unforgettable year thanks to you.",
     ],
