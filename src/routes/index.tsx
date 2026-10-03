@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "prereg", tone: "dark", href: "/pre-registro" },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", tone: "dark", href: undefined },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -383,12 +383,6 @@ function Index() {
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("ag.eyebrow")}</p>
                 <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("ag.title")}</h2>
               </div>
-              <Link
-                to="/pre-registro"
-                className="inline-block border-2 border-accent bg-accent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition hover:bg-transparent hover:text-accent"
-              >
-                {t("ag.prereg")}
-              </Link>
             </div>
 
 

@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
-import { EventTicker } from "@/components/EventTicker";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 const NAV_LINKS = [
@@ -37,9 +36,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* Nav — three logos aligned; ticker stays pinned while scrolling */}
+      {/* Nav — three logos aligned */}
       <header className="sticky top-0 z-50 border-b border-accent/30 bg-background/90 backdrop-blur">
-        <EventTicker />
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
           <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
             <AnimatedLogo height={92} heightMd={130} ratio={2.8} />
