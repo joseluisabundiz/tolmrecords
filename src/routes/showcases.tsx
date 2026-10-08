@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
-import { AnniversaryBanner } from "@/components/AnniversaryBanner";
 import s001 from "@/assets/showcase-001.jpg.asset.json";
 import s002 from "@/assets/showcase-002.jpg.asset.json";
 import s003 from "@/assets/showcase-003.jpg.asset.json";
@@ -161,7 +160,7 @@ const SHOWCASES: Showcase[] = [
       es: "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza — junto a Oskr, Origel, André & Rêves y Tropikos. 21:00–03:00 hrs. Boletos ya disponibles en Boletomóvil.",
       en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcome Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos. 9 PM–3 AM. Tickets now available on Boletomóvil.",
     },
-    ctaHref: "/pre-registro",
+    ctaHref: "/primer-aniversario",
     ctaLabel: { es: "Ver evento y boletos →", en: "See event & tickets →" },
   },
   {
@@ -488,8 +487,6 @@ function ShowcasesPage() {
   const [openGallery, setOpenGallery] = useState<string | null>(null);
   return (
     <main className="grain min-h-screen bg-background text-foreground">
-      <AnniversaryBanner />
-
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">

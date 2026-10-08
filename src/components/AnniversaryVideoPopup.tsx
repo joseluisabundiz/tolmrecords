@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouterState } from "@tanstack/react-router";
 
@@ -13,18 +13,20 @@ const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniv
  * centered modal. Clicking the video itself opens the Boletomóvil ticket
  * page in a new tab; a small close button dismisses without navigating.
  * Shown once per browser session (sessionStorage), and never on the
- * /pre-registro page itself (the visitor is already looking at the event).
+ * /primer-aniversario page itself (the visitor is already looking at the event).
  */
 export function AnniversaryVideoPopup() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { lang } = useI18n();
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (pathname === "/pre-registro") return;
+    if (pathname === "/primer-aniversario") return;
 
     try {
       if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -67,7 +69,38 @@ export function AnniversaryVideoPopup() {
     };
   }, [visible]);
 
+  // Try to autoplay WITH sound. Most browsers block unmuted autoplay that
+  // isn't triggered by a direct user gesture (and this popup opens on a
+  // 5s timer, not a click), so we attempt unmuted first and silently fall
+  // back to muted + a visible unmute button if the browser rejects it —
+  // rather than muting unconditionally and losing audio everywhere it
+  // would've been allowed (e.g. after the visitor already interacted).
+  useEffect(() => {
+    if (!visible) return;
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = false;
+    const playPromise = v.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        setMuted(true);
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+  }, [visible]);
+
   if (!visible) return null;
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !v.muted;
+    v.muted = next;
+    setMuted(next);
+    if (!next) v.play().catch(() => {});
+  };
 
   const goToTickets = () => {
     window.open(BOLETOMOVIL_URL, "_blank", "noopener,noreferrer");
@@ -95,17 +128,21 @@ export function AnniversaryVideoPopup() {
           ✕
         </button>
 
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={goToTickets}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") goToTickets();
+          }}
           aria-label={lang === "en" ? "Open tickets on Boletomóvil" : "Abrir boletos en Boletomóvil"}
-          className="group relative block w-full overflow-hidden border-4 border-accent bg-ink shadow-[0_0_60px_rgba(0,0,0,0.6)]"
+          className="group relative block w-full cursor-pointer overflow-hidden border-4 border-accent bg-ink shadow-[0_0_60px_rgba(0,0,0,0.6)]"
           style={{ aspectRatio: 9 / 16 }}
         >
           <video
+            ref={videoRef}
             src="/media/aniversario/popup-anniversary.mp4"
             autoPlay
-            muted
             loop
             playsInline
             className="h-full w-full object-cover"
@@ -113,13 +150,25 @@ export function AnniversaryVideoPopup() {
           <span className="pointer-events-none absolute inset-x-0 top-0 bg-accent px-3 py-1.5 text-center font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
             ★ First Anniversary · 17.10.26 ★
           </span>
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={
+              muted
+                ? lang === "en" ? "Unmute" : "Activar sonido"
+                : lang === "en" ? "Mute" : "Silenciar"
+            }
+            className="absolute right-2 top-9 z-10 flex h-8 w-8 items-center justify-center border-2 border-accent bg-ink/80 text-accent hover:bg-accent hover:text-ink"
+          >
+            {muted ? "🔇" : "🔊"}
+          </button>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-ink/85 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition group-hover:bg-accent group-hover:text-ink">
             <span id="anniversary-video-title">
               {lang === "en" ? "Get your tickets" : "Consigue tus boletos"}
             </span>
             <span>→</span>
           </span>
-        </button>
+        </div>
       </div>
     </div>
   );

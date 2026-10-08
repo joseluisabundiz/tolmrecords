@@ -4,7 +4,7 @@ import { useI18n } from "@/lib/i18n";
 /**
  * Bold, attention-grabbing callout for the 1st anniversary, meant to sit at
  * the top of pages (showcases, etc.) above the regular content — distinct
- * from the thin EventTicker in the header. Links to the /pre-registro
+ * from the thin EventTicker in the header. Links to the /primer-aniversario
  * announcement page, which carries the flyer and the direct Boletomóvil CTA.
  */
 export function AnniversaryBanner() {
@@ -27,7 +27,7 @@ export function AnniversaryBanner() {
 
   return (
     <Link
-      to="/pre-registro"
+      to="/primer-aniversario"
       className="group relative block overflow-hidden border-y-4 border-accent bg-ink text-cream motion-safe:animate-[anivGlow_3s_ease-in-out_infinite]"
     >
       <img

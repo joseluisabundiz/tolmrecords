@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary — Tito Club", status: "prereg", tone: "dark", href: "/pre-registro" },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary — Tito Club", status: "prereg", tone: "dark", href: "/primer-aniversario" },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -397,7 +397,7 @@ function Index() {
                     <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">{s.venue}</span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
-                        <Link to="/pre-registro"
+                        <Link to="/primer-aniversario"
                           className="inline-block border-2 border-accent bg-accent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition motion-safe:animate-pulse group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                           {statusLabel}
                         </Link>

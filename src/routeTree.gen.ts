@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoPrivacidadRouteImport } from './routes/aviso-privacidad'
 import { Route as PreRegistroRouteImport } from './routes/pre-registro'
+import { Route as PrimerAniversarioRouteImport } from './routes/primer-aniversario'
 import { Route as RosterRouteImport } from './routes/roster'
 import { Route as ShowcasesRouteImport } from './routes/showcases'
 import { Route as TiendaRouteImport } from './routes/tienda'
@@ -31,6 +32,11 @@ const AvisoPrivacidadRoute = AvisoPrivacidadRouteImport.update({
 const PreRegistroRoute = PreRegistroRouteImport.update({
   id: '/pre-registro',
   path: '/pre-registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrimerAniversarioRoute = PrimerAniversarioRouteImport.update({
+  id: '/primer-aniversario',
+  path: '/primer-aniversario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RosterRoute = RosterRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/pre-registro': typeof PreRegistroRoute
+  '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/pre-registro': typeof PreRegistroRoute
+  '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/pre-registro': typeof PreRegistroRoute
+  '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
   '/showcases': typeof ShowcasesRoute
   '/tienda': typeof TiendaRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/pre-registro'
+    | '/primer-aniversario'
     | '/roster'
     | '/showcases'
     | '/tienda'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/pre-registro'
+    | '/primer-aniversario'
     | '/roster'
     | '/showcases'
     | '/tienda'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/pre-registro'
+    | '/primer-aniversario'
     | '/roster'
     | '/showcases'
     | '/tienda'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoPrivacidadRoute: typeof AvisoPrivacidadRoute
   PreRegistroRoute: typeof PreRegistroRoute
+  PrimerAniversarioRoute: typeof PrimerAniversarioRoute
   RosterRoute: typeof RosterRoute
   ShowcasesRoute: typeof ShowcasesRoute
   TiendaRoute: typeof TiendaRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/pre-registro'
       fullPath: '/pre-registro'
       preLoaderRoute: typeof PreRegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/primer-aniversario': {
+      id: '/primer-aniversario'
+      path: '/primer-aniversario'
+      fullPath: '/primer-aniversario'
+      preLoaderRoute: typeof PrimerAniversarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roster': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoPrivacidadRoute: AvisoPrivacidadRoute,
   PreRegistroRoute: PreRegistroRoute,
+  PrimerAniversarioRoute: PrimerAniversarioRoute,
   RosterRoute: RosterRoute,
   ShowcasesRoute: ShowcasesRoute,
   TiendaRoute: TiendaRoute,
