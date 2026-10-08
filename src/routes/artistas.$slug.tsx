@@ -39,7 +39,7 @@ export const Route = createFileRoute("/artistas/$slug")({
       </div>
     </main>
   ),
-  errorComponent: ({ error, reset }) => (
+  errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <main className="grain min-h-screen bg-background text-foreground flex items-center justify-center px-6">
       <div className="text-center">
         <h1 className="font-display text-4xl">Error</h1>
