@@ -86,7 +86,7 @@ function PreRegistroPage() {
   return (
     <main className="grain min-h-screen bg-background text-foreground">
       <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.08fr)_minmax(380px,0.92fr)] lg:gap-20">
-        <div className="min-w-0">
+        <div className="order-2 min-w-0 lg:order-1">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">{c.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[0.96] tracking-normal sm:text-5xl md:text-6xl">{c.title}</h1>
 
@@ -182,7 +182,13 @@ function PreRegistroPage() {
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
-            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
+            <img
+              src={ELEFANTE_SRC}
+              alt=""
+              aria-hidden
+              className="h-5 w-auto"
+              style={{ filter: "brightness(0)" }}
+            />
             {c.cta} <span>→</span>
           </a>
 
@@ -194,7 +200,7 @@ function PreRegistroPage() {
           </Link>
         </div>
 
-        <div className="mx-auto w-full max-w-[420px] lg:sticky lg:top-32">
+        <div className="order-1 mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:order-2 lg:sticky lg:top-32 lg:max-w-[420px]">
           <a
             href={BOLETOMOVIL_URL}
             target="_blank"
