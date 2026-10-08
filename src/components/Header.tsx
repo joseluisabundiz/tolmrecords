@@ -51,9 +51,9 @@ export function Header() {
           <nav className="hidden gap-8 lg:flex">
             {NAV_LINKS.map((l) =>
               l.kind === "route" ? (
-                <Link key={l.key} to={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
+                <Link key={l.key} to={l.to} className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-violet transition hover:text-accent">{t(l.key)}</Link>
               ) : (
-                <Link key={l.key} to="/" hash={l.to} className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:text-accent">{t(l.key)}</Link>
+                <Link key={l.key} to="/" hash={l.to} className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-violet transition hover:text-accent">{t(l.key)}</Link>
               )
             )}
           </nav>
@@ -83,9 +83,9 @@ export function Header() {
           <nav className="mx-auto flex max-w-[1400px] flex-col divide-y divide-foreground/15 px-4">
             {NAV_LINKS.map((l) =>
               l.kind === "route" ? (
-                <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
+                <Link key={l.key} to={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-violet hover:text-accent">{t(l.key)}</Link>
               ) : (
-                <Link key={l.key} to="/" hash={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground/85 hover:text-accent">{t(l.key)}</Link>
+                <Link key={l.key} to="/" hash={l.to} onClick={() => setMenuOpen(false)} className="py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-violet hover:text-accent">{t(l.key)}</Link>
               )
             )}
             <a href={`mailto:${CONTACT_EMAIL}`} onClick={() => setMenuOpen(false)} className="my-4 inline-block border-2 border-accent bg-accent px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
