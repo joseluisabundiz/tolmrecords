@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary", status: "soon", tone: "dark", href: undefined },
+  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary — Tito Club", status: "prereg", tone: "dark", href: "/pre-registro" },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];

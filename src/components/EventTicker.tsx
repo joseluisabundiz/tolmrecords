@@ -1,5 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
+
+const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 
 function TickerItem() {
   const { t } = useI18n();
@@ -16,7 +17,13 @@ function TickerItem() {
 
 export function EventTicker() {
   return (
-    <Link to="/pre-registro" aria-label="Pre-registro primer aniversario" className="block overflow-hidden border-b-2 border-ink bg-violet py-3 text-accent transition hover:bg-cream hover:text-ink">
+    <a
+      href={BOLETOMOVIL_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="First Anniversary — ve los boletos en Boletomóvil"
+      className="block overflow-hidden border-b-2 border-ink bg-violet py-3 text-accent transition hover:bg-cream hover:text-ink"
+    >
       <div className="flex w-max animate-[ticker_50s_linear_infinite] motion-reduce:animate-none">
         <div className="flex shrink-0">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -29,6 +36,6 @@ export function EventTicker() {
           ))}
         </div>
       </div>
-    </Link>
+    </a>
   );
 }

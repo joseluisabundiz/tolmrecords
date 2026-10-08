@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { EventTicker } from "@/components/EventTicker";
 import { useI18n, LangToggle } from "@/lib/i18n";
 
 const NAV_LINKS = [
@@ -21,6 +22,7 @@ export function Header() {
 
   return (
     <>
+      <EventTicker />
       {/* Top utility bar */}
       <div className="border-b border-foreground/15 bg-background">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70">

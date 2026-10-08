@@ -6,8 +6,8 @@ type Dict = Record<string, { es: string; en: string }>;
 
 export const T: Dict = {
   // ticker
-  "ticker.label": { es: "Pre-registro ya disponible", en: "Pre-registration now open" },
-  "ticker.text": { es: "primer aniversario · 17 de octubre", en: "first anniversary · october 17" },
+  "ticker.label": { es: "FIRST ANNIVERSARY anunciado", en: "FIRST ANNIVERSARY announced" },
+  "ticker.text": { es: "ve los boletos aquí · nothing can be us", en: "see the tickets here · nothing can be us" },
   // top bar
   "top.est": { es: "Est. 2025 — Guadalajara, MX", en: "Est. 2025 — Guadalajara, MX" },
   "top.tag": { es: "House · Tech House · Showcases", en: "House · Tech House · Showcases" },
@@ -102,8 +102,8 @@ export const T: Dict = {
   "ag.title": { es: "Agenda en vivo", en: "Live agenda" },
   "ag.info": { es: "Info", en: "Info" },
   "ag.soon": { es: "Próximamente", en: "Coming soon" },
-  "ag.prereg": { es: "Pre-registro aniversario", en: "Anniversary pre-registration" },
-  "ag.preregOpen": { es: "Registro ya disponible", en: "Registration now open" },
+  "ag.prereg": { es: "1er Aniversario — boletos", en: "1st Anniversary — tickets" },
+  "ag.preregOpen": { es: "★ Boletos disponibles", en: "★ Tickets available" },
 
   "ag.tba": { es: "Por anunciar", en: "TBA" },
   // newsletter

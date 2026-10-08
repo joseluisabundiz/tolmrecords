@@ -1,10 +1,156 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-// Pre-registro temporarily disabled site-wide. The full original page is
-// backed up at /_disabled-routes/pre-registro.tsx (outside src/routes/ so
-// the router never picks it up) — restore by moving it back here.
+import { useI18n } from "@/lib/i18n";
+
+const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
+const FLYER_SRC = "/media/aniversario/flyer.jpg";
+
 export const Route = createFileRoute("/pre-registro")({
-  beforeLoad: () => {
-    throw redirect({ to: "/" });
-  },
+  head: () => ({
+    meta: [
+      { title: "First Anniversary — Tölm Records ★" },
+      {
+        name: "description",
+        content:
+          "17 de octubre, Tito Club, Guadalajara. Carbajal (Paradise Ibiza), Oskr, Origel, André & Rêves y Tropikos celebran el primer aniversario de Tölm Records. Boletos en Boletomóvil.",
+      },
+      { property: "og:title", content: "First Anniversary — Tölm Records ★" },
+      {
+        property: "og:description",
+        content: "17.10.26 · 21:00–03:00 hrs · Chapultepec Sur 67, Guadalajara. Boletos en Boletomóvil.",
+      },
+      { property: "og:image", content: FLYER_SRC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: PreRegistroPage,
 });
+
+const LINEUP = ["Carbajal", "Oskr", "Origel", "André & Rêves", "Tropikos"];
+
+const COPY = {
+  es: {
+    eyebrow: "— Primer Aniversario",
+    title: "First Anniversary — Tölm Records ★",
+    when: "17.10.26 · 21:00 – 03:00 hrs",
+    where: "Chapultepec Sur 67, Guadalajara",
+    leadParagraphs: [
+      "Hace un año empezamos con una idea: crear un espacio para el house y el tech house en Guadalajara. Hoy lo celebramos con quienes lo hicieron posible: ustedes.",
+      "Para nuestro primer aniversario damos un paso gigante y recibimos a Carbajal, uno de los máximos referentes del tech house en México y una promesa que ha roto paradigmas al convertirse en el único latino en firmar con Paradise Ibiza.",
+      "El 17 de octubre nos vemos en Tito Club con Carbajal, junto a Oskr, Origel, André & Rêves y Tropikos, cerrando este primer año.",
+    ],
+    closing: "Boletos en Boletomóvil, link en bio.",
+    support: "Con el apoyo de @sic.clothingbrand",
+    tagline: "nothing can be us. ★",
+    lineupLabel: "Line-up",
+    cta: "Comprar boletos en Boletomóvil",
+    back: "Volver al inicio",
+    flyerAlt: "Flyer First Anniversary — Tölm Records, 17 de octubre, Tito Club",
+  },
+  en: {
+    eyebrow: "— First Anniversary",
+    title: "First Anniversary — Tölm Records ★",
+    when: "10.17.26 · 9:00 PM – 3:00 AM",
+    where: "Chapultepec Sur 67, Guadalajara",
+    leadParagraphs: [
+      "A year ago we started with an idea: build a space for house and tech house in Guadalajara. Today we celebrate it with the people who made it possible: you.",
+      "For our first anniversary we're taking a giant step and welcoming Carbajal, one of Mexico's leading tech house names and a rising force who broke paradigms as the only Latino signed to Paradise Ibiza.",
+      "On October 17 we'll see you at Tito Club with Carbajal, alongside Oskr, Origel, André & Rêves and Tropikos, closing out this first year.",
+    ],
+    closing: "Tickets on Boletomóvil, link in bio.",
+    support: "Supported by @sic.clothingbrand",
+    tagline: "nothing can be us. ★",
+    lineupLabel: "Line-up",
+    cta: "Get tickets on Boletomóvil",
+    back: "Back to home",
+    flyerAlt: "First Anniversary flyer — Tölm Records, October 17, Tito Club",
+  },
+} as const;
+
+function PreRegistroPage() {
+  const { lang } = useI18n();
+  const c = COPY[lang];
+
+  return (
+    <main className="grain min-h-screen bg-background text-foreground">
+      <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-14 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.08fr)_minmax(380px,0.92fr)] lg:gap-20">
+        <div className="min-w-0">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">{c.eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[0.96] tracking-normal sm:text-5xl md:text-6xl">{c.title}</h1>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <p className="inline-flex max-w-full flex-wrap border-2 border-accent bg-accent px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink sm:text-xs">
+              {c.when}
+            </p>
+            <p className="inline-flex max-w-full flex-wrap border-2 border-accent/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent sm:text-xs">
+              {c.where}
+            </p>
+          </div>
+
+          <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-7 text-foreground/80 md:text-base md:leading-7">
+            {c.leadParagraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="mt-8 max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">{c.lineupLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {LINEUP.map((name) => (
+                <li
+                  key={name}
+                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] ${
+                    name === "Carbajal"
+                      ? "border-accent bg-accent text-ink font-bold"
+                      : "border-foreground/30 text-foreground/80"
+                  }`}
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
+            <p className="font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">{c.closing}</p>
+            <p className="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">{c.support}</p>
+            <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
+          </div>
+
+          <a
+            href={BOLETOMOVIL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-10 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
+          >
+            {c.cta} <span>→</span>
+          </a>
+
+          <Link
+            to="/"
+            className="mt-6 block border-b-2 border-foreground/40 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 hover:border-accent hover:text-accent w-fit"
+          >
+            {c.back}
+          </Link>
+        </div>
+
+        <div className="mx-auto w-full max-w-[420px] lg:sticky lg:top-32">
+          <a
+            href={BOLETOMOVIL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={c.cta}
+            className="group block border-4 border-accent shadow-2xl transition hover:shadow-[0_0_60px_rgba(0,0,0,0.4)]"
+          >
+            <img
+              src={FLYER_SRC}
+              alt={c.flyerAlt}
+              className="w-full transition duration-500 group-hover:scale-[1.015]"
+            />
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+}
