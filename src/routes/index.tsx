@@ -450,8 +450,15 @@ function Index() {
                             <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
                               {cityLabel} · {s.venue}
                             </p>
-                            <span className="mt-5 inline-flex w-fit items-center gap-2 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
-                              {statusLabel} <span>→</span>
+                            <span className="mt-5 inline-flex w-fit items-center gap-3 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
+                              <img
+                                src="/media/aniversario/boletomovil-elefante.png"
+                                alt=""
+                                aria-hidden
+                                className="h-5 w-auto"
+                                style={{ filter: "brightness(0)" }}
+                              />
+                              nothing can be us ★ <span>→</span>
                             </span>
                           </div>
                         </div>
