@@ -442,7 +442,7 @@ function Index() {
                           />
                           <div className="relative">
                             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent motion-safe:animate-pulse">
-                              ★ {statusLabel} ★
+                              nothing can be us ★
                             </p>
                             <h3 className="mt-2 font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">
                               {s.title}
@@ -452,13 +452,12 @@ function Index() {
                             </p>
                             <span className="mt-5 inline-flex w-fit items-center gap-3 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
                               <img
-                                src="/media/aniversario/boletomovil-elefante.png"
+                                src="/media/aniversario/boletomovil-elefante-black.png"
                                 alt=""
                                 aria-hidden
-                                className="h-5 w-auto"
-                                style={{ filter: "brightness(0)" }}
+                                className="h-6 w-auto"
                               />
-                              nothing can be us ★ <span>→</span>
+                              {statusLabel} <span>→</span>
                             </span>
                           </div>
                         </div>

@@ -6,7 +6,7 @@ import { findArtistByLineupName } from "@/lib/artists";
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
 const FLYER_VIDEO_SRC = "/media/aniversario/flyer-reel.mp4";
-const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante.png";
+const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante-black.png";
 const SIC_LOGO_SRC = "/logos/brands/sic.png";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
@@ -182,13 +182,7 @@ function PreRegistroPage() {
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
-            <img
-              src={ELEFANTE_SRC}
-              alt=""
-              aria-hidden
-              className="h-5 w-auto"
-              style={{ filter: "brightness(0)" }}
-            />
+            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-6 w-auto" />
             {c.cta} <span>→</span>
           </a>
 
