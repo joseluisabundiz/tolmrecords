@@ -141,12 +141,12 @@ function PreRegistroPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={c.cta}
-            className="group block border-4 border-accent shadow-2xl transition hover:shadow-[0_0_60px_rgba(0,0,0,0.4)]"
+            className="group block overflow-hidden border-4 border-accent shadow-2xl transition hover:shadow-[0_0_60px_rgba(0,0,0,0.4)]"
           >
             <img
               src={FLYER_SRC}
               alt={c.flyerAlt}
-              className="w-full transition duration-500 group-hover:scale-[1.015]"
+              className="w-full motion-safe:animate-[flyerDrift_16s_ease-in-out_infinite]"
             />
           </a>
         </div>

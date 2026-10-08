@@ -34,7 +34,7 @@ export function AnniversaryBanner() {
         src="/media/aniversario/flyer.jpg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-sm transition group-hover:opacity-30"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-sm transition will-change-transform motion-safe:animate-[flyerDriftBg_18s_ease-in-out_infinite] group-hover:opacity-30"
       />
       <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-5 px-6 py-8 md:flex-row md:items-center md:py-10">
         <div>

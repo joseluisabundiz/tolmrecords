@@ -134,7 +134,9 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
           }}
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover ${
+            s.featured ? "motion-safe:animate-[flyerDrift_16s_ease-in-out_infinite]" : ""
+          }`}
         />
       )}
       <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">

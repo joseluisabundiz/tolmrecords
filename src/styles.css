@@ -203,6 +203,22 @@
     0%, 100% { box-shadow: 0 0 20px rgba(245, 100, 41, 0.15); }
     50% { box-shadow: 0 0 55px rgba(245, 100, 41, 0.45); }
   }
+
+  /* Subtle "Ken Burns" drift for the anniversary flyer artwork — a slow,
+     continuous zoom + pan so the flyer feels alive wherever it's shown
+     sharp (showcases card, /primer-aniversario side panel). */
+  @keyframes flyerDrift {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.08) translate(-1.5%, -1%); }
+  }
+
+  /* Same idea but with more amplitude, for the flyer image sitting behind
+     a blur/opacity overlay (AnniversaryBanner background) — the extra
+     movement is what reads as motion once it's softened by the blur. */
+  @keyframes flyerDriftBg {
+    0%, 100% { transform: scale(1.06) translate(0, 0); }
+    50% { transform: scale(1.22) translate(-2.5%, -1.5%); }
+  }
 }
 
 @media (pointer: fine) {
