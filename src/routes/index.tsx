@@ -452,11 +452,22 @@ function Index() {
                               {cityLabel} · {s.venue}
                             </p>
                             <span className="mt-5 inline-flex w-fit items-center gap-3 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
-                              <img
-                                src="/media/aniversario/boletomovil-elefante-black.png"
-                                alt=""
+                              <span
+                                role="img"
+                                aria-label=""
                                 aria-hidden
-                                className="h-6 w-auto"
+                                className="h-6 w-auto bg-current"
+                                style={{
+                                  aspectRatio: 64 / 48,
+                                  WebkitMaskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",
+                                  maskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",
+                                  WebkitMaskRepeat: "no-repeat",
+                                  maskRepeat: "no-repeat",
+                                  WebkitMaskPosition: "center",
+                                  maskPosition: "center",
+                                  WebkitMaskSize: "contain",
+                                  maskSize: "contain",
+                                }}
                               />
                               {statusLabel} <span>→</span>
                             </span>

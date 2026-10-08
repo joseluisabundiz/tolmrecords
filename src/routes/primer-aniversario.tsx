@@ -180,9 +180,25 @@ function PreRegistroPage() {
             href={BOLETOMOVIL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
+            className="group mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
-            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-6 w-auto" />
+            <span
+              role="img"
+              aria-label=""
+              aria-hidden
+              className="h-6 w-auto bg-current"
+              style={{
+                aspectRatio: 64 / 48,
+                WebkitMaskImage: `url(${ELEFANTE_SRC})`,
+                maskImage: `url(${ELEFANTE_SRC})`,
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+              }}
+            />
             {c.cta} <span>→</span>
           </a>
 
