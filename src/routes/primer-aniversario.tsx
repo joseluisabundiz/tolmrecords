@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
+import { findArtistByLineupName } from "@/lib/artists";
 
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
 const FLYER_VIDEO_SRC = "/media/aniversario/flyer-reel.mp4";
 const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante.png";
-const SIC_LOGO_SRC = "/media/aniversario/sic-logo.png";
+const SIC_LOGO_SRC = "/logos/brands/sic.png";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Tito Club, Chapultepec Sur 67, Guadalajara, Jalisco");
@@ -46,7 +47,8 @@ const COPY = {
       "Para nuestro primer aniversario damos un paso gigante y recibimos a Carbajal, uno de los máximos referentes del tech house en México y una promesa que ha roto paradigmas al convertirse en el único latino en firmar con Paradise Ibiza.",
       "El 17 de octubre nos vemos en Tito Club con Carbajal, junto a Oskr, Origel, André & Rêves y Tropikos, cerrando este primer año.",
     ],
-    closing: "Boletos en Boletomóvil, link en bio.",
+    closing: "Boletos en Boletomóvil",
+    clickHere: "da click aquí",
     support: "Con el apoyo de @sic.clothingbrand",
     tagline: "nothing can be us. ★",
     lineupLabel: "Line-up",
@@ -64,7 +66,8 @@ const COPY = {
       "For our first anniversary we're taking a giant step and welcoming Carbajal, one of Mexico's leading tech house names and a rising force who broke paradigms as the only Latino signed to Paradise Ibiza.",
       "On October 17 we'll see you at Tito Club with Carbajal, alongside Oskr, Origel, André & Rêves and Tropikos, closing out this first year.",
     ],
-    closing: "Tickets on Boletomóvil, link in bio.",
+    closing: "Tickets on Boletomóvil",
+    clickHere: "tap here",
     support: "Supported by @sic.clothingbrand",
     tagline: "nothing can be us. ★",
     lineupLabel: "Line-up",
@@ -108,28 +111,61 @@ function PreRegistroPage() {
           <div className="mt-8 max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">{c.lineupLabel}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {LINEUP.map((name) => (
-                <li
-                  key={name}
-                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] ${
-                    name === "Carbajal"
-                      ? "border-accent bg-accent text-ink font-bold"
+              {LINEUP.map((name) => {
+                const artist = findArtistByLineupName(name);
+                const isCarbajal = name === "Carbajal";
+                const itemClass = `border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition ${
+                  isCarbajal
+                    ? "border-accent bg-accent text-ink font-bold"
+                    : artist
+                      ? "border-accent/60 text-accent hover:bg-accent hover:text-ink"
                       : "border-foreground/30 text-foreground/80"
-                  }`}
-                >
-                  {name}
-                </li>
-              ))}
+                }`;
+                return (
+                  <li key={name}>
+                    {artist ? (
+                      <Link to="/artistas/$slug" params={{ slug: artist.slug }} className={itemClass}>
+                        {name} →
+                      </Link>
+                    ) : (
+                      <span className={itemClass}>{name}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
-            <p className="flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">
+            <a
+              href={BOLETOMOVIL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex flex-wrap items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-foreground/90 transition hover:text-accent"
+            >
               <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
               {c.closing}
-            </p>
-            <p className="mt-1 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">
-              <img src={SIC_LOGO_SRC} alt="" aria-hidden className="h-4 w-auto" />
+              <span className="text-accent underline underline-offset-4 transition group-hover:no-underline">
+                {c.clickHere} →
+              </span>
+            </a>
+            <p className="mt-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">
+              <span
+                role="img"
+                aria-label="SiC"
+                className="h-3.5 w-auto bg-accent"
+                style={{
+                  aspectRatio: 1248 / 755,
+                  WebkitMaskImage: `url(${SIC_LOGO_SRC})`,
+                  maskImage: `url(${SIC_LOGO_SRC})`,
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                }}
+              />
               {c.support}
             </p>
             <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
@@ -141,7 +177,6 @@ function PreRegistroPage() {
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
-            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
             {c.cta} <span>→</span>
           </a>
 

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
+import { findArtistByLineupName } from "@/lib/artists";
 import s001 from "@/assets/showcase-001.jpg.asset.json";
 import s002 from "@/assets/showcase-002.jpg.asset.json";
 import s003 from "@/assets/showcase-003.jpg.asset.json";
@@ -546,14 +547,23 @@ function ShowcasesPage() {
                     {t("sc.lineup")}
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2">
-                    {s.lineup.map((name) => (
-                      <li
-                        key={name}
-                        className="border border-foreground/30 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/80"
-                      >
-                        {name}
-                      </li>
-                    ))}
+                    {s.lineup.map((name) => {
+                      const artist = findArtistByLineupName(name);
+                      const itemClass = artist
+                        ? "border border-accent/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:bg-accent hover:text-ink"
+                        : "border border-foreground/30 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/80";
+                      return (
+                        <li key={name}>
+                          {artist ? (
+                            <Link to="/artistas/$slug" params={{ slug: artist.slug }} className={itemClass}>
+                              {name} →
+                            </Link>
+                          ) : (
+                            <span className={itemClass}>{name}</span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 

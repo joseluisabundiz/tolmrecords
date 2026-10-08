@@ -288,3 +288,31 @@ ARTISTS.push(
 export const ARTIST_MAP: Record<string, Artist> = Object.fromEntries(
   ARTISTS.map((a) => [a.slug, a])
 );
+
+/** Strips accents, parenthetical notes (e.g. "(Paradise Ibiza)") and any
+ * non-alphanumeric characters, then uppercases — so "Yañez", "YAÑEZ" and
+ * "yanez" all normalize the same way, and matching is resilient to the
+ * free-text formatting used in lineup lists across the site. */
+function normalizeArtistName(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toUpperCase();
+}
+
+/**
+ * Matches a free-text lineup entry (e.g. from a showcase or the anniversary
+ * line-up) to a roster artist, when it refers to exactly one of them —
+ * guests who aren't on the roster (Carbajal, André & Rêves, Bruja de
+ * Mentira, etc.) and combined "b2b" billings simply don't match, and are
+ * left as plain text.
+ */
+export function findArtistByLineupName(name: string): Artist | undefined {
+  const target = normalizeArtistName(name);
+  if (!target) return undefined;
+  return ARTISTS.find(
+    (a) => normalizeArtistName(a.name) === target || normalizeArtistName(a.slug) === target,
+  );
+}

@@ -26,7 +26,15 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "17 OCT", cityKey: "gdl", venue: "Tölm Records First Anniversary — Tito Club", status: "prereg", tone: "dark", href: "/primer-aniversario" },
+  {
+    date: "17 OCT",
+    cityKey: "gdl",
+    venue: "Tölm Records First Anniversary — Tito Club",
+    status: "prereg",
+    tone: "dark",
+    href: "/primer-aniversario",
+    flyer: "/media/aniversario/flyer.jpg",
+  },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -391,8 +399,26 @@ function Index() {
                 const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
                 const statusLabel = s.status === "prereg" ? t("ag.preregOpen") : t("ag.soon");
                 return (
-                  <li key={s.date + s.venue} className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 py-5 transition hover:bg-foreground hover:text-background md:py-6">
-                    <span className="col-span-4 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
+                  <li
+                    key={s.date + s.venue}
+                    className={`group grid grid-cols-12 items-center gap-x-4 gap-y-2 py-5 transition hover:bg-foreground hover:text-background md:py-6 ${
+                      s.flyer
+                        ? "relative border-2 border-accent/50 bg-accent/[0.05] px-2 motion-safe:animate-[anivGlow_3s_ease-in-out_infinite] md:px-3"
+                        : ""
+                    }`}
+                  >
+                    <span className="col-span-4 flex items-center gap-3 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">
+                      {s.flyer ? (
+                        <img
+                          src={s.flyer}
+                          alt=""
+                          aria-hidden
+                          className="h-10 w-auto shrink-0 border-2 border-accent object-cover md:h-12"
+                          style={{ aspectRatio: 9 / 16 }}
+                        />
+                      ) : null}
+                      {s.date}
+                    </span>
                     <span className="col-span-8 font-display text-xl tracking-tight md:col-span-3 md:text-3xl">{cityLabel}</span>
                     <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">{s.venue}</span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
