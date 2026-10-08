@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n } from "@/lib/i18n";
 import { ARTIST_MAP } from "@/lib/artists";
@@ -39,11 +39,11 @@ export const Route = createFileRoute("/artistas/$slug")({
       </div>
     </main>
   ),
-  errorComponent: ({ error, reset }) => (
+  errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <main className="grain min-h-screen bg-background text-foreground flex items-center justify-center px-6">
       <div className="text-center">
         <h1 className="font-display text-4xl">Error</h1>
-        <p className="mt-3 font-mono text-xs text-foreground/70">{error.message}</p>
+        <p className="mt-3 font-mono text-xs text-foreground/70">{error instanceof Error ? error.message : String(error)}</p>
         <button onClick={reset} className="mt-8 border-2 border-accent px-5 py-2.5 font-mono text-xs uppercase text-accent hover:bg-accent hover:text-ink">Reintentar</button>
       </div>
     </main>

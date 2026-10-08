@@ -176,31 +176,33 @@ function PreRegistroPage() {
             </p>
           </div>
 
-          <a
-            href={BOLETOMOVIL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
-          >
-            <span
-              role="img"
-              aria-label=""
-              aria-hidden
-              className="h-6 w-auto bg-violet transition-colors group-hover:bg-accent"
-              style={{
-                aspectRatio: 64 / 48,
-                WebkitMaskImage: `url(${ELEFANTE_SRC})`,
-                maskImage: `url(${ELEFANTE_SRC})`,
-                WebkitMaskRepeat: "no-repeat",
-                maskRepeat: "no-repeat",
-                WebkitMaskPosition: "center",
-                maskPosition: "center",
-                WebkitMaskSize: "contain",
-                maskSize: "contain",
-              }}
-            />
-            {c.cta} <span>→</span>
-          </a>
+          <div className="mt-8 max-w-2xl">
+            <a
+              href={BOLETOMOVIL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-accent transition hover:bg-accent hover:text-ink"
+            >
+              <span
+                role="img"
+                aria-label=""
+                aria-hidden
+                className="h-6 w-auto bg-accent transition-colors group-hover:bg-ink"
+                style={{
+                  aspectRatio: 64 / 48,
+                  WebkitMaskImage: `url(${ELEFANTE_SRC})`,
+                  maskImage: `url(${ELEFANTE_SRC})`,
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                }}
+              />
+              {c.cta} <span>→</span>
+            </a>
+          </div>
 
           <Link
             to="/"
