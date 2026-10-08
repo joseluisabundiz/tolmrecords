@@ -4,7 +4,6 @@ import { useRouterState } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
 
-const SESSION_KEY = "tolm_anniversary_video_seen";
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 
 /**
@@ -12,8 +11,9 @@ const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniv
  * a vertical video (IMG_3660, re-encoded to web-friendly H.264 mp4) in a
  * centered modal. Clicking the video itself opens the Boletomóvil ticket
  * page in a new tab; a small close button dismisses without navigating.
- * Shown once per browser session (sessionStorage), and never on the
- * /primer-aniversario page itself (the visitor is already looking at the event).
+ * Shown on every page load/navigation (no session memory — repeat visitors
+ * see it too), and never on the /primer-aniversario page itself (the
+ * visitor is already looking at the event).
  */
 export function AnniversaryVideoPopup() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -28,17 +28,8 @@ export function AnniversaryVideoPopup() {
   useEffect(() => {
     if (pathname === "/primer-aniversario") return;
 
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
-    } catch {
-      return;
-    }
-
     const timer = window.setTimeout(() => {
       setVisible(true);
-      try {
-        sessionStorage.setItem(SESSION_KEY, "true");
-      } catch {}
     }, 5000);
 
     return () => window.clearTimeout(timer);

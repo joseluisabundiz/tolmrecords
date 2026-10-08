@@ -154,19 +154,8 @@ function PreRegistroPage() {
           </div>
 
           <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
-            <a
-              href={BOLETOMOVIL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex flex-wrap items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-foreground/90 transition hover:text-accent"
-            >
-              <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
-              {c.closing}
-              <span className="text-accent underline underline-offset-4 transition group-hover:no-underline">
-                {c.clickHere} →
-              </span>
-            </a>
-            <p className="mt-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">
+            <p className="font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
+            <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">
               <span
                 role="img"
                 aria-label="SiC"
@@ -185,21 +174,21 @@ function PreRegistroPage() {
               />
               {c.support}
             </p>
-            <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
           </div>
 
           <a
             href={BOLETOMOVIL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
+            className="mt-8 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
+            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
             {c.cta} <span>→</span>
           </a>
 
           <Link
             to="/"
-            className="mt-6 block border-b-2 border-foreground/40 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 hover:border-accent hover:text-accent w-fit"
+            className="mt-8 block border-b-2 border-foreground/40 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 hover:border-accent hover:text-accent w-fit"
           >
             {c.back}
           </Link>
