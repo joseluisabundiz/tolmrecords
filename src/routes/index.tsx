@@ -29,11 +29,13 @@ const SHOWS = [
   {
     date: "17 OCT",
     cityKey: "gdl",
-    venue: "Tölm Records First Anniversary — Tito Club",
+    title: "Tölm Records First Anniversary",
+    venue: "Tito Club",
     status: "prereg",
     tone: "dark",
     href: "/primer-aniversario",
     flyer: "/media/aniversario/flyer.jpg",
+    flyerVideo: "/media/aniversario/flyer-reel.mp4",
   },
 ];
 
@@ -394,33 +396,80 @@ function Index() {
             </div>
 
 
-            <ul className="divide-y divide-foreground/20 border-y border-foreground/30">
+            <ul className="flex flex-col gap-6">
               {SHOWS.map((s) => {
                 const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
                 const statusLabel = s.status === "prereg" ? t("ag.preregOpen") : t("ag.soon");
+
+                if (s.flyer) {
+                  return (
+                    <li key={s.date + s.venue}>
+                      <Link
+                        to="/primer-aniversario"
+                        className="group relative flex flex-col overflow-hidden border-2 border-accent bg-ink shadow-[0_0_40px_rgba(245,100,41,0.2)] transition duration-300 hover:shadow-[0_0_70px_rgba(245,100,41,0.45)] motion-safe:animate-[anivGlow_3s_ease-in-out_infinite] sm:flex-row"
+                      >
+                        <div className="relative w-full overflow-hidden sm:w-52 md:w-64" style={{ aspectRatio: 9 / 16 }}>
+                          {s.flyerVideo ? (
+                            <video
+                              src={s.flyerVideo}
+                              poster={s.flyer}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              preload="auto"
+                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <img
+                              src={s.flyer}
+                              alt=""
+                              aria-hidden
+                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                          )}
+                          <span className="absolute left-0 top-0 border-b-2 border-r-2 border-accent bg-accent px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink">
+                            {s.date}
+                          </span>
+                        </div>
+
+                        <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
+                          <img
+                            src={s.flyer}
+                            alt=""
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10 blur-md"
+                          />
+                          <div className="relative">
+                            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent motion-safe:animate-pulse">
+                              ★ {statusLabel} ★
+                            </p>
+                            <h3 className="mt-2 font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">
+                              {s.title}
+                            </h3>
+                            <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
+                              {cityLabel} · {s.venue}
+                            </p>
+                            <span className="mt-5 inline-flex w-fit items-center gap-2 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
+                              {statusLabel} <span>→</span>
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                }
+
                 return (
                   <li
                     key={s.date + s.venue}
-                    className={`group grid grid-cols-12 items-center gap-x-4 gap-y-2 py-5 transition hover:bg-foreground hover:text-background md:py-6 ${
-                      s.flyer
-                        ? "relative border-2 border-accent/50 bg-accent/[0.05] px-2 motion-safe:animate-[anivGlow_3s_ease-in-out_infinite] md:px-3"
-                        : ""
-                    }`}
+                    className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 border-y border-foreground/30 py-5 transition hover:bg-foreground hover:text-background md:py-6"
                   >
-                    <span className="col-span-4 flex items-center gap-3 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">
-                      {s.flyer ? (
-                        <img
-                          src={s.flyer}
-                          alt=""
-                          aria-hidden
-                          className="h-10 w-auto shrink-0 border-2 border-accent object-cover md:h-12"
-                          style={{ aspectRatio: 9 / 16 }}
-                        />
-                      ) : null}
-                      {s.date}
-                    </span>
+                    <span className="col-span-4 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
                     <span className="col-span-8 font-display text-xl tracking-tight md:col-span-3 md:text-3xl">{cityLabel}</span>
-                    <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">{s.venue}</span>
+                    <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">
+                      {s.title ? `${s.title} — ${s.venue}` : s.venue}
+                    </span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
                         <Link to="/primer-aniversario"
