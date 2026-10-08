@@ -52,6 +52,7 @@ const COPY = {
     support: "Con el apoyo de @sic.clothingbrand",
     tagline: "nothing can be us. ★",
     lineupLabel: "Line-up",
+    spotifyLabel: "Escucha a Carbajal",
     cta: "Comprar boletos en Boletomóvil",
     back: "Volver al inicio",
     flyerAlt: "Flyer First Anniversary — Tölm Records, 17 de octubre, Tito Club",
@@ -71,6 +72,7 @@ const COPY = {
     support: "Supported by @sic.clothingbrand",
     tagline: "nothing can be us. ★",
     lineupLabel: "Line-up",
+    spotifyLabel: "Listen to Carbajal",
     cta: "Get tickets on Boletomóvil",
     back: "Back to home",
     flyerAlt: "First Anniversary flyer — Tölm Records, October 17, Tito Club",
@@ -134,6 +136,21 @@ function PreRegistroPage() {
                 );
               })}
             </ul>
+          </div>
+
+          <div className="mt-8 max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">{c.spotifyLabel}</p>
+            <div className="mt-3 overflow-hidden border-2 border-accent/60">
+              <iframe
+                title="Carbajal — Spotify"
+                src="https://open.spotify.com/embed/artist/61mjfFMoQlFo402HXyWxsM?utm_source=generator"
+                width="100%"
+                height="352"
+                style={{ display: "block" }}
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
