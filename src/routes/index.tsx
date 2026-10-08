@@ -528,7 +528,7 @@ function Index() {
         {/* SIGNUP */}
         <section id="registro" className="border-b border-foreground/15 bg-background">
           <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-24">
-            <div className="max-w-2xl">
+            <div className="w-full">
               <TolmSignupForm />
             </div>
           </div>
