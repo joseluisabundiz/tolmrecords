@@ -4,6 +4,10 @@ import { useI18n } from "@/lib/i18n";
 
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
+const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante.png";
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Tito Club, Chapultepec Sur 67, Guadalajara, Jalisco");
 
 export const Route = createFileRoute("/primer-aniversario")({
   head: () => ({
@@ -83,9 +87,14 @@ function PreRegistroPage() {
             <p className="inline-flex max-w-full flex-wrap border-2 border-accent bg-accent px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink sm:text-xs">
               {c.when}
             </p>
-            <p className="inline-flex max-w-full flex-wrap border-2 border-accent/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent sm:text-xs">
-              {c.where}
-            </p>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex max-w-full flex-wrap items-center gap-1.5 border-2 border-accent/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
+            >
+              📍 {c.where}
+            </a>
           </div>
 
           <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-7 text-foreground/80 md:text-base md:leading-7">
@@ -113,7 +122,10 @@ function PreRegistroPage() {
           </div>
 
           <div className="mt-10 max-w-2xl border-l-2 border-accent/60 pl-5">
-            <p className="font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">{c.closing}</p>
+            <p className="flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-foreground/90">
+              <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
+              {c.closing}
+            </p>
             <p className="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">{c.support}</p>
             <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
           </div>
@@ -124,6 +136,7 @@ function PreRegistroPage() {
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent"
           >
+            <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
             {c.cta} <span>→</span>
           </a>
 

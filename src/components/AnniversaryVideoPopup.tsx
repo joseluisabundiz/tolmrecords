@@ -163,7 +163,8 @@ export function AnniversaryVideoPopup() {
             {muted ? "🔇" : "🔊"}
           </button>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-ink/85 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition group-hover:bg-accent group-hover:text-ink">
-            <span id="anniversary-video-title">
+            <span id="anniversary-video-title" className="flex items-center gap-2">
+              <img src="/media/aniversario/boletomovil-elefante.png" alt="" aria-hidden className="h-4 w-auto" />
               {lang === "en" ? "Get your tickets" : "Consigue tus boletos"}
             </span>
             <span>→</span>
