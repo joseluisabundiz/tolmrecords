@@ -5,8 +5,8 @@ const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniv
 function TickerItem() {
   const { t } = useI18n();
   return (
-    <span className="mx-8 inline-flex items-center gap-4 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] md:text-sm">
-      <span className="font-bold">{t("ticker.label")}</span>
+    <span className="mx-8 inline-flex items-center gap-4 whitespace-nowrap font-mono text-xs font-bold uppercase tracking-[0.2em] md:text-sm">
+      <span>{t("ticker.label")}</span>
       <span>·</span>
       <span>{t("ticker.text")}</span>
       <span>·</span>
