@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n } from "@/lib/i18n";
 import { ARTIST_MAP } from "@/lib/artists";
