@@ -4,7 +4,9 @@ import { useI18n } from "@/lib/i18n";
 
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
+const FLYER_VIDEO_SRC = "/media/aniversario/flyer-reel.mp4";
 const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante.png";
+const SIC_LOGO_SRC = "/media/aniversario/sic-logo.png";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Tito Club, Chapultepec Sur 67, Guadalajara, Jalisco");
@@ -126,7 +128,10 @@ function PreRegistroPage() {
               <img src={ELEFANTE_SRC} alt="" aria-hidden className="h-5 w-auto" />
               {c.closing}
             </p>
-            <p className="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">{c.support}</p>
+            <p className="mt-1 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-foreground/60">
+              <img src={SIC_LOGO_SRC} alt="" aria-hidden className="h-4 w-auto" />
+              {c.support}
+            </p>
             <p className="mt-3 font-display text-3xl leading-none tracking-normal text-accent sm:text-4xl">{c.tagline}</p>
           </div>
 
@@ -156,10 +161,16 @@ function PreRegistroPage() {
             aria-label={c.cta}
             className="group block overflow-hidden border-4 border-accent shadow-2xl transition hover:shadow-[0_0_60px_rgba(0,0,0,0.4)]"
           >
-            <img
-              src={FLYER_SRC}
-              alt={c.flyerAlt}
-              className="w-full motion-safe:animate-[flyerDrift_16s_ease-in-out_infinite]"
+            <video
+              src={FLYER_VIDEO_SRC}
+              poster={FLYER_SRC}
+              aria-label={c.flyerAlt}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="w-full"
             />
           </a>
         </div>

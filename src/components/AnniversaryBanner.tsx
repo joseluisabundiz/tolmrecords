@@ -30,11 +30,16 @@ export function AnniversaryBanner() {
       to="/primer-aniversario"
       className="group relative block overflow-hidden border-y-4 border-accent bg-ink text-cream motion-safe:animate-[anivGlow_3s_ease-in-out_infinite]"
     >
-      <img
-        src="/media/aniversario/flyer.jpg"
-        alt=""
+      <video
+        src="/media/aniversario/flyer-reel.mp4"
+        poster="/media/aniversario/flyer.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-sm transition will-change-transform motion-safe:animate-[flyerDriftBg_18s_ease-in-out_infinite] group-hover:opacity-30"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 blur-sm transition group-hover:opacity-35"
       />
       <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-5 px-6 py-8 md:flex-row md:items-center md:py-10">
         <div>

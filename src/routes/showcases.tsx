@@ -155,6 +155,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "17 · OCT · 2026",
     img: "/media/aniversario/flyer.jpg",
+    video: "/media/aniversario/flyer-reel.mp4",
     ratio: 900 / 1600,
     featured: true,
     lineup: ["Carbajal (Paradise Ibiza)", "Oskr", "Origel", "André & Rêves", "Tropikos"],
