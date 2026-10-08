@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
 import { findArtistByLineupName } from "@/lib/artists";
+import { AnniversaryPreregisterForm } from "@/components/AnniversaryPreregisterForm";
 
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
@@ -192,6 +193,8 @@ function PreRegistroPage() {
           >
             {c.back}
           </Link>
+
+          <AnniversaryPreregisterForm />
         </div>
 
         <div className="order-1 mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:order-2 lg:sticky lg:top-32 lg:max-w-[420px]">
