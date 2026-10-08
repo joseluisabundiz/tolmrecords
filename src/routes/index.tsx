@@ -451,12 +451,12 @@ function Index() {
                             <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
                               {cityLabel} · {s.venue}
                             </p>
-                            <span className="mt-5 inline-flex w-fit items-center gap-3 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition group-hover:bg-transparent group-hover:text-accent">
+                            <span className="mt-6 flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
                               <span
                                 role="img"
                                 aria-label=""
                                 aria-hidden
-                                className="h-6 w-auto bg-violet transition-colors group-hover:bg-accent"
+                                className="h-6 w-auto bg-accent transition-colors group-hover:bg-ink"
                                 style={{
                                   aspectRatio: 64 / 48,
                                   WebkitMaskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",

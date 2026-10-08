@@ -162,7 +162,7 @@ export function TolmSignupForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex w-fit items-center gap-3 border-2 border-accent bg-accent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-transparent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-accent transition hover:bg-accent hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading" ? copy.sending : copy.submit} <span>→</span>
         </button>
