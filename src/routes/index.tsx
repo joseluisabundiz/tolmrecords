@@ -456,7 +456,7 @@ function Index() {
                                 role="img"
                                 aria-label=""
                                 aria-hidden
-                                className="h-6 w-auto bg-current"
+                                className="h-6 w-auto bg-violet transition-colors group-hover:bg-accent"
                                 style={{
                                   aspectRatio: 64 / 48,
                                   WebkitMaskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",
