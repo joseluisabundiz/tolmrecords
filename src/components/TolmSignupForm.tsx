@@ -4,15 +4,18 @@ import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Lead-capture form for the 1st anniversary: visitors leave their name,
- * email, and (optionally) phone to get preferential/early info about the
- * event (lineup updates, ticket tiers, etc). Writes straight into the
- * `preregistros_aniversario` table in Supabase (insert-only RLS policy
- * open to anon), no server function needed.
+ * General Tölm Records lead-capture form (not tied to a single event):
+ * visitors leave their full name, email and phone to get preferential
+ * info — new releases, shows, pre-sales — before anyone else. Writes
+ * straight into the `preregistros_aniversario` table in Supabase
+ * (insert-only RLS policy open to anon), no server function needed.
+ * Name + last name are collected as two fields but stored combined in
+ * the single `nombre` column the table already has.
  */
-export function AnniversaryPreregisterForm() {
+export function TolmSignupForm() {
   const { lang } = useI18n();
   const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
   const [consentimiento, setConsentimiento] = useState(false);
@@ -23,30 +26,30 @@ export function AnniversaryPreregisterForm() {
     es: {
       eyebrow: "★ Acceso preferencial ★",
       title: "Regístrate",
-      desc: "Déjanos tus datos y recibe información preferencial del First Anniversary: line-up, boletos y sorpresas antes que nadie.",
+      desc: "Déjanos tus datos y recibe información preferencial de Tölm Records: nuevos lanzamientos, fiestas y preventas antes que nadie.",
       name: "Nombre",
+      lastName: "Apellido",
       email: "Correo electrónico",
-      phone: "Teléfono (opcional)",
+      phone: "Teléfono",
       consent: "Acepto recibir información de Tölm Records por correo o WhatsApp.",
       submit: "Quiero información preferencial",
       sending: "Enviando…",
       success: "¡Listo! Ya estás registrado. Te contactaremos pronto con información preferencial.",
       error: "Algo salió mal. Intenta de nuevo en un momento.",
-      duplicate: "Ese correo ya está registrado — ¡ya estás en la lista!",
     },
     en: {
       eyebrow: "★ Preferential access ★",
       title: "Sign up",
-      desc: "Leave your info and get preferential First Anniversary updates: line-up, tickets and surprises before anyone else.",
-      name: "Name",
+      desc: "Leave your info and get preferential Tölm Records updates: new releases, parties and pre-sales before anyone else.",
+      name: "First name",
+      lastName: "Last name",
       email: "Email",
-      phone: "Phone (optional)",
+      phone: "Phone",
       consent: "I agree to receive info from Tölm Records by email or WhatsApp.",
       submit: "Get preferential info",
       sending: "Sending…",
       success: "Done! You're registered. We'll reach out soon with preferential info.",
       error: "Something went wrong. Please try again in a moment.",
-      duplicate: "That email is already registered — you're already on the list!",
     },
   }[lang];
 
@@ -56,10 +59,12 @@ export function AnniversaryPreregisterForm() {
     setStatus("loading");
     setErrorMsg("");
 
+    const fullName = `${nombre.trim()} ${apellido.trim()}`.trim();
+
     const { error } = await supabase.from("preregistros_aniversario").insert({
-      nombre: nombre.trim(),
+      nombre: fullName,
       email: email.trim(),
-      telefono: telefono.trim() || null,
+      telefono: telefono.trim(),
       consentimiento,
     });
 
@@ -78,7 +83,7 @@ export function AnniversaryPreregisterForm() {
 
   if (status === "success") {
     return (
-      <div className="mt-14 max-w-2xl border-2 border-accent bg-accent/10 px-6 py-8 text-center sm:px-10">
+      <div className="border-2 border-accent bg-accent/10 px-6 py-8 text-center sm:px-10">
         <p className="font-display text-2xl text-accent sm:text-3xl">★</p>
         <p className="mt-2 font-mono text-sm uppercase tracking-[0.12em] text-foreground/90">{copy.success}</p>
       </div>
@@ -86,7 +91,7 @@ export function AnniversaryPreregisterForm() {
   }
 
   return (
-    <div className="mt-14 max-w-2xl border-2 border-accent/60 px-6 py-8 sm:px-10">
+    <div className="border-2 border-accent/60 px-6 py-8 sm:px-10">
       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent motion-safe:animate-pulse">
         {copy.eyebrow}
       </p>
@@ -106,6 +111,19 @@ export function AnniversaryPreregisterForm() {
             />
           </label>
           <label className="block">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60">{copy.lastName}</span>
+            <input
+              type="text"
+              required
+              value={apellido}
+              onChange={(e) => setApellido(e.target.value)}
+              className="mt-1.5 w-full border-2 border-foreground/30 bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent"
+            />
+          </label>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block">
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60">{copy.email}</span>
             <input
               type="email"
@@ -115,17 +133,17 @@ export function AnniversaryPreregisterForm() {
               className="mt-1.5 w-full border-2 border-foreground/30 bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent"
             />
           </label>
+          <label className="block">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60">{copy.phone}</span>
+            <input
+              type="tel"
+              required
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
+              className="mt-1.5 w-full border-2 border-foreground/30 bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent"
+            />
+          </label>
         </div>
-
-        <label className="block">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60">{copy.phone}</span>
-          <input
-            type="tel"
-            value={telefono}
-            onChange={(e) => setTelefono(e.target.value)}
-            className="mt-1.5 w-full border-2 border-foreground/30 bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent"
-          />
-        </label>
 
         <label className="flex items-start gap-2.5">
           <input

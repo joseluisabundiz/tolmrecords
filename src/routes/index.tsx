@@ -12,6 +12,7 @@ import { ARTISTS } from "@/lib/artists";
 import { VIDEOS } from "@/lib/videos";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
+import { TolmSignupForm } from "@/components/TolmSignupForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -509,6 +510,15 @@ function Index() {
             </div>
             <div className="col-span-12 md:col-span-6 md:flex md:items-end md:justify-end">
               <SocialIcons socials={LABEL_SOCIALS} variant="dark" />
+            </div>
+          </div>
+        </section>
+
+        {/* SIGNUP */}
+        <section id="registro" className="border-b border-foreground/15 bg-background">
+          <div className="mx-auto max-w-[1400px] px-6 py-20 md:py-24">
+            <div className="mx-auto max-w-2xl">
+              <TolmSignupForm />
             </div>
           </div>
         </section>
