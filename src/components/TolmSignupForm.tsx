@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,6 +7,55 @@ type FieldName = "nombre" | "apellido" | "email" | "telefono";
 type Errors = Partial<Record<FieldName, string>>;
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const MIN_PHONE_DIGITS = 10;
+
+// Country dial codes ("lada"). Flags are served as images (emoji flags don't
+// render on Windows), from flagcdn.com.
+const COUNTRIES = [
+  { iso: "MX", dial: "+52", es: "México", en: "Mexico" },
+  { iso: "US", dial: "+1", es: "Estados Unidos", en: "United States" },
+  { iso: "CA", dial: "+1", es: "Canadá", en: "Canada" },
+  { iso: "ES", dial: "+34", es: "España", en: "Spain" },
+  { iso: "AR", dial: "+54", es: "Argentina", en: "Argentina" },
+  { iso: "CO", dial: "+57", es: "Colombia", en: "Colombia" },
+  { iso: "CL", dial: "+56", es: "Chile", en: "Chile" },
+  { iso: "PE", dial: "+51", es: "Perú", en: "Peru" },
+  { iso: "BR", dial: "+55", es: "Brasil", en: "Brazil" },
+  { iso: "VE", dial: "+58", es: "Venezuela", en: "Venezuela" },
+  { iso: "EC", dial: "+593", es: "Ecuador", en: "Ecuador" },
+  { iso: "UY", dial: "+598", es: "Uruguay", en: "Uruguay" },
+  { iso: "PY", dial: "+595", es: "Paraguay", en: "Paraguay" },
+  { iso: "BO", dial: "+591", es: "Bolivia", en: "Bolivia" },
+  { iso: "GT", dial: "+502", es: "Guatemala", en: "Guatemala" },
+  { iso: "SV", dial: "+503", es: "El Salvador", en: "El Salvador" },
+  { iso: "HN", dial: "+504", es: "Honduras", en: "Honduras" },
+  { iso: "NI", dial: "+505", es: "Nicaragua", en: "Nicaragua" },
+  { iso: "CR", dial: "+506", es: "Costa Rica", en: "Costa Rica" },
+  { iso: "PA", dial: "+507", es: "Panamá", en: "Panama" },
+  { iso: "CU", dial: "+53", es: "Cuba", en: "Cuba" },
+  { iso: "DO", dial: "+1", es: "Rep. Dominicana", en: "Dominican Rep." },
+  { iso: "PR", dial: "+1", es: "Puerto Rico", en: "Puerto Rico" },
+  { iso: "FR", dial: "+33", es: "Francia", en: "France" },
+  { iso: "DE", dial: "+49", es: "Alemania", en: "Germany" },
+  { iso: "IT", dial: "+39", es: "Italia", en: "Italy" },
+  { iso: "GB", dial: "+44", es: "Reino Unido", en: "United Kingdom" },
+] as const;
+
+function Flag({ iso }: { iso: string }) {
+  const code = iso.toLowerCase();
+  return (
+    <img
+      src={`https://flagcdn.com/w40/${code}.png`}
+      srcSet={`https://flagcdn.com/w40/${code}.png 1x, https://flagcdn.com/w80/${code}.png 2x`}
+      width={20}
+      height={15}
+      alt=""
+      aria-hidden
+      loading="lazy"
+      className="h-[15px] w-5 shrink-0 object-cover"
+    />
+  );
+}
 
 /**
  * General Tölm Records lead-capture form (not tied to a single event):
@@ -27,6 +76,9 @@ export function TolmSignupForm() {
     telefono: "",
   });
   const [consentimiento, setConsentimiento] = useState(false);
+  const [pais, setPais] = useState<string>("MX");
+  const [dialOpen, setDialOpen] = useState(false);
+  const dialRef = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -36,6 +88,24 @@ export function TolmSignupForm() {
     email: useRef<HTMLInputElement>(null),
     telefono: useRef<HTMLInputElement>(null),
   };
+
+  useEffect(() => {
+    if (!dialOpen) return;
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      if (dialRef.current && !dialRef.current.contains(e.target as Node)) setDialOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDialOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [dialOpen]);
 
   const copy = {
     es: {
@@ -54,7 +124,8 @@ export function TolmSignupForm() {
       invalidData: "Revisa tus datos: alguno falta o no es válido.",
       missing: "Falta este dato",
       badEmail: "Escribe un correo válido (ej. nombre@correo.com)",
-      badPhone: "Escribe un teléfono válido (mínimo 8 dígitos)",
+      badPhone: "Escribe tu teléfono a 10 dígitos (mínimo)",
+      country: "País / lada",
       summary: "Faltan datos por completar. Revisa los campos marcados.",
     },
     en: {
@@ -73,10 +144,13 @@ export function TolmSignupForm() {
       invalidData: "Please review your info: something is missing or invalid.",
       missing: "This field is required",
       badEmail: "Enter a valid email (e.g. name@mail.com)",
-      badPhone: "Enter a valid phone number (at least 8 digits)",
+      badPhone: "Enter your phone number (10 digits minimum)",
+      country: "Country / dial code",
       summary: "Some info is missing. Please review the highlighted fields.",
     },
   }[lang];
+
+  const country = COUNTRIES.find((c) => c.iso === pais) ?? COUNTRIES[0];
 
   const validate = (v: Record<FieldName, string>): Errors => {
     const next: Errors = {};
@@ -85,7 +159,7 @@ export function TolmSignupForm() {
     if (!v.email.trim()) next.email = copy.missing;
     else if (!EMAIL_RE.test(v.email.trim())) next.email = copy.badEmail;
     if (!v.telefono.trim()) next.telefono = copy.missing;
-    else if (v.telefono.replace(/\D/g, "").length < 8) next.telefono = copy.badPhone;
+    else if (v.telefono.replace(/\D/g, "").length < MIN_PHONE_DIGITS) next.telefono = copy.badPhone;
     return next;
   };
 
@@ -116,7 +190,9 @@ export function TolmSignupForm() {
       nombre: values.nombre.trim(),
       apellido: values.apellido.trim(),
       email: values.email.trim().toLowerCase(),
-      telefono: values.telefono.trim(),
+      telefono: values.telefono.replace(/\D/g, ""),
+      lada: country.dial,
+      pais: country.iso,
       consentimiento,
       idioma: lang,
       origen: "home",
@@ -199,7 +275,72 @@ export function TolmSignupForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           {field("email", copy.email, "email", "email")}
-          {field("telefono", copy.phone, "tel", "tel")}
+          <div className="block">
+            <label htmlFor="tolm-telefono" className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60">
+              {copy.phone} *
+            </label>
+            <div className="mt-1.5 flex gap-2">
+              <div ref={dialRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setDialOpen((o) => !o)}
+                  aria-haspopup="listbox"
+                  aria-expanded={dialOpen}
+                  aria-label={`${copy.country}: ${country[lang]} ${country.dial}`}
+                  className="flex h-full items-center gap-2 border-2 border-foreground/30 bg-transparent px-2.5 text-sm text-foreground outline-none transition focus:border-accent"
+                >
+                  <Flag iso={country.iso} />
+                  <span className="font-mono text-xs">{country.dial}</span>
+                  <span aria-hidden className="text-[9px] text-foreground/60">▼</span>
+                </button>
+                {dialOpen && (
+                  <ul
+                    role="listbox"
+                    aria-label={copy.country}
+                    className="absolute left-0 top-full z-30 mt-1 max-h-60 w-64 overflow-y-auto border-2 border-accent bg-background py-1 shadow-2xl"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <li key={c.iso} role="option" aria-selected={c.iso === pais}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPais(c.iso);
+                            setDialOpen(false);
+                            refs.telefono.current?.focus();
+                          }}
+                          className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition hover:bg-accent hover:text-ink ${
+                            c.iso === pais ? "bg-accent/15 text-accent" : "text-foreground"
+                          }`}
+                        >
+                          <Flag iso={c.iso} />
+                          <span className="flex-1 truncate">{c[lang]}</span>
+                          <span className="font-mono text-xs opacity-70">{c.dial}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <input
+                id="tolm-telefono"
+                ref={refs.telefono}
+                type="tel"
+                autoComplete="tel-national"
+                inputMode="numeric"
+                maxLength={15}
+                value={values.telefono}
+                onChange={(e) => setField("telefono", e.target.value.replace(/\D/g, ""))}
+                aria-invalid={errors.telefono ? true : undefined}
+                aria-describedby={errors.telefono ? "err-telefono" : undefined}
+                className={`${inputClass("telefono")} !mt-0 min-w-0 flex-1`}
+              />
+            </div>
+            {errors.telefono && (
+              <span id="err-telefono" role="alert" className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-red-500">
+                {errors.telefono}
+              </span>
+            )}
+          </div>
         </div>
 
         <label className="flex items-start gap-2.5">

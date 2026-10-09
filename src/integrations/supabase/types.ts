@@ -22,8 +22,10 @@ export type Database = {
           email: string
           id: string
           idioma: string | null
+          lada: string
           nombre: string
           origen: string
+          pais: string
           telefono: string
           updated_at: string
         }
@@ -34,8 +36,10 @@ export type Database = {
           email: string
           id?: string
           idioma?: string | null
+          lada?: string
           nombre: string
           origen?: string
+          pais?: string
           telefono: string
           updated_at?: string
         }
@@ -46,8 +50,10 @@ export type Database = {
           email?: string
           id?: string
           idioma?: string | null
+          lada?: string
           nombre?: string
           origen?: string
+          pais?: string
           telefono?: string
           updated_at?: string
         }
