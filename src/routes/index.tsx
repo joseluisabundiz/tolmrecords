@@ -450,29 +450,9 @@ function Index() {
                             <h3 className="mt-2 font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">
                               {s.title}
                             </h3>
-                            <div className="mt-3 flex items-center gap-4">
-                              {s.venue === "Tito Club" && (
-                                <span
-                                  role="img"
-                                  aria-label="Tito Club"
-                                  className="h-12 shrink-0 bg-accent md:h-14"
-                                  style={{
-                                    aspectRatio: 1,
-                                    WebkitMaskImage: "url(/logos/clubs/tito-club.png)",
-                                    maskImage: "url(/logos/clubs/tito-club.png)",
-                                    WebkitMaskRepeat: "no-repeat",
-                                    maskRepeat: "no-repeat",
-                                    WebkitMaskPosition: "center",
-                                    maskPosition: "center",
-                                    WebkitMaskSize: "contain",
-                                    maskSize: "contain",
-                                  }}
-                                />
-                              )}
-                              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
-                                {s.date} · {cityLabel} · {s.venue}
-                              </p>
-                            </div>
+                            <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
+                              {s.date} · {cityLabel} · {s.venue}
+                            </p>
                             <span className="mt-6 flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
                               <span
                                 role="img"
@@ -512,6 +492,26 @@ function Index() {
                               />
                               {lang === "en" ? "Supported by @sic.clothingbrand" : "Con el apoyo de @sic.clothingbrand"}
                             </p>
+                            {s.venue === "Tito Club" && (
+                              <div className="mt-5 flex justify-center">
+                                <span
+                                  role="img"
+                                  aria-label="Tito Club"
+                                  className="h-14 bg-accent md:h-16"
+                                  style={{
+                                    aspectRatio: 1,
+                                    WebkitMaskImage: "url(/logos/clubs/tito-club.png)",
+                                    maskImage: "url(/logos/clubs/tito-club.png)",
+                                    WebkitMaskRepeat: "no-repeat",
+                                    maskRepeat: "no-repeat",
+                                    WebkitMaskPosition: "center",
+                                    maskPosition: "center",
+                                    WebkitMaskSize: "contain",
+                                    maskSize: "contain",
+                                  }}
+                                />
+                              </div>
+                            )}
                           </div>
                         </div>
                       </Link>
