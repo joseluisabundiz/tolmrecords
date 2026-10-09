@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      registros_tolm: {
+        Row: {
+          apellido: string
+          consentimiento: boolean
+          created_at: string
+          email: string
+          id: string
+          idioma: string | null
+          nombre: string
+          origen: string
+          telefono: string
+          updated_at: string
+        }
+        Insert: {
+          apellido: string
+          consentimiento?: boolean
+          created_at?: string
+          email: string
+          id?: string
+          idioma?: string | null
+          nombre: string
+          origen?: string
+          telefono: string
+          updated_at?: string
+        }
+        Update: {
+          apellido?: string
+          consentimiento?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          idioma?: string | null
+          nombre?: string
+          origen?: string
+          telefono?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       preregistros_aniversario: {
         Row: {
           consentimiento: boolean
