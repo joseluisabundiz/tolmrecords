@@ -101,7 +101,7 @@ export const ARTISTS: Artist[] = [
   },
   {
     slug: "yanez",
-    name: "YAÑEZ",
+    name: "YAŇEZ",
     genre: "Tech House",
     img: yanezImg.url,
     gallery: [yanez2Img.url, yanez3Img.url],
@@ -312,7 +312,7 @@ function normalizeArtistName(name: string): string {
 export function findArtistByLineupName(name: string): Artist | undefined {
   const target = normalizeArtistName(name);
   if (!target) return undefined;
-  // Aliases: "Oscar K" is Yañez.
+  // Aliases: "Oscar K" is Yaňez.
   const resolved = target === "OSCARK" ? "YANEZ" : target;
   return ARTISTS.find(
     (a) => normalizeArtistName(a.name) === resolved || normalizeArtistName(a.slug) === resolved,

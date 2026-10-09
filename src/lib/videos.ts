@@ -12,7 +12,7 @@ export const VIDEOS: TolmVideo[] = [
     artist: "Tropikos",
     context: "Opening Set for Nortec: Bostich + Fussible",
   },
-  { id: "Pk0Q-_NayB8", title: "YAÑEZ @ Tito Club", artist: "Yañez", context: "Tölm Records" },
+  { id: "Pk0Q-_NayB8", title: "YAŇEZ @ Tito Club", artist: "Yaňez", context: "Tölm Records" },
   { id: "Ujv2zOYfcI0", title: "Bip Bip Radio x Tölm Records — Kevin Zaf", artist: "Kevin Zaf", context: "25.10.25" },
   { id: "0MR_YwwTgQw", title: "Bip Bip Radio x Tölm Records — Quimérico", artist: "Quimérico", context: "25.10.25" },
   { id: "5nPS6wNThzw", title: "Bip Bip Radio x Tölm Records — Oskr", artist: "Oskr", context: "25.10.25" },

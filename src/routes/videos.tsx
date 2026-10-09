@@ -9,7 +9,7 @@ export const Route = createFileRoute("/videos")({
       {
         name: "description",
         content:
-          "Sets en video de Tölm Records: Tropikos, Yañez, Oskr, Kevin Zaf y más, grabados en showcases y radio desde Guadalajara.",
+          "Sets en video de Tölm Records: Tropikos, Yaňez, Oskr, Kevin Zaf y más, grabados en showcases y radio desde Guadalajara.",
       },
       { property: "og:title", content: "Videos — Tölm Records" },
       { property: "og:description", content: "Todos los sets en video del sello: showcases, radio y B2B." },

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/roster")({
   head: () => ({
     meta: [
       { title: "Roster — Tölm Records" },
-      { name: "description", content: "Roster completo de Tölm Records. Tropikos, OSKR y Yañez — tech house desde Guadalajara." },
+      { name: "description", content: "Roster completo de Tölm Records. Tropikos, OSKR y Yaňez — tech house desde Guadalajara." },
       { property: "og:title", content: "Roster — Tölm Records" },
       { property: "og:description", content: "Los artistas que dan forma al sonido Tölm." },
     ],

@@ -402,7 +402,7 @@ const SHOWCASES: Showcase[] = [
       "Harrington",
       "Tropikos",
       "Oskr",
-      "Yañez",
+      "Yaňez",
       "Vargas",
     ],
     description: {
@@ -439,7 +439,7 @@ const SHOWCASES: Showcase[] = [
       "Oskr",
       "Pach",
       "Tropikos",
-      "Yañez",
+      "Yaňez",
     ],
     description: {
       es: "Tölm Records vuelve a la acción en Tito Club con el Showcase 006 y su invitada especial: Bruja de Mentira. Una noche dedicada al tech house, las sombras y los sonidos minimalistas, convocando a toda la comunidad. De 9 PM a 3 AM.",
@@ -454,7 +454,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "05 · SEP · 2026",
     img: s007.url,
-    lineup: ["Sakro", "Anguiano", "Ibid J", "Tropikos", "Yañez"],
+    lineup: ["Sakro", "Anguiano", "Ibid J", "Tropikos", "Yaňez"],
     description: {
       es: "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del house y el minimal, con lanzamientos en Raum…Musik, Half Baked, Bon Vivant y Rawax. Su sonido combina texturas crudas con influencias del jazz, soul y hip-hop. Llega a Tito Club con una selección cargada de grooves profundos, junto a Groove Selektors y Tölm Records.",
       en: "From Aguascalientes, Sakro has become one of Mexico's key references in house and minimal, with releases on Raum…Musik, Half Baked, Bon Vivant and Rawax. His sound blends raw textures with jazz, soul and hip-hop influences. He lands at Tito Club with a deep-groove selection, alongside Groove Selektors and Tölm Records.",
