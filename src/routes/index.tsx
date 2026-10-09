@@ -57,6 +57,7 @@ const BRAND_LOGOS = [
   { src: "/logos/brands/red-bull.png", alt: "Red Bull" },
   { src: "/logos/brands/sic.png", alt: "SiC" },
   { src: "/logos/brands/pandemic.png", alt: "Pandemic" },
+  { src: "/logos/brands/boletomovil.png", alt: "Boletomóvil" },
 ];
 
 const CLUB_LOGOS = [
