@@ -72,7 +72,7 @@ const CLUB_LOGOS = [
 ];
 
 function Index() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <>
@@ -473,6 +473,25 @@ function Index() {
                               />
                               {statusLabel} <span>→</span>
                             </span>
+                            <p className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-cream/60">
+                              <span
+                                role="img"
+                                aria-label="SiC"
+                                className="h-3.5 w-auto bg-accent"
+                                style={{
+                                  aspectRatio: 1248 / 755,
+                                  WebkitMaskImage: "url(/logos/brands/sic.png)",
+                                  maskImage: "url(/logos/brands/sic.png)",
+                                  WebkitMaskRepeat: "no-repeat",
+                                  maskRepeat: "no-repeat",
+                                  WebkitMaskPosition: "center",
+                                  maskPosition: "center",
+                                  WebkitMaskSize: "contain",
+                                  maskSize: "contain",
+                                }}
+                              />
+                              {lang === "en" ? "Supported by @sic.clothingbrand" : "Con el apoyo de @sic.clothingbrand"}
+                            </p>
                           </div>
                         </div>
                       </Link>
