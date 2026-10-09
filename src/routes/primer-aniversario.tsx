@@ -2,16 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
 import { findArtistByLineupName } from "@/lib/artists";
+import { TitoClubLink } from "@/components/TitoClubLink";
 
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
 const FLYER_VIDEO_SRC = "/media/aniversario/flyer-reel.mp4";
 const ELEFANTE_SRC = "/logos/brands/boletomovil.svg";
 const SIC_LOGO_SRC = "/logos/brands/sic.png";
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("Tito Club, Chapultepec Sur 67, Guadalajara, Jalisco");
-
 export const Route = createFileRoute("/primer-aniversario")({
   head: () => ({
     meta: [
@@ -94,18 +91,10 @@ function PreRegistroPage() {
             <p className="inline-flex max-w-full flex-wrap border-2 border-accent bg-accent px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink sm:text-xs">
               {c.when}
             </p>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex max-w-full flex-wrap items-center gap-1.5 border-2 border-accent/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
-            >
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden className="shrink-0">
-                <path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" />
-                <circle cx="12" cy="10" r="2.5" fill="currentColor" />
-              </svg>
-              {c.where}
-            </a>
+          </div>
+
+          <div className="mt-4">
+            <TitoClubLink />
           </div>
 
           <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-7 text-foreground/80 md:text-base md:leading-7">

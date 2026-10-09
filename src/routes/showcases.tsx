@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
+import { TitoClubLink } from "@/components/TitoClubLink";
 import { findArtistByLineupName } from "@/lib/artists";
 import s001 from "@/assets/showcase-001.jpg.asset.json";
 import s002 from "@/assets/showcase-002.jpg.asset.json";
@@ -538,6 +539,11 @@ function ShowcasesPage() {
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
                   {s.venue}
                 </p>
+                {s.featured && (
+                  <div className="mt-4">
+                    <TitoClubLink />
+                  </div>
+                )}
                 <p className="mt-6 max-w-xl text-base text-foreground/80 md:text-lg">
                   {s.description[lang]}
                 </p>
