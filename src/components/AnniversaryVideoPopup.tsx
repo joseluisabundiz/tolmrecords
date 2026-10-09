@@ -163,7 +163,21 @@ export function AnniversaryVideoPopup() {
           </button>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-ink/85 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition group-hover:bg-accent group-hover:text-ink">
             <span id="anniversary-video-title" className="flex items-center gap-2">
-              <img src="/media/aniversario/boletomovil-elefante.png" alt="" aria-hidden className="h-4 w-auto" />
+              <span
+                aria-hidden
+                className="inline-block h-5 bg-current"
+                style={{
+                  aspectRatio: 68 / 54,
+                  WebkitMaskImage: "url(/logos/brands/boletomovil.svg)",
+                  maskImage: "url(/logos/brands/boletomovil.svg)",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "center",
+                  maskPosition: "center",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                }}
+              />
               {lang === "en" ? "Get your tickets" : "Consigue tus boletos"}
             </span>
             <span>→</span>
