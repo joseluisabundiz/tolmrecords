@@ -451,7 +451,7 @@ function Index() {
                               {s.title}
                             </h3>
                             <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
-                              {cityLabel} · {s.venue}
+                              {s.date} · {cityLabel} · {s.venue}
                             </p>
                             <span className="mt-6 flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
                               <span
