@@ -71,6 +71,7 @@ export const T: Dict = {
   },
   "mani.year": { es: "Año activo", en: "Year active" },
   "mani.showcases": { es: "Showcases", en: "Showcases" },
+  "mani.events": { es: "Eventos", en: "Events" },
   "mani.artists": { es: "Artistas", en: "Artists" },
   "mani.cities": { es: "Ciudades", en: "Cities" },
   // about

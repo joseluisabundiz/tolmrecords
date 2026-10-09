@@ -283,16 +283,17 @@ function Index() {
               </div>
 
               {/* stats — aligned grid */}
-              <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+              <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:gap-x-4">
                 {[
                   ["01", t("mani.year")],
                   ["06", t("mani.showcases")],
-                  ["25", t("mani.artists")],
+                  ["12", t("mani.events")],
+                  ["32", t("mani.artists")],
                   ["02", t("mani.cities")],
                 ].map(([n, l]) => (
-                  <div key={l} className="border-t border-accent/40 pt-3">
-                    <dt className="font-display text-5xl leading-none text-accent md:text-6xl">{n}</dt>
-                    <dd className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/70">{l}</dd>
+                  <div key={l} className="border-t border-accent/40 pt-3 last:col-span-2 sm:last:col-span-1">
+                    <dt className="font-display text-5xl leading-none text-accent md:text-4xl lg:text-5xl">{n}</dt>
+                    <dd className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70 lg:tracking-[0.2em]">{l}</dd>
                   </div>
                 ))}
               </dl>
