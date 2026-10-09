@@ -10,6 +10,23 @@ function TickerItem() {
       <span>·</span>
       <span>{t("ticker.text")}</span>
       <span>·</span>
+      <span
+        role="img"
+        aria-label="Tito Club"
+        className="inline-block h-7 bg-current md:h-8"
+        style={{
+          aspectRatio: 1,
+          WebkitMaskImage: "url(/logos/clubs/tito-club.png)",
+          maskImage: "url(/logos/clubs/tito-club.png)",
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center",
+          maskPosition: "center",
+          WebkitMaskSize: "contain",
+          maskSize: "contain",
+        }}
+      />
+      <span>·</span>
       <span>★</span>
     </span>
   );
