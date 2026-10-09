@@ -9,9 +9,8 @@ const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniv
 /**
  * Appears automatically once a visitor has spent 5+ seconds on the site:
  * a vertical video (IMG_3660, re-encoded to web-friendly H.264 mp4) in a
- * centered modal. Plays once (no loop) and dismisses itself automatically
- * when it finishes; a small close button also dismisses it early without
- * navigating, and clicking the video opens the Boletomóvil ticket page in
+ * centered modal. Loops continuously until the visitor closes it with the
+ * close button (it never dismisses itself), and clicking the video opens the Boletomóvil ticket page in
  * a new tab. Shown on every page load/navigation (no session memory —
  * repeat visitors see it too), and never on the /primer-aniversario page
  * itself (the visitor is already looking at the event).
@@ -136,7 +135,7 @@ export function AnniversaryVideoPopup() {
             src="/media/aniversario/popup-anniversary.mp4"
             autoPlay
             playsInline
-            onEnded={() => setVisible(false)}
+            loop
             className="h-full w-full object-cover"
           />
           <span className="pointer-events-none absolute inset-x-0 top-0 bg-accent px-3 py-1.5 text-center font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
