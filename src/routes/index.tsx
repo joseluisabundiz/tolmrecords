@@ -473,7 +473,7 @@ function Index() {
                               />
                               {statusLabel} <span>→</span>
                             </span>
-                            <p className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-cream/60">
+                            <p className="mt-4 flex items-center justify-center gap-2 text-center font-mono text-[11px] uppercase tracking-[0.15em] text-cream/60">
                               <span
                                 role="img"
                                 aria-label="SiC"
