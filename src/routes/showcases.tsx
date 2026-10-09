@@ -548,14 +548,53 @@ function ShowcasesPage() {
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {s.lineup.map((name) => {
-                      const artist = findArtistByLineupName(name);
+                      const m = name.match(/^(Warm Up:\s*)?(.*?)(\s*\(.*\))?$/);
+                      const prefix = m?.[1] ?? "";
+                      const core = m?.[2] ?? name;
+                      const suffix = m?.[3] ?? "";
+                      const parts = core.split(/\s+b2b\s+/i);
+                      const isB2B = parts.length > 1;
                       const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
                       const isFeatured = normalized.startsWith("carbajal");
+                      const base = "border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] transition";
+                      const rosterOf = (n: string) => findArtistByLineupName(n);
+
+                      if (isB2B) {
+                        return (
+                          <li key={name}>
+                            <span className={`${base} inline-block border-foreground/30 text-foreground/80`}>
+                              {prefix}
+                              {parts.map((part, i) => {
+                                const a = rosterOf(part);
+                                return (
+                                  <span key={part}>
+                                    {i > 0 ? " b2b " : ""}
+                                    {a ? (
+                                      <Link
+                                        to="/artistas/$slug"
+                                        params={{ slug: a.slug }}
+                                        className="text-accent underline decoration-accent/40 underline-offset-4 transition hover:bg-accent hover:text-ink"
+                                      >
+                                        {part} →
+                                      </Link>
+                                    ) : (
+                                      part
+                                    )}
+                                  </span>
+                                );
+                              })}
+                              {suffix}
+                            </span>
+                          </li>
+                        );
+                      }
+
+                      const artist = rosterOf(core);
                       const itemClass = isFeatured
-                        ? "border border-accent bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
+                        ? `${base} border-accent bg-accent font-bold text-ink hover:bg-transparent hover:text-accent`
                         : artist
-                          ? "border border-accent/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:bg-accent hover:text-ink"
-                          : "border border-foreground/30 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/80";
+                          ? `${base} border-accent/60 text-accent hover:bg-accent hover:text-ink`
+                          : `${base} border-foreground/30 text-foreground/80`;
                       return (
                         <li key={name}>
                           {artist ? (
