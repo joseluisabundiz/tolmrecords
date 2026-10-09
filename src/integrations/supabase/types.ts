@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       registros_tolm: {
         Row: {
+          acepta_privacidad: boolean
           apellido: string
           consentimiento: boolean
           created_at: string
@@ -30,6 +31,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          acepta_privacidad?: boolean
           apellido: string
           consentimiento?: boolean
           created_at?: string
@@ -44,6 +46,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          acepta_privacidad?: boolean
           apellido?: string
           consentimiento?: boolean
           created_at?: string
