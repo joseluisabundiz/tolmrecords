@@ -550,7 +550,7 @@ function ShowcasesPage() {
                     {s.lineup.map((name) => {
                       const artist = findArtistByLineupName(name);
                       const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-                      const isFeatured = normalized.startsWith("carbajal") || normalized === "yanez" || normalized === "oscar k";
+                      const isFeatured = normalized.startsWith("carbajal");
                       const itemClass = isFeatured
                         ? "border border-accent bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
                         : artist
