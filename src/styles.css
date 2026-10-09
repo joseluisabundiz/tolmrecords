@@ -161,10 +161,8 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
-    /* "clip" (not "hidden"): blocks horizontal overflow without turning
-       <body> into a scroll container, which would break the sticky header. */
-    overflow-x: clip;
-    width: 100%;
+    /* No overflow on <body>: it would become a scroll container and break the
+       sticky header. The horizontal lock lives on <html> (propagates to the viewport). */
   }
 
   html {
