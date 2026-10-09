@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 /**
@@ -10,9 +9,9 @@ import { useI18n } from "@/lib/i18n";
  */
 export function AnniversaryBanner() {
   const { lang } = useI18n();
-  // Disappears once clicked, so the visitor sees they were redirected.
-  // In-memory only: it comes back on the next full page load.
-  const [dismissed, setDismissed] = useState(false);
+  // Hidden while the visitor is on the event page itself (so it visibly
+  // "goes away" after clicking it); it comes back as soon as they leave.
+  const pathname = useLocation({ select: (l) => l.pathname });
 
   const copy = {
     es: {
@@ -29,12 +28,11 @@ export function AnniversaryBanner() {
     },
   }[lang];
 
-  if (dismissed) return null;
+  if (pathname.startsWith("/primer-aniversario")) return null;
 
   return (
     <Link
       to="/primer-aniversario"
-      onClick={() => setDismissed(true)}
       className="group relative block overflow-hidden border-y-4 border-accent bg-ink text-cream motion-safe:animate-[anivGlow_3s_ease-in-out_infinite]"
     >
       <video
