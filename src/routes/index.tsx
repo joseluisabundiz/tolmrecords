@@ -288,7 +288,7 @@ function Index() {
                   ["01", t("mani.year")],
                   ["06", t("mani.showcases")],
                   ["13", t("mani.events")],
-                  ["34", t("mani.artists")],
+                  ["35", t("mani.artists")],
                   ["02", t("mani.cities")],
                 ].map(([n, l]) => (
                   <div key={l} className="border-t border-accent/40 pt-3 last:col-span-2 sm:last:col-span-1">

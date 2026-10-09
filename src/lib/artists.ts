@@ -312,7 +312,9 @@ function normalizeArtistName(name: string): string {
 export function findArtistByLineupName(name: string): Artist | undefined {
   const target = normalizeArtistName(name);
   if (!target) return undefined;
+  // Aliases: "Oscar K" is Yañez.
+  const resolved = target === "OSCARK" ? "YANEZ" : target;
   return ARTISTS.find(
-    (a) => normalizeArtistName(a.name) === target || normalizeArtistName(a.slug) === target,
+    (a) => normalizeArtistName(a.name) === resolved || normalizeArtistName(a.slug) === resolved,
   );
 }

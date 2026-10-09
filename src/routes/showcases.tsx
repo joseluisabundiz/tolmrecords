@@ -211,7 +211,7 @@ const SHOWCASES: Showcase[] = [
     date: "13 · SEP · 2025",
     img: s002.url,
     video: titoVideo.url,
-    lineup: ["Katal", "Yañez", "Tropikos", "Redhead"],
+    lineup: ["Katal", "Oscar K", "Tropikos", "Redhead"],
     description: {
       es: "Después del éxito de la Opening Party, Tölm Records presenta su Showcase 002 en Tito Club. Una selección especial del roster, reflejo de la propuesta y visión que nos define: house y tech house de principio a fin, con cóctel de bienvenida para los primeros en llegar y entrada libre.",
       en: "After the success of the Opening Party, Tölm Records presents Showcase 002 at Tito Club. A special selection from the roster, reflecting the vision that defines us: house and tech house from start to finish, with a welcome cocktail for early arrivals and free entry.",
@@ -434,7 +434,7 @@ const SHOWCASES: Showcase[] = [
     img: s006.url,
     lineup: [
       "Bruja de Mentira",
-      "El Negroguerra",
+      "Elnegroguerra",
       "Geromme",
       "Oskr",
       "Pach",
@@ -550,7 +550,7 @@ function ShowcasesPage() {
                     {s.lineup.map((name) => {
                       const artist = findArtistByLineupName(name);
                       const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-                      const isFeatured = normalized.startsWith("carbajal") || normalized === "yanez";
+                      const isFeatured = normalized.startsWith("carbajal") || normalized === "yanez" || normalized === "oscar k";
                       const itemClass = isFeatured
                         ? "border border-accent bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent"
                         : artist
