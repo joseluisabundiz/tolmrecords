@@ -57,7 +57,7 @@ const BRAND_LOGOS = [
   { src: "/logos/brands/red-bull.png", alt: "Red Bull" },
   { src: "/logos/brands/sic.png", alt: "SiC" },
   { src: "/logos/brands/pandemic.png", alt: "Pandemic" },
-  { src: "/logos/brands/boletomovil.png", alt: "Boletomóvil" },
+  { src: "/logos/brands/boletomovil.svg", alt: "Boletomóvil" },
 ];
 
 const CLUB_LOGOS = [
@@ -460,9 +460,9 @@ function Index() {
                                 aria-hidden
                                 className="h-6 w-auto bg-accent transition-colors group-hover:bg-ink"
                                 style={{
-                                  aspectRatio: 64 / 48,
-                                  WebkitMaskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",
-                                  maskImage: "url(/media/aniversario/boletomovil-elefante-black.png)",
+                                  aspectRatio: 68 / 54,
+                                  WebkitMaskImage: "url(/logos/brands/boletomovil.svg)",
+                                  maskImage: "url(/logos/brands/boletomovil.svg)",
                                   WebkitMaskRepeat: "no-repeat",
                                   maskRepeat: "no-repeat",
                                   WebkitMaskPosition: "center",

@@ -6,7 +6,7 @@ import { findArtistByLineupName } from "@/lib/artists";
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 const FLYER_SRC = "/media/aniversario/flyer.jpg";
 const FLYER_VIDEO_SRC = "/media/aniversario/flyer-reel.mp4";
-const ELEFANTE_SRC = "/media/aniversario/boletomovil-elefante-black.png";
+const ELEFANTE_SRC = "/logos/brands/boletomovil.svg";
 const SIC_LOGO_SRC = "/logos/brands/sic.png";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
@@ -100,7 +100,11 @@ function PreRegistroPage() {
               rel="noopener noreferrer"
               className="inline-flex max-w-full flex-wrap items-center gap-1.5 border-2 border-accent/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
             >
-              📍 {c.where}
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden className="shrink-0">
+                <path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+              </svg>
+              {c.where}
             </a>
           </div>
 
@@ -189,7 +193,7 @@ function PreRegistroPage() {
                 aria-hidden
                 className="h-6 w-auto bg-accent transition-colors group-hover:bg-ink"
                 style={{
-                  aspectRatio: 64 / 48,
+                  aspectRatio: 68 / 54,
                   WebkitMaskImage: `url(${ELEFANTE_SRC})`,
                   maskImage: `url(${ELEFANTE_SRC})`,
                   WebkitMaskRepeat: "no-repeat",

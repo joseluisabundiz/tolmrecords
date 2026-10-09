@@ -152,7 +152,14 @@ export function AnniversaryVideoPopup() {
             }
             className="absolute right-2 top-9 z-10 flex h-8 w-8 items-center justify-center border-2 border-accent bg-ink/80 text-accent hover:bg-accent hover:text-ink"
           >
-            {muted ? "🔇" : "🔊"}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
+              <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+              {muted ? (
+                <path d="M16 9l5 6M21 9l-5 6" />
+              ) : (
+                <path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" />
+              )}
+            </svg>
           </button>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-ink/85 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent transition group-hover:bg-accent group-hover:text-ink">
             <span id="anniversary-video-title" className="flex items-center gap-2">
