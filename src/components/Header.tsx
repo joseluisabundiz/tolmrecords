@@ -39,7 +39,7 @@ export function Header() {
 
       {/* Ticker + nav, pinned together so "First Anniversary" stays visible
           on every section, even while scrolling. */}
-      <div className="sticky top-0 z-50">
+      <div className="sticky top-0 z-50 overflow-x-clip">
         <EventTicker />
 
         {/* Nav — three logos aligned */}

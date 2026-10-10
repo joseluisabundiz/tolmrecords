@@ -4,6 +4,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
 
+const SEEN_KEY = "tolm_aniv_popup_seen";
 const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniversary-2026-10-17";
 
 /**
@@ -11,8 +12,8 @@ const BOLETOMOVIL_URL = "https://boletomovil.com/evento/tolm-records-first-anniv
  * a vertical video (IMG_3660, re-encoded to web-friendly H.264 mp4) in a
  * centered modal. Loops continuously until the visitor closes it with the
  * close button (it never dismisses itself), and clicking the video opens the Boletomóvil ticket page in
- * a new tab. Shown on every page load/navigation (no session memory —
- * repeat visitors see it too), and never on the /primer-aniversario page
+ * a new tab. Shown once per visit (sessionStorage, so repeat visitors see it
+ * on every new visit), and never on the /primer-aniversario page
  * itself (the visitor is already looking at the event).
  */
 export function AnniversaryVideoPopup() {
@@ -28,7 +29,21 @@ export function AnniversaryVideoPopup() {
   useEffect(() => {
     if (pathname === "/primer-aniversario") return;
 
+    // Once per visit: shown to every new visit (new tab/session — repeat
+    // visitors included), but not again on each page change within the same
+    // visit once it has been shown.
+    try {
+      if (sessionStorage.getItem(SEEN_KEY)) return;
+    } catch {
+      /* storage unavailable: fall through and show it */
+    }
+
     const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        /* ignore */
+      }
       setVisible(true);
     }, 5000);
 
