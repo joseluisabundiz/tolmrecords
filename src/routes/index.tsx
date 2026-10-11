@@ -611,7 +611,7 @@ function Index() {
         <LogoMarquee logos={CLUB_LOGOS} label={t("ft.clubs")} variant="ink" />
 
         {/* FOOTER */}
-        <footer className="bg-accent text-ink">
+        <footer className="overflow-x-clip bg-accent text-ink">
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-16">
             <div className="col-span-12 text-center md:col-span-5 md:text-left">
               <a href="#top" className="flex items-center justify-center gap-3 md:justify-start">

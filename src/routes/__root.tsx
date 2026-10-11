@@ -159,7 +159,7 @@ function RootComponent() {
         <InstagramFab />
         <AnniversaryVideoPopup />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <div className="relative z-10">
+        <div className="relative z-10 overflow-x-clip">
           <Header />
           <AnniversaryBanner />
           <Outlet />
