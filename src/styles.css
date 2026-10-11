@@ -241,3 +241,14 @@
   transform: scale(1.25);
   transition: transform 120ms ease;
 }
+
+/* AnimatedLogo sizing: height from --logo-h (mobile) / --logo-h-md (md+),
+   width derived from the aspect ratio. Pure CSS, no JS measuring. */
+.tolm-logo {
+  width: calc(var(--logo-h) * var(--logo-ratio));
+}
+@media (min-width: 768px) {
+  .tolm-logo {
+    width: calc(var(--logo-h-md) * var(--logo-ratio));
+  }
+}

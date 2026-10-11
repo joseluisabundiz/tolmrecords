@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import mainLogo from "@/assets/tolm-main-logo.png.asset.json";
 import brandMono from "@/assets/brand-monogram.png.asset.json";
 import brandCircles from "@/assets/brand-circles.png.asset.json";
@@ -43,17 +43,6 @@ export function AnimatedLogo({
 }: Props) {
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [isMdUp, setIsMdUp] = useState(false);
-  // Measured in pixels via ResizeObserver instead of a CSS percentage —
-  // a `width: min(Npx, 100%)` depends on the parent having a *definite*
-  // width to resolve the percentage against. Several call sites wrap this
-  // in a flex container that sizes to fit-content (a centering row, a nav
-  // link, etc.), which makes that width indefinite and silently resolves
-  // the percentage branch to 0, collapsing the whole logo. Measuring the
-  // real available width in JS sidesteps that entirely, regardless of the
-  // surrounding layout.
-  const wrapRef = useRef<HTMLSpanElement>(null);
-  const [availableWidth, setAvailableWidth] = useState<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,25 +50,6 @@ export function AnimatedLogo({
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsMdUp(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const el = wrapRef.current?.parentElement;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width;
-      if (w) setAvailableWidth(w);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
   }, []);
 
   useEffect(() => {
@@ -91,18 +61,22 @@ export function AnimatedLogo({
   }, [reduced]);
 
   const hMd = heightMd ?? height;
-  const activeHeight = isMdUp ? hMd : height;
-  const targetWidth = activeHeight * ratio;
-  const width = availableWidth ? Math.min(targetWidth, availableWidth) : targetWidth;
 
   return (
     <span
-      ref={wrapRef}
-      className={`relative inline-block max-w-full shrink-0 align-middle ${className}`}
-      style={{
-        width: `${width}px`,
-        aspectRatio: `${ratio}`,
-      }}
+      // Size is pure CSS (custom properties + a media query in styles.css), so
+      // there is no JS measurement to get stuck at a smaller size after a
+      // resize/rotation or before hydration, and `max-width: 100%` still
+      // keeps it inside whatever container it sits in.
+      className={`tolm-logo relative inline-block max-w-full shrink-0 align-middle ${className}`}
+      style={
+        {
+          "--logo-h": `${height}px`,
+          "--logo-h-md": `${hMd}px`,
+          "--logo-ratio": ratio,
+          aspectRatio: `${ratio}`,
+        } as React.CSSProperties
+      }
     >
       {LOGOS.map(({ src, scale }, i) => (
         <span
