@@ -7,7 +7,11 @@ export const Route = createFileRoute("/roster")({
   head: () => ({
     meta: [
       { title: "Roster — Tölm Records" },
-      { name: "description", content: "Roster completo de Tölm Records. Tropikos, OSKR y Yaňez — tech house desde Guadalajara." },
+      {
+        name: "description",
+        content:
+          "Roster completo de Tölm Records. Tropikos, OSKR y Yaňez — tech house desde Guadalajara.",
+      },
       { property: "og:title", content: "Roster — Tölm Records" },
       { property: "og:description", content: "Los artistas que dan forma al sonido Tölm." },
     ],
@@ -21,7 +25,9 @@ function RosterPage() {
     <main className="grain min-h-screen bg-background text-foreground">
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("rp.eyebrow")}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+            {t("rp.eyebrow")}
+          </p>
           <h1 className="mt-3 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">
             {t("rp.title")}
           </h1>
@@ -29,34 +35,40 @@ function RosterPage() {
 
           <div className="mt-14 grid grid-cols-1 gap-px bg-foreground/15 md:grid-cols-3">
             {ARTISTS.map((a, i) => (
-              <Link
+              <div
                 key={a.slug}
-                to="/artistas/$slug"
-                params={{ slug: a.slug }}
-                className="group relative block bg-background p-6 transition hover:bg-foreground/5"
+                className="group relative bg-background p-6 transition hover:bg-foreground/5"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
-                  <img
-                    src={a.img}
-                    alt={a.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
-                    0{i + 1}
-                  </span>
-                </div>
-                <div className="mt-4 flex items-end justify-between">
-                  <div>
-                    <h3 className="font-display text-3xl tracking-tight">{a.name}</h3>
-                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">{a.genre}</p>
+                <Link to="/artistas/$slug" params={{ slug: a.slug }} className="block">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
+                    <img
+                      src={a.img}
+                      alt={a.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+                      0{i + 1}
+                    </span>
                   </div>
-                  <span className="font-mono text-xs text-foreground/60 transition group-hover:text-accent">→</span>
-                </div>
-                <div className="mt-4" onClick={(e) => e.preventDefault()}>
+                  <div className="mt-4 flex items-end justify-between">
+                    <div>
+                      <h3 className="font-display text-3xl tracking-tight">{a.name}</h3>
+                      <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">
+                        {a.genre}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-foreground/60 transition group-hover:text-accent">
+                      →
+                    </span>
+                  </div>
+                </Link>
+                {/* Outside the <Link>: nested anchors are invalid and the old
+                    preventDefault wrapper was blocking these external links. */}
+                <div className="mt-4">
                   <SocialIcons socials={a.socials} />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
