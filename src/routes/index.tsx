@@ -27,17 +27,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  {
-    date: "17 OCT",
-    cityKey: "gdl",
-    title: "Tölm Records First Anniversary",
-    venue: "Tito Club",
-    status: "prereg",
-    tone: "dark",
-    href: "/primer-aniversario",
-    flyer: "/media/aniversario/flyer.jpg",
-    flyerVideo: "/media/aniversario/flyer-reel.mp4",
-  },
+  { date: "TBA", cityKey: "tba", title: "", venue: "Próximas fechas", status: "soon", tone: "dark", href: undefined as string | undefined },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -72,7 +62,7 @@ const CLUB_LOGOS = [
 ];
 
 function Index() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
 
   return (
     <>
@@ -402,122 +392,7 @@ function Index() {
             <ul className="flex flex-col gap-6">
               {SHOWS.map((s) => {
                 const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
-                const statusLabel = s.status === "prereg" ? t("ag.preregOpen") : t("ag.soon");
-
-                if (s.flyer) {
-                  return (
-                    <li key={s.date + s.venue}>
-                      <Link
-                        to="/primer-aniversario"
-                        className="group relative flex flex-col overflow-hidden border-2 border-accent bg-ink shadow-[0_0_40px_rgba(245,100,41,0.2)] transition duration-300 hover:shadow-[0_0_70px_rgba(245,100,41,0.45)] motion-safe:animate-[anivGlow_3s_ease-in-out_infinite] sm:flex-row"
-                      >
-                        <div className="relative w-full overflow-hidden sm:w-52 md:w-64" style={{ aspectRatio: 9 / 16 }}>
-                          {s.flyerVideo ? (
-                            <video
-                              src={s.flyerVideo}
-                              poster={s.flyer}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="auto"
-                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <img
-                              src={s.flyer}
-                              alt=""
-                              aria-hidden
-                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                          )}
-                          <span className="absolute left-0 top-0 border-b-2 border-r-2 border-accent bg-accent px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink">
-                            {s.date}
-                          </span>
-                        </div>
-
-                        <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
-                          <img
-                            src={s.flyer}
-                            alt=""
-                            aria-hidden
-                            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10 blur-md"
-                          />
-                          <div className="relative">
-                            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent motion-safe:animate-pulse">
-                              nothing can be us ★
-                            </p>
-                            <h3 className="mt-2 font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">
-                              {s.title}
-                            </h3>
-                            <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
-                              {s.date} · {cityLabel} · {s.venue}
-                            </p>
-                            <span className="mt-6 flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
-                              <span
-                                role="img"
-                                aria-label=""
-                                aria-hidden
-                                className="h-6 w-auto bg-accent transition-colors group-hover:bg-ink"
-                                style={{
-                                  aspectRatio: 68 / 54,
-                                  WebkitMaskImage: "url(/logos/brands/boletomovil.svg)",
-                                  maskImage: "url(/logos/brands/boletomovil.svg)",
-                                  WebkitMaskRepeat: "no-repeat",
-                                  maskRepeat: "no-repeat",
-                                  WebkitMaskPosition: "center",
-                                  maskPosition: "center",
-                                  WebkitMaskSize: "contain",
-                                  maskSize: "contain",
-                                }}
-                              />
-                              {statusLabel} <span>→</span>
-                            </span>
-                            <p className="mt-4 flex items-center justify-center gap-2 text-center font-mono text-[11px] uppercase tracking-[0.15em] text-cream/60">
-                              <span
-                                role="img"
-                                aria-label="SiC"
-                                className="h-3.5 w-auto bg-accent"
-                                style={{
-                                  aspectRatio: 1248 / 755,
-                                  WebkitMaskImage: "url(/logos/brands/sic.png)",
-                                  maskImage: "url(/logos/brands/sic.png)",
-                                  WebkitMaskRepeat: "no-repeat",
-                                  maskRepeat: "no-repeat",
-                                  WebkitMaskPosition: "center",
-                                  maskPosition: "center",
-                                  WebkitMaskSize: "contain",
-                                  maskSize: "contain",
-                                }}
-                              />
-                              {lang === "en" ? "Supported by @sic.clothingbrand" : "Con el apoyo de @sic.clothingbrand"}
-                            </p>
-                            {s.venue === "Tito Club" && (
-                              <div className="mt-5 flex justify-center">
-                                <span
-                                  role="img"
-                                  aria-label="Tito Club"
-                                  className="h-14 bg-accent md:h-16"
-                                  style={{
-                                    aspectRatio: 1,
-                                    WebkitMaskImage: "url(/logos/clubs/tito-club.png)",
-                                    maskImage: "url(/logos/clubs/tito-club.png)",
-                                    WebkitMaskRepeat: "no-repeat",
-                                    maskRepeat: "no-repeat",
-                                    WebkitMaskPosition: "center",
-                                    maskPosition: "center",
-                                    WebkitMaskSize: "contain",
-                                    maskSize: "contain",
-                                  }}
-                                />
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                }
+                const statusLabel = t("ag.soon");
 
                 return (
                   <li
@@ -531,7 +406,7 @@ function Index() {
                     </span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
-                        <Link to="/primer-aniversario"
+                        <Link to={s.href as "/"}
                           className="inline-block border-2 border-accent bg-accent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition motion-safe:animate-pulse group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                           {statusLabel}
                         </Link>

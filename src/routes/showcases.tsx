@@ -65,12 +65,6 @@ type Showcase = {
    * entirely so vertical/horizontal pieces render at their correct shape
    * immediately, with no black letterbox while JS loads/hydrates. */
   ratio?: number;
-  /** Marks the current headline event (the anniversary) so its card gets a
-   * glowing accent treatment and a direct ticket CTA instead of the normal
-   * gallery button. */
-  featured?: boolean;
-  ctaHref?: string;
-  ctaLabel?: { es: string; en: string };
 };
 
 /**
@@ -136,9 +130,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
             const img = e.currentTarget;
             if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
           }}
-          className={`h-full w-full object-cover ${
-            s.featured ? "motion-safe:animate-[flyerDrift_16s_ease-in-out_infinite]" : ""
-          }`}
+          className="h-full w-full object-cover"
         />
       )}
       <span className="absolute left-3 top-3 bg-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
@@ -151,7 +143,7 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
 const SHOWCASES: Showcase[] = [
   {
     n: "ANIVERSARIO",
-    label: { es: "★ Aniversario disponible", en: "★ Anniversary available" },
+    label: { es: "Aniversario", en: "Anniversary" },
     title: "First Anniversary — Tölm Records",
     venue: "Tito Club",
     city: "Guadalajara",
@@ -159,14 +151,11 @@ const SHOWCASES: Showcase[] = [
     img: "/media/aniversario/flyer.jpg",
     video: "/media/aniversario/flyer-reel.mp4",
     ratio: 900 / 1600,
-    featured: true,
     lineup: ["Carbajal (Paradise Ibiza)", "Oskr", "Origel", "André & Rêves", "Tropikos"],
     description: {
-      es: "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza — junto a Oskr, Origel, André & Rêves y Tropikos. 21:00–03:00 hrs. Boletos ya disponibles en Boletomóvil.",
-      en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcome Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos. 9 PM–3 AM. Tickets now available on Boletomóvil.",
+      es: "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza — junto a Oskr, Origel, André & Rêves y Tropikos.",
+      en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcomed Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos.",
     },
-    ctaHref: "/primer-aniversario",
-    ctaLabel: { es: "Ver evento y boletos →", en: "See event & tickets →" },
   },
   {
     n: "001",
@@ -514,10 +503,6 @@ function ShowcasesPage() {
               id={s.n}
               className={`grid grid-cols-12 gap-6 md:gap-10 items-center ${
                 i % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""
-              } ${
-                s.featured
-                  ? "relative border-4 border-accent bg-accent/[0.06] p-5 shadow-[0_0_80px_rgba(245,100,41,0.25)] motion-safe:animate-[anivGlow_3s_ease-in-out_infinite] md:p-10"
-                  : ""
               }`}
             >
               <div className="col-span-12 md:col-span-5">
@@ -525,11 +510,6 @@ function ShowcasesPage() {
               </div>
 
               <div className="col-span-12 md:col-span-7">
-                {s.featured && (
-                  <p className="mb-3 inline-flex items-center gap-2 border-2 border-accent bg-accent px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink motion-safe:animate-pulse">
-                    ★ {lang === "en" ? "Anniversary available" : "Aniversario disponible"} ★
-                  </p>
-                )}
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
                   {s.date} · {s.city}
                 </p>
@@ -539,7 +519,7 @@ function ShowcasesPage() {
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
                   {s.venue}
                 </p>
-                {s.featured && (
+                {s.n === "ANIVERSARIO" && (
                   <div className="mt-4">
                     <TitoClubLink />
                   </div>
@@ -627,17 +607,6 @@ function ShowcasesPage() {
                       loading="lazy"
                       className={`h-20 w-auto md:h-32 ${s.collabLogoInvert === false ? "" : "invert"}`}
                     />
-                  </div>
-                ) : null}
-
-                {s.ctaHref ? (
-                  <div className="mt-6">
-                    <Link
-                      to={s.ctaHref}
-                      className="inline-flex items-center gap-2 border-2 border-accent bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-transparent hover:text-accent"
-                    >
-                      {s.ctaLabel ? s.ctaLabel[lang] : t("sc.gallery")}
-                    </Link>
                   </div>
                 ) : null}
 

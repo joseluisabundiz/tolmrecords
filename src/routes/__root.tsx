@@ -16,8 +16,6 @@ import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import { InstagramFab } from "../components/InstagramFab";
 import { Header } from "../components/Header";
-import { AnniversaryVideoPopup } from "../components/AnniversaryVideoPopup";
-import { AnniversaryBanner } from "../components/AnniversaryBanner";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 import ogImage from "../assets/TM-07.png";
 function NotFoundComponent() {
@@ -157,11 +155,9 @@ function RootComponent() {
         />
         <TolmCursor />
         <InstagramFab />
-        <AnniversaryVideoPopup />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <div className="relative z-10 overflow-x-clip">
           <Header />
-          <AnniversaryBanner />
           <Outlet />
         </div>
       </I18nProvider>
