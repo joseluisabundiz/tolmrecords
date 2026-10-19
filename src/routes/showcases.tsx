@@ -142,22 +142,6 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
 
 const SHOWCASES: Showcase[] = [
   {
-    n: "ANIVERSARIO",
-    label: { es: "Aniversario", en: "Anniversary" },
-    title: "First Anniversary — Tölm Records",
-    venue: "Tito Club",
-    city: "Guadalajara",
-    date: "17 · OCT · 2026",
-    img: "/media/aniversario/flyer.jpg",
-    video: "/media/aniversario/flyer-reel.mp4",
-    ratio: 900 / 1600,
-    lineup: ["Carbajal (Paradise Ibiza)", "Oskr", "Origel", "André & Rêves", "Tropikos"],
-    description: {
-      es: "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza — junto a Oskr, Origel, André & Rêves y Tropikos.",
-      en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcomed Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos.",
-    },
-  },
-  {
     n: "001",
     title: "Opening Party",
     venue: "Fauno Bar Coctelería",
@@ -451,6 +435,22 @@ const SHOWCASES: Showcase[] = [
     },
     collabLogo: grooveLogo.url,
     collabName: "Groove Selektors",
+  },
+  {
+    n: "ANIVERSARIO",
+    label: { es: "Aniversario", en: "Anniversary" },
+    title: "First Anniversary — Tölm Records",
+    venue: "Tito Club",
+    city: "Guadalajara",
+    date: "17 · OCT · 2026",
+    img: "/media/aniversario/flyer.jpg",
+    video: "/media/aniversario/flyer-reel.mp4",
+    ratio: 900 / 1600,
+    lineup: ["Carbajal (Paradise Ibiza)", "Oskr", "Origel", "André & Rêves", "Tropikos"],
+    description: {
+      es: "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza — junto a Oskr, Origel, André & Rêves y Tropikos.",
+      en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcomed Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos.",
+    },
   },
 ];
 
