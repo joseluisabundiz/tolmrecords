@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TirasStrip } from "@/components/TirasStrip";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
 import { findArtistByLineupName } from "@/lib/artists";
@@ -127,7 +128,8 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
           onLoad={(e) => {
             if (s.ratio) return;
             const img = e.currentTarget;
-            if (img.naturalWidth && img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
+            if (img.naturalWidth && img.naturalHeight)
+              setRatio(img.naturalWidth / img.naturalHeight);
           }}
           className="h-full w-full object-cover"
         />
@@ -316,16 +318,7 @@ const SHOWCASES: Showcase[] = [
       es: "Tropikos b2b Oskr abren la noche de Inoportuno Sessions, un cruce entre 4Letters y Tölm Records, seguidos por Bastián y D'Hor de 4Letters.",
       en: "Tropikos b2b Oskr open the Inoportuno Sessions night, a crossover between 4Letters and Tölm Records, followed by Bastián and D'Hor from 4Letters.",
     },
-    gallery: [
-      ino1.url,
-      ino2.url,
-      ino3.url,
-      ino4.url,
-      ino5.url,
-      ino6.url,
-      ino7.url,
-      ino8.url,
-    ],
+    gallery: [ino1.url, ino2.url, ino3.url, ino4.url, ino5.url, ino6.url, ino7.url, ino8.url],
   },
   {
     n: "SUNDAY",
@@ -370,14 +363,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "2026",
     img: s005.url,
-    lineup: [
-      "Elnegroguerra",
-      "Harrington",
-      "Tropikos",
-      "Oskr",
-      "Yaňez",
-      "Vargas",
-    ],
+    lineup: ["Elnegroguerra", "Harrington", "Tropikos", "Oskr", "Yaňez", "Vargas"],
     description: {
       es: "El line-up más amplio hasta la fecha: seis artistas del roster y aliados del sello se reúnen en NØVA para el Showcase 005.",
       en: "The widest line-up so far: six roster artists and label allies gather at NØVA for Showcase 005.",
@@ -405,15 +391,7 @@ const SHOWCASES: Showcase[] = [
     city: "Guadalajara",
     date: "11 · JUL · 2026",
     img: s006.url,
-    lineup: [
-      "Bruja de Mentira",
-      "Elnegroguerra",
-      "Geromme",
-      "Oskr",
-      "Pach",
-      "Tropikos",
-      "Yaňez",
-    ],
+    lineup: ["Bruja de Mentira", "Elnegroguerra", "Geromme", "Oskr", "Pach", "Tropikos", "Yaňez"],
     description: {
       es: "Tölm Records vuelve a la acción en Tito Club con el Showcase 006 y su invitada especial: Bruja de Mentira. Una noche dedicada al tech house, las sombras y los sonidos minimalistas, convocando a toda la comunidad. De 9 PM a 3 AM.",
       en: "Tölm Records returns to Tito Club with Showcase 006 and its special guest: Bruja de Mentira. A night devoted to tech house, shadows and minimal sounds, calling in the whole community. 9 PM to 3 AM.",
@@ -458,12 +436,13 @@ const SHOWCASES: Showcase[] = [
     venue: "Frester Room",
     city: "Tepatitlán de Morelos",
     date: "05 · DIC · 2026",
-    img: "/media/showcase-007/poster.svg",
-    ratio: 4 / 5,
-    lineup: ["BRI5A", "Tropikos (hybrid set)", "Oskr"],
+    img: "/media/showcase-007/flyer.jpg",
+    video: "/media/showcase-007/flyer.mp4",
+    ratio: 9 / 16,
+    lineup: ["BRI5A", "Tropikos (Hybrid Set Debut)", "Oskr"],
     description: {
-      es: "Tölm Records llega a Tepatitlán de Morelos con el Showcase 007 en Frester Room. BRI5A, Tropikos en hybrid set y OSKR en una noche de house y tech house. De 9 PM a 2 AM.",
-      en: "Tölm Records arrives in Tepatitlán de Morelos with Showcase 007 at Frester Room. BRI5A, Tropikos in a hybrid set and OSKR for a night of house and tech house. 9 PM to 2 AM.",
+      es: "Volvemos a la acción este 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los Altos de Jalisco. Una noche donde los protagonistas son los sonidos con identidad y a la vanguardia. 21:00 — 02:00. Nos vemos en el dancefloor.",
+      en: "We're back in action this December 5th with our Showcase 007. A carefully curated selection of talent for a special night in Los Altos de Jalisco. A night where the stars are sounds with identity, at the cutting edge. 9 PM — 2 AM. See you on the dancefloor.",
     },
   },
 ];
@@ -480,8 +459,7 @@ export const Route = createFileRoute("/showcases")({
       { property: "og:title", content: "Showcases — Tölm Records" },
       {
         property: "og:description",
-        content:
-          "El archivo vivo del sello: cada noche, cada line-up, cada venue.",
+        content: "El archivo vivo del sello: cada noche, cada line-up, cada venue.",
       },
       { property: "og:image", content: s001.url },
       { name: "twitter:card", content: "summary_large_image" },
@@ -503,9 +481,7 @@ function ShowcasesPage() {
           <h1 className="mt-3 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">
             {t("sc.title1")} <span className="text-accent">{t("sc.title2")}</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-foreground/75 md:text-lg">
-            {t("sc.desc")}
-          </p>
+          <p className="mt-6 max-w-2xl text-base text-foreground/75 md:text-lg">{t("sc.desc")}</p>
         </div>
       </section>
 
@@ -549,15 +525,21 @@ function ShowcasesPage() {
                       const suffix = m?.[3] ?? "";
                       const parts = core.split(/\s+b2b\s+/i);
                       const isB2B = parts.length > 1;
-                      const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                      const normalized = name
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .toLowerCase();
                       const isFeatured = normalized.startsWith("carbajal");
-                      const base = "border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] transition";
+                      const base =
+                        "border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] transition";
                       const rosterOf = (n: string) => findArtistByLineupName(n);
 
                       if (isB2B) {
                         return (
                           <li key={name}>
-                            <span className={`${base} inline-block border-foreground/30 text-foreground/80`}>
+                            <span
+                              className={`${base} inline-block border-foreground/30 text-foreground/80`}
+                            >
                               {prefix}
                               {parts.map((part, i) => {
                                 const a = rosterOf(part);
@@ -593,7 +575,11 @@ function ShowcasesPage() {
                       return (
                         <li key={name}>
                           {artist ? (
-                            <Link to="/artistas/$slug" params={{ slug: artist.slug }} className={itemClass}>
+                            <Link
+                              to="/artistas/$slug"
+                              params={{ slug: artist.slug }}
+                              className={itemClass}
+                            >
                               {name} →
                             </Link>
                           ) : (
@@ -632,6 +618,11 @@ function ShowcasesPage() {
                   </div>
                 ) : null}
               </div>
+              {s.n === "007" && (
+                <div className="col-span-12">
+                  <TirasStrip />
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -643,8 +634,8 @@ function ShowcasesPage() {
             {t("sc.cta.next")}
           </h2>
           <div className="flex flex-wrap gap-3">
-            
-              <a href="mailto:info@tolmrecords.com"
+            <a
+              href="mailto:info@tolmrecords.com"
               className="rounded-full border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-accent transition hover:bg-transparent hover:text-ink"
             >
               {t("nav.contact")}
@@ -660,26 +651,37 @@ function ShowcasesPage() {
         </div>
       </section>
 
-      {openGallery && (() => {
-        const s = SHOWCASES.find((x) => x.n === openGallery);
-        if (!s?.gallery) return null;
-        return (
-          <div className="fixed inset-0 z-[150] bg-ink/95 backdrop-blur overflow-y-auto">
-            <button
-              type="button"
-              onClick={() => setOpenGallery(null)}
-              className="fixed right-4 top-4 z-10 h-10 w-10 border border-accent text-accent hover:bg-accent hover:text-ink"
-            >✕</button>
-            <div className="mx-auto max-w-[1400px] px-6 py-16">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">Showcase {s.n} · {s.title}</p>
-              <h3 className="mt-3 font-display text-4xl tracking-tight text-cream md:text-6xl">{t("sc.gallery")}</h3>
-              <div className="mt-10">
-                <Lightbox images={s.gallery} alt={s.title} className="grid grid-cols-2 gap-4 md:grid-cols-3" />
+      {openGallery &&
+        (() => {
+          const s = SHOWCASES.find((x) => x.n === openGallery);
+          if (!s?.gallery) return null;
+          return (
+            <div className="fixed inset-0 z-[150] bg-ink/95 backdrop-blur overflow-y-auto">
+              <button
+                type="button"
+                onClick={() => setOpenGallery(null)}
+                className="fixed right-4 top-4 z-10 h-10 w-10 border border-accent text-accent hover:bg-accent hover:text-ink"
+              >
+                ✕
+              </button>
+              <div className="mx-auto max-w-[1400px] px-6 py-16">
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                  Showcase {s.n} · {s.title}
+                </p>
+                <h3 className="mt-3 font-display text-4xl tracking-tight text-cream md:text-6xl">
+                  {t("sc.gallery")}
+                </h3>
+                <div className="mt-10">
+                  <Lightbox
+                    images={s.gallery}
+                    alt={s.title}
+                    className="grid grid-cols-2 gap-4 md:grid-cols-3"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        );
-      })()}
+          );
+        })()}
     </main>
   );
 }

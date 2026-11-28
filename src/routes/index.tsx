@@ -3,6 +3,7 @@ import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { LogoMarquee } from "@/components/LogoMarquee";
+import { TirasStrip } from "@/components/TirasStrip";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -59,6 +60,7 @@ const CLUB_LOGOS = [
   { src: "/logos/clubs/emblema.png", alt: "Club colaborador de Tölm Records", ratio: 167 / 206 },
   { src: "/logos/clubs/nova.png", alt: "NØVA", ratio: 808 / 893 },
   { src: "/logos/clubs/tito-club.png", alt: "Tito Club", ratio: 3222 / 3207 },
+  { src: "/logos/clubs/frester-room.png", alt: "Frester Room", ratio: 276 / 447 },
   { src: "/logos/clubs/g-monogram.png", alt: "Club colaborador de Tölm Records", ratio: 318 / 387 },
 ];
 
@@ -391,35 +393,35 @@ function Index() {
 
 
             <ul className="flex flex-col gap-6">
-              {SHOWS.map((s) => {
-                const cityLabel = s.city;
-                const statusLabel = t("ag.info");
-
-                return (
-                  <li
-                    key={s.date + s.venue}
-                    className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 border-y border-foreground/30 py-5 transition hover:bg-foreground hover:text-background md:py-6"
-                  >
-                    <span className="col-span-4 font-display text-xl tracking-tight md:col-span-2 md:text-3xl pl-2">{s.date}</span>
-                    <span className="col-span-8 font-display text-xl tracking-tight md:col-span-3 md:text-3xl">{cityLabel}</span>
-                    <span className="col-span-12 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/70 group-hover:text-background/70 md:col-span-5 md:text-xs">
-                      {s.title ? `${s.title} — ${s.venue}` : s.venue}
-                    </span>
-                    <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
-                      {s.href ? (
-                        <Link to="/showcases"
-                          className="inline-block border-2 border-accent bg-accent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition motion-safe:animate-pulse group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
-                          {statusLabel}
-                        </Link>
-                      ) : (
-                        <span className="inline-block border-2 border-accent bg-ink px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-                          {statusLabel}
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
+              {SHOWS.map((s) => (
+                <li key={s.date + s.venue} className="overflow-hidden border-2 border-accent bg-ink">
+                  <Link to="/showcases" className="group flex flex-col sm:flex-row">
+                    <div className="relative w-full overflow-hidden sm:w-52 md:w-64" style={{ aspectRatio: 9 / 16 }}>
+                      <video
+                        src="/media/showcase-007/flyer.mp4"
+                        poster="/media/showcase-007/flyer.jpg"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-center gap-3 p-6 md:p-10">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent">{t("ag.soon")}</p>
+                      <h3 className="font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">{s.title}</h3>
+                      <p className="font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
+                        {s.date} · 21:00 — 02:00 · {s.venue} · {s.city}
+                      </p>
+                      <span className="mt-4 inline-flex w-fit items-center gap-3 border-2 border-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
+                        {t("ag.info")} <span>→</span>
+                      </span>
+                    </div>
+                  </Link>
+                  <TirasStrip />
+                </li>
+              ))}
             </ul>
           </div>
         </section>
