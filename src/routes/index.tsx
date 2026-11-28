@@ -363,9 +363,9 @@ function Index() {
                 {[
                   ["01", t("mani.year")],
                   ["07", t("mani.showcases")],
-                  ["13", t("mani.events")],
+                  ["14", t("mani.events")],
                   ["35", t("mani.artists")],
-                  ["02", t("mani.cities")],
+                  ["03", t("mani.cities")],
                 ].map(([n, l]) => (
                   <div
                     key={l}
