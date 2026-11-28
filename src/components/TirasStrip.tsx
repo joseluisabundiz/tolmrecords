@@ -2,7 +2,7 @@
  * Showcase 007 blocks. */
 export function TirasStrip({ className = "" }: { className?: string }) {
   return (
-    <div className={`relative h-24 w-full overflow-hidden border-y-2 border-accent bg-ink md:h-32 ${className}`}>
+    <div className={`relative h-36 w-full overflow-hidden border-y-2 border-accent bg-ink sm:h-48 md:h-64 ${className}`}>
       <video
         src="/media/showcase-007/tiras.mp4"
         autoPlay
@@ -11,7 +11,7 @@ export function TirasStrip({ className = "" }: { className?: string }) {
         playsInline
         preload="metadata"
         aria-hidden
-        className="absolute left-0 top-1/2 w-full -translate-y-1/2"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_33%]"
       />
     </div>
   );
