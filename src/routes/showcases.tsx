@@ -451,6 +451,21 @@ const SHOWCASES: Showcase[] = [
       en: "A year of house and tech house in Guadalajara, celebrated with the people who made it happen. We welcomed Carbajal — the only Latino signed to Paradise Ibiza — alongside Oskr, Origel, André & Rêves and Tropikos.",
     },
   },
+  {
+    n: "007",
+    label: { es: "Próximamente", en: "Coming soon" },
+    title: "Tölm Records Showcase 007",
+    venue: "Frester Room",
+    city: "Tepatitlán de Morelos",
+    date: "05 · DIC · 2026",
+    img: "/media/showcase-007/poster.svg",
+    ratio: 4 / 5,
+    lineup: ["BRI5A", "Tropikos (hybrid set)", "Oskr"],
+    description: {
+      es: "Tölm Records llega a Tepatitlán de Morelos con el Showcase 007 en Frester Room. BRI5A, Tropikos en hybrid set y OSKR en una noche de house y tech house. De 9 PM a 2 AM.",
+      en: "Tölm Records arrives in Tepatitlán de Morelos with Showcase 007 at Frester Room. BRI5A, Tropikos in a hybrid set and OSKR for a night of house and tech house. 9 PM to 2 AM.",
+    },
+  },
 ];
 
 export const Route = createFileRoute("/showcases")({

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
 });
 
 const SHOWS = [
-  { date: "TBA", cityKey: "tba", title: "", venue: "Próximas fechas", status: "soon", tone: "dark", href: undefined as string | undefined },
+  { date: "05 DIC", city: "Tepatitlán de Morelos", title: "Tölm Records Showcase 007", venue: "Frester Room", href: "/showcases" },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -392,8 +392,8 @@ function Index() {
 
             <ul className="flex flex-col gap-6">
               {SHOWS.map((s) => {
-                const cityLabel = s.cityKey === "gdl" ? "Guadalajara" : t("ag.tba");
-                const statusLabel = t("ag.soon");
+                const cityLabel = s.city;
+                const statusLabel = t("ag.info");
 
                 return (
                   <li
@@ -407,7 +407,7 @@ function Index() {
                     </span>
                     <span className="col-span-12 md:col-span-2 md:pr-2 md:text-right">
                       {s.href ? (
-                        <Link to={s.href as "/"}
+                        <Link to="/showcases"
                           className="inline-block border-2 border-accent bg-accent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition motion-safe:animate-pulse group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                           {statusLabel}
                         </Link>
