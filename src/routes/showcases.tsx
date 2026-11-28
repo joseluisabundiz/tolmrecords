@@ -491,7 +491,7 @@ function ShowcasesPage() {
               key={s.n}
               id={s.n}
               className={`grid grid-cols-12 gap-6 md:gap-10 items-center ${
-                i % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""
+                i % 2 === 1 || s.n === "007" ? "md:[&>div:first-child]:order-2" : ""
               }`}
             >
               <div className="col-span-12 md:col-span-5">
