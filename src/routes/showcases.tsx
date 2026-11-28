@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TirasStrip } from "@/components/TirasStrip";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
 import { findArtistByLineupName } from "@/lib/artists";
@@ -620,7 +619,6 @@ function ShowcasesPage() {
               </div>
               {s.n === "007" && (
                 <div className="col-span-12">
-                  <TirasStrip />
                 </div>
               )}
             </article>

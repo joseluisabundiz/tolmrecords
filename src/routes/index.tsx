@@ -3,7 +3,6 @@ import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { LogoMarquee } from "@/components/LogoMarquee";
-import { TirasStrip } from "@/components/TirasStrip";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -20,16 +19,29 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Tölm Records" },
-      { name: "description", content: "Sello y colectivo independiente enfocado en el tech house emergente en México. Showcases, artistas y comunidad desde Guadalajara." },
+      {
+        name: "description",
+        content:
+          "Sello y colectivo independiente enfocado en el tech house emergente en México. Showcases, artistas y comunidad desde Guadalajara.",
+      },
       { property: "og:title", content: "Tölm Records" },
-      { property: "og:description", content: "Tech house desde Guadalajara. Sello, colectivo y agencia." },
+      {
+        property: "og:description",
+        content: "Tech house desde Guadalajara. Sello, colectivo y agencia.",
+      },
     ],
   }),
   component: Index,
 });
 
 const SHOWS = [
-  { date: "05 DIC", city: "Tepatitlán de Morelos", title: "Tölm Records Showcase 007", venue: "Frester Room", href: "/showcases" },
+  {
+    date: "05 DIC",
+    city: "Tepatitlán de Morelos",
+    title: "Tölm Records Showcase 007",
+    venue: "Frester Room",
+    href: "/showcases",
+  },
 ];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
@@ -71,7 +83,6 @@ function Index() {
     <>
       <IntroScreen />
       <main className="grain min-h-screen bg-background text-foreground">
-
         {/* HERO */}
         <section id="top" className="relative overflow-hidden border-b border-foreground/15">
           <img
@@ -100,21 +111,30 @@ function Index() {
                   }}
                 />
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/70">
-                  {t("hero.season")}<br />{t("hero.season2")}
+                  {t("hero.season")}
+                  <br />
+                  {t("hero.season2")}
                 </p>
               </div>
               <h1 className="w-full break-words font-display text-[11vw] leading-[1.02] tracking-[-0.01em] md:text-[10.5vw] md:leading-[0.9] lg:text-[9.2vw]">
-                TÖLM RECORDS<br />
-                <span className="text-accent">HOUSE / TECH HOUSE</span><br />
+                TÖLM RECORDS
+                <br />
+                <span className="text-accent">HOUSE / TECH HOUSE</span>
+                <br />
                 {t("hero.h1c")} MÉXICO.
               </h1>
               <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="max-w-xl text-base text-foreground/75 md:text-lg">{t("hero.desc")}</p>
-                <a href="#showcases-callout" className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+                <a
+                  href="#showcases-callout"
+                  className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]"
+                >
                   <span className="border-b border-foreground pb-1 transition group-hover:border-accent group-hover:text-accent">
                     {t("hero.cta")}
                   </span>
-                  <span className="transition group-hover:translate-x-1 group-hover:text-accent">→</span>
+                  <span className="transition group-hover:translate-x-1 group-hover:text-accent">
+                    →
+                  </span>
                 </a>
               </div>
             </div>
@@ -151,15 +171,40 @@ function Index() {
               {Array.from({ length: 2 }).map((_, k) => (
                 <div key={k} className="flex items-center gap-10">
                   <span>Tölm Records</span>
-                  <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                  <img
+                    src={mascotAsset.url}
+                    alt=""
+                    aria-hidden
+                    className="h-10 w-auto brightness-0 md:h-14"
+                  />
                   <span>House · Tech House</span>
-                  <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                  <img
+                    src={mascotAsset.url}
+                    alt=""
+                    aria-hidden
+                    className="h-10 w-auto brightness-0 md:h-14"
+                  />
                   <span>Guadalajara MX</span>
-                  <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                  <img
+                    src={mascotAsset.url}
+                    alt=""
+                    aria-hidden
+                    className="h-10 w-auto brightness-0 md:h-14"
+                  />
                   <span>Showcases</span>
-                  <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                  <img
+                    src={mascotAsset.url}
+                    alt=""
+                    aria-hidden
+                    className="h-10 w-auto brightness-0 md:h-14"
+                  />
                   <span>Est. 2025</span>
-                  <img src={mascotAsset.url} alt="" aria-hidden className="h-10 w-auto brightness-0 md:h-14" />
+                  <img
+                    src={mascotAsset.url}
+                    alt=""
+                    aria-hidden
+                    className="h-10 w-auto brightness-0 md:h-14"
+                  />
                 </div>
               ))}
             </div>
@@ -171,10 +216,17 @@ function Index() {
           <div className="mx-auto max-w-[1400px] px-6 py-24">
             <div className="mb-12 flex items-end justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("roster.eyebrow")}</p>
-                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("roster.title")}</h2>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+                  {t("roster.eyebrow")}
+                </p>
+                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
+                  {t("roster.title")}
+                </h2>
               </div>
-              <Link to="/roster" className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:block">
+              <Link
+                to="/roster"
+                className="hidden font-mono text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-accent md:block"
+              >
                 {t("roster.link")}
               </Link>
             </div>
@@ -201,9 +253,13 @@ function Index() {
                   <div className="mt-4 flex items-end justify-between">
                     <div>
                       <h3 className="font-display text-2xl tracking-tight">{a.name}</h3>
-                      <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">{a.genre}</p>
+                      <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">
+                        {a.genre}
+                      </p>
                     </div>
-                    <span className="font-mono text-xs text-foreground/60 transition group-hover:text-accent">→</span>
+                    <span className="font-mono text-xs text-foreground/60 transition group-hover:text-accent">
+                      →
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -216,9 +272,12 @@ function Index() {
           <div className="mx-auto max-w-[1400px] px-6 py-24">
             <div className="mb-12 flex items-end justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/60">{t("rel.eyebrow")}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink/60">
+                  {t("rel.eyebrow")}
+                </p>
                 <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
-                  {t("rel.title1")} <span className="text-accent bg-ink px-2">{t("rel.title2")}</span>
+                  {t("rel.title1")}{" "}
+                  <span className="text-accent bg-ink px-2">{t("rel.title2")}</span>
                 </h2>
               </div>
             </div>
@@ -233,7 +292,8 @@ function Index() {
                     </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">
-                    <span>{n}</span><span>—</span>
+                    <span>{n}</span>
+                    <span>—</span>
                   </div>
                   <h3 className="mt-1 font-display text-xl tracking-tight">{t("rel.soon")}</h3>
                   <p className="text-sm text-ink/70">Tölm Records</p>
@@ -249,23 +309,45 @@ function Index() {
             <div className="col-span-12 md:col-span-5">
               <div className="sticky top-24 flex flex-col gap-4">
                 <div className="aspect-[4/5] w-full overflow-hidden bg-foreground border-4 border-accent">
-                  <img src={manifesto1.url} alt="Showcase Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={manifesto1.url}
+                    alt="Showcase Tölm en vivo"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
-                    <img src={manifesto2.url} alt="DJs en cabina Tölm" loading="lazy" className="h-full w-full object-cover" />
+                    <img
+                      src={manifesto2.url}
+                      alt="DJs en cabina Tölm"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                   <div className="aspect-square overflow-hidden bg-foreground border border-accent/40">
-                    <img src={manifesto3.url} alt="Pista de baile Tölm" loading="lazy" className="h-full w-full object-cover" />
+                    <img
+                      src={manifesto3.url}
+                      alt="Pista de baile Tölm"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
                 <div className="hidden aspect-[16/9] overflow-hidden bg-foreground border border-accent/40 md:block">
-                  <img src={vinylImg.url} alt="Cabina Tölm en vivo" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={vinylImg.url}
+                    alt="Cabina Tölm en vivo"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
             </div>
             <div className="col-span-12 md:col-span-7 md:pl-8">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("mani.eyebrow")}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+                {t("mani.eyebrow")}
+              </p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
                 {t("mani.title")}
               </h2>
@@ -285,9 +367,16 @@ function Index() {
                   ["35", t("mani.artists")],
                   ["02", t("mani.cities")],
                 ].map(([n, l]) => (
-                  <div key={l} className="border-t border-accent/40 pt-3 last:col-span-2 sm:last:col-span-1">
-                    <dt className="font-display text-5xl leading-none text-accent md:text-4xl lg:text-5xl">{n}</dt>
-                    <dd className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70 lg:tracking-[0.2em]">{l}</dd>
+                  <div
+                    key={l}
+                    className="border-t border-accent/40 pt-3 last:col-span-2 sm:last:col-span-1"
+                  >
+                    <dt className="font-display text-5xl leading-none text-accent md:text-4xl lg:text-5xl">
+                      {n}
+                    </dt>
+                    <dd className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70 lg:tracking-[0.2em]">
+                      {l}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -295,15 +384,25 @@ function Index() {
               {/* Sub-sections */}
               <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div className="border-l-2 border-accent pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{t("about.mission.t")}</p>
-                  <p className="mt-2 text-sm text-foreground/80 md:text-base">{t("about.mission.b")}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    {t("about.mission.t")}
+                  </p>
+                  <p className="mt-2 text-sm text-foreground/80 md:text-base">
+                    {t("about.mission.b")}
+                  </p>
                 </div>
                 <div className="border-l-2 border-accent pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{t("about.vision.t")}</p>
-                  <p className="mt-2 text-sm text-foreground/80 md:text-base">{t("about.vision.b")}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    {t("about.vision.t")}
+                  </p>
+                  <p className="mt-2 text-sm text-foreground/80 md:text-base">
+                    {t("about.vision.b")}
+                  </p>
                 </div>
                 <div className="border-l-2 border-accent pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{t("about.values.t")}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    {t("about.values.t")}
+                  </p>
                   <ul className="mt-2 space-y-1 text-sm text-foreground/80 md:text-base">
                     <li>— {t("about.values.1")}</li>
                     <li>— {t("about.values.2")}</li>
@@ -312,7 +411,9 @@ function Index() {
                   </ul>
                 </div>
                 <div className="border-l-2 border-accent pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{t("about.seek.t")}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    {t("about.seek.t")}
+                  </p>
                   <ul className="mt-2 space-y-1 text-sm text-foreground/80 md:text-base">
                     <li>— {t("about.seek.1")}</li>
                     <li>— {t("about.seek.2")}</li>
@@ -320,7 +421,9 @@ function Index() {
                   </ul>
                 </div>
                 <div className="md:col-span-2 border-l-2 border-accent pl-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">{t("about.diff.t")}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                    {t("about.diff.t")}
+                  </p>
                   <ul className="mt-2 space-y-1 text-sm text-foreground/80 md:text-base">
                     <li>— {t("about.diff.1")}</li>
                     <li>— {t("about.diff.2")}</li>
@@ -337,46 +440,63 @@ function Index() {
           <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-6 md:py-24">
             <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("vid.eyebrow")}</p>
-                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("vid.title")}</h2>
-                <p className="mt-4 max-w-xl text-sm text-foreground/75 md:text-base">{t("vid.desc")}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+                  {t("vid.eyebrow")}
+                </p>
+                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
+                  {t("vid.title")}
+                </h2>
+                <p className="mt-4 max-w-xl text-sm text-foreground/75 md:text-base">
+                  {t("vid.desc")}
+                </p>
               </div>
-              <Link to="/videos" className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80">
+              <Link
+                to="/videos"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-accent hover:opacity-80"
+              >
                 {t("vid.seeAll")}
               </Link>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {FEED_VIDEO_IDS.map((id) => VIDEOS.find((x) => x.id === id)).filter((v): v is (typeof VIDEOS)[number] => Boolean(v)).map((v) => (
-                <a
-                  key={v.id}
-                  href={`https://www.youtube.com/watch?v=${v.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
-                >
-                  <div className="relative aspect-video w-full overflow-hidden bg-ink">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&modestbranding=1&playsinline=1&rel=0`}
-                      title={v.title}
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      loading="lazy"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    />
-                    <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
-                    <span className="absolute bottom-3 left-3 bg-accent px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink md:text-[10px]">
-                      {t("vid.muted")}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 p-4">
-                    <div className="min-w-0">
-                      <h3 className="truncate font-display text-lg tracking-tight md:text-2xl">{v.title}</h3>
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">Tölm Records</p>
+              {FEED_VIDEO_IDS.map((id) => VIDEOS.find((x) => x.id === id))
+                .filter((v): v is (typeof VIDEOS)[number] => Boolean(v))
+                .map((v) => (
+                  <a
+                    key={v.id}
+                    href={`https://www.youtube.com/watch?v=${v.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block border-2 border-accent/40 bg-foreground/5 transition hover:border-accent"
+                  >
+                    <div className="relative aspect-video w-full overflow-hidden bg-ink">
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&modestbranding=1&playsinline=1&rel=0`}
+                        title={v.title}
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        loading="lazy"
+                        className="pointer-events-none absolute inset-0 h-full w-full"
+                      />
+                      <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
+                      <span className="absolute bottom-3 left-3 bg-accent px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink md:text-[10px]">
+                        {t("vid.muted")}
+                      </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{t("vid.play")} →</span>
-                  </div>
-                </a>
-              ))}
+                    <div className="flex items-center justify-between gap-4 p-4">
+                      <div className="min-w-0">
+                        <h3 className="truncate font-display text-lg tracking-tight md:text-2xl">
+                          {v.title}
+                        </h3>
+                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">
+                          Tölm Records
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                        {t("vid.play")} →
+                      </span>
+                    </div>
+                  </a>
+                ))}
             </div>
           </div>
         </section>
@@ -386,17 +506,26 @@ function Index() {
           <div className="mx-auto max-w-[1400px] px-6 py-24">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("ag.eyebrow")}</p>
-                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">{t("ag.title")}</h2>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+                  {t("ag.eyebrow")}
+                </p>
+                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
+                  {t("ag.title")}
+                </h2>
               </div>
             </div>
 
-
             <ul className="flex flex-col gap-6">
               {SHOWS.map((s) => (
-                <li key={s.date + s.venue} className="overflow-hidden border-2 border-accent bg-ink">
+                <li
+                  key={s.date + s.venue}
+                  className="overflow-hidden border-2 border-accent bg-ink"
+                >
                   <Link to="/showcases" className="group flex flex-col sm:flex-row">
-                    <div className="relative w-full overflow-hidden sm:w-52 md:w-64" style={{ aspectRatio: 9 / 16 }}>
+                    <div
+                      className="relative w-full overflow-hidden sm:w-52 md:w-64"
+                      style={{ aspectRatio: 9 / 16 }}
+                    >
                       <video
                         src="/media/showcase-007/flyer.mp4"
                         poster="/media/showcase-007/flyer.jpg"
@@ -408,18 +537,40 @@ function Index() {
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col justify-center gap-3 p-6 md:p-10">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent">{t("ag.soon")}</p>
-                      <h3 className="font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">{s.title}</h3>
-                      <p className="font-mono text-xs uppercase tracking-[0.2em] text-cream/70 md:text-sm">
-                        {s.date} · 21:00 — 02:00 · {s.venue} · {s.city}
-                      </p>
-                      <span className="mt-4 inline-flex w-fit items-center gap-3 border-2 border-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent transition group-hover:bg-accent group-hover:text-ink">
-                        {t("ag.info")} <span>→</span>
-                      </span>
+                    <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
+                      <video
+                        src="/media/showcase-007/flyer.mp4"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
+                      />
+                      <div aria-hidden className="absolute inset-0 bg-ink/45" />
+                      <div className="relative">
+                        <p className="inline-block bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-ink">
+                          {t("ag.soon")}
+                        </p>
+                        <h3 className="mt-4 font-display text-5xl uppercase italic leading-[0.85] tracking-tighter text-accent drop-shadow-[0_3px_0_rgba(0,0,0,0.8)] md:text-8xl">
+                          Tölm
+                          <span className="block text-cream [-webkit-text-stroke:2px_#000] [paint-order:stroke_fill]">
+                            Showcase 007
+                          </span>
+                        </h3>
+                        <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.2em] text-cream md:text-base">
+                          {s.date} · 21:00 — 02:00
+                        </p>
+                        <p className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent md:text-sm">
+                          {s.venue} · {s.city}
+                        </p>
+                        <span className="mt-6 inline-flex w-fit items-center gap-3 border-2 border-accent bg-ink/60 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent backdrop-blur-sm transition group-hover:bg-accent group-hover:text-ink">
+                          {t("ag.info")} <span>→</span>
+                        </span>
+                      </div>
                     </div>
                   </Link>
-                  <TirasStrip />
                 </li>
               ))}
             </ul>
@@ -428,13 +579,25 @@ function Index() {
 
         {/* CONTACTO / SOCIALS */}
         <section id="contacto" className="relative overflow-hidden bg-accent text-ink">
-          <img src={mascotAsset.url} alt="" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block" />
+          <img
+            src={mascotAsset.url}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute -bottom-16 -right-16 hidden h-[500px] w-auto brightness-0 opacity-[0.08] md:block"
+          />
           <div className="relative mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink">— {t("nav.contact")}</p>
-              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight text-ink md:text-7xl">{t("contact.title")}</h2>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ink">
+                — {t("nav.contact")}
+              </p>
+              <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight text-ink md:text-7xl">
+                {t("contact.title")}
+              </h2>
               <p className="mt-6 max-w-md text-ink">{t("contact.desc")}</p>
-              <a href={`mailto:${LABEL_SOCIALS.email}`} className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm text-ink hover:opacity-70">
+              <a
+                href={`mailto:${LABEL_SOCIALS.email}`}
+                className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm text-ink hover:opacity-70"
+              >
                 {LABEL_SOCIALS.email}
               </a>
             </div>
@@ -454,31 +617,59 @@ function Index() {
         </section>
 
         {/* SHOWCASES CALLOUT */}
-        <section id="showcases-callout" className="relative overflow-hidden border-b border-foreground/15 bg-background">
+        <section
+          id="showcases-callout"
+          className="relative overflow-hidden border-b border-foreground/15 bg-background"
+        >
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-6 px-6 py-24">
             <div className="col-span-12 md:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">{t("sc.watch.eyebrow")}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
+                {t("sc.watch.eyebrow")}
+              </p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
                 {t("sc.watch.title")}
               </h2>
               <p className="mt-6 max-w-lg text-foreground/80 md:text-lg">{t("sc.watch.desc")}</p>
-              <Link to="/showcases" className="mt-8 inline-flex items-center gap-3 border-b-2 border-accent pb-1 font-mono text-xs uppercase tracking-[0.22em] text-accent hover:opacity-80">
+              <Link
+                to="/showcases"
+                className="mt-8 inline-flex items-center gap-3 border-b-2 border-accent pb-1 font-mono text-xs uppercase tracking-[0.22em] text-accent hover:opacity-80"
+              >
                 {t("sc.watch.cta")}
               </Link>
             </div>
             <div className="col-span-12 md:col-span-6">
               <div className="grid grid-cols-2 gap-3">
                 <div className="aspect-square overflow-hidden border border-accent/40">
-                  <img src={manifesto1.url} alt="Showcase 1" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={manifesto1.url}
+                    alt="Showcase 1"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
-                  <img src={manifesto3.url} alt="Showcase 2" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={manifesto3.url}
+                    alt="Showcase 2"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="aspect-square overflow-hidden border border-accent/40">
-                  <img src={manifesto2.url} alt="Showcase 3" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={manifesto2.url}
+                    alt="Showcase 3"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="aspect-square overflow-hidden border border-accent/40 mt-8">
-                  <img src={vinylImg.url} alt="Showcase 4" loading="lazy" className="h-full w-full object-cover" />
+                  <img
+                    src={vinylImg.url}
+                    alt="Showcase 4"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
             </div>
@@ -499,28 +690,83 @@ function Index() {
             </div>
 
             <div className="col-span-6 md:col-span-2">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.label")}</h4>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
+                {t("ft.label")}
+              </h4>
               <ul className="mt-4 space-y-2 font-display text-lg">
-                <li><Link to="/roster" className="hover:text-cream">{t("nav.artists")}</Link></li>
-                <li><Link to="/showcases" className="hover:text-cream">{t("nav.showcases")}</Link></li>
-                <li><Link to="/videos" className="hover:text-cream">{t("nav.video")}</Link></li>
-                <li><Link to="/" hash="agenda" className="hover:text-cream">{t("nav.agenda")}</Link></li>
-                <li><Link to="/" hash="nosotros" className="hover:text-cream">{t("nav.about")}</Link></li>
+                <li>
+                  <Link to="/roster" className="hover:text-cream">
+                    {t("nav.artists")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/showcases" className="hover:text-cream">
+                    {t("nav.showcases")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/videos" className="hover:text-cream">
+                    {t("nav.video")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/" hash="agenda" className="hover:text-cream">
+                    {t("nav.agenda")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/" hash="nosotros" className="hover:text-cream">
+                    {t("nav.about")}
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="col-span-6 md:col-span-2">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.listen")}</h4>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
+                {t("ft.listen")}
+              </h4>
               <ul className="mt-4 space-y-2 font-display text-lg">
-                <li><a href={LABEL_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-cream">YouTube</a></li>
-                <li><a href={LABEL_SOCIALS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-cream">Instagram</a></li>
-                <li><a href={LABEL_SOCIALS.ra} target="_blank" rel="noopener noreferrer" className="hover:text-cream">Resident Advisor</a></li>
+                <li>
+                  <a
+                    href={LABEL_SOCIALS.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-cream"
+                  >
+                    YouTube
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={LABEL_SOCIALS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-cream"
+                  >
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={LABEL_SOCIALS.ra}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-cream"
+                  >
+                    Resident Advisor
+                  </a>
+                </li>
               </ul>
             </div>
             <div className="col-span-12 md:col-span-3">
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">{t("ft.contact")}</h4>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
+                {t("ft.contact")}
+              </h4>
               <ul className="mt-4 space-y-2 text-sm text-ink">
                 <li>
-                  <a href={`mailto:${LABEL_SOCIALS.email}`} className="hover:text-cream">{LABEL_SOCIALS.email}</a>
+                  <a href={`mailto:${LABEL_SOCIALS.email}`} className="hover:text-cream">
+                    {LABEL_SOCIALS.email}
+                  </a>
                 </li>
                 <li className="pt-3 text-ink">
                   <SocialIcons socials={LABEL_SOCIALS} variant="dark" />
@@ -530,9 +776,13 @@ function Index() {
           </div>
           <div className="border-t border-ink/25">
             <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink md:flex-row md:items-center">
-              <span>© {new Date().getFullYear()} Tölm Records — {t("ft.rights")}</span>
+              <span>
+                © {new Date().getFullYear()} Tölm Records — {t("ft.rights")}
+              </span>
               <div className="flex flex-wrap items-center gap-5">
-                <Link to="/aviso-privacidad" className="hover:text-cream">{t("ft.privacy")}</Link>
+                <Link to="/aviso-privacidad" className="hover:text-cream">
+                  {t("ft.privacy")}
+                </Link>
                 <span className="text-ink">{t("ft.powered")}</span>
               </div>
             </div>
