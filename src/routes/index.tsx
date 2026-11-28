@@ -362,7 +362,7 @@ function Index() {
               <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:gap-x-4">
                 {[
                   ["01", t("mani.year")],
-                  ["06", t("mani.showcases")],
+                  ["07", t("mani.showcases")],
                   ["13", t("mani.events")],
                   ["35", t("mani.artists")],
                   ["02", t("mani.cities")],
