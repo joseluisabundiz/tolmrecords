@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RaEventLink } from "@/components/RaEventLink";
 import { useI18n } from "@/lib/i18n";
 import { Lightbox } from "@/components/Lightbox";
 import { findArtistByLineupName } from "@/lib/artists";
@@ -621,6 +622,12 @@ function ShowcasesPage() {
                     />
                   </div>
                 ) : null}
+
+                {s.n === "007" && (
+                  <div className="mt-8">
+                    <RaEventLink />
+                  </div>
+                )}
 
                 {s.gallery && s.gallery.length > 0 ? (
                   <div className="mt-6">

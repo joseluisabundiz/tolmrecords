@@ -3,6 +3,7 @@ import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { LogoMarquee } from "@/components/LogoMarquee";
+import { RaEventLink } from "@/components/RaEventLink";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -519,7 +520,7 @@ function Index() {
               {SHOWS.map((s) => (
                 <li
                   key={s.date + s.venue}
-                  className="overflow-hidden border-2 border-accent bg-ink"
+                  className="relative overflow-hidden border-2 border-accent bg-ink"
                 >
                   <Link to="/showcases" hash="007" className="group flex flex-col sm:flex-row">
                     <div
@@ -586,6 +587,7 @@ function Index() {
                       </div>
                     </div>
                   </Link>
+                  <RaEventLink className="absolute bottom-4 right-4 md:bottom-8 md:right-8" />
                 </li>
               ))}
             </ul>
