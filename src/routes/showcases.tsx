@@ -469,6 +469,23 @@ export const Route = createFileRoute("/showcases")({
 
 function ShowcasesPage() {
   const { t, lang } = useI18n();
+
+  // Images/videos above the target load after the first scroll, shifting the
+  // layout, so re-align to the #hash a few times while the page settles.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const align = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+    const timers = [0, 400, 1000, 2000, 3500].map((ms) => window.setTimeout(align, ms));
+    const cancel = () => timers.forEach(window.clearTimeout);
+    window.addEventListener("wheel", cancel, { once: true, passive: true });
+    window.addEventListener("touchstart", cancel, { once: true, passive: true });
+    return () => {
+      cancel();
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+    };
+  }, []);
   const [openGallery, setOpenGallery] = useState<string | null>(null);
   return (
     <main className="grain min-h-screen bg-background text-foreground">
