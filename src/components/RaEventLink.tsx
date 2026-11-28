@@ -14,12 +14,12 @@ export function RaEventLink({ className = "" }: { className?: string }) {
       aria-label={
         lang === "en" ? "Showcase 007 on Resident Advisor" : "Showcase 007 en Resident Advisor"
       }
-      className={`inline-flex items-center gap-3 border-2 border-accent bg-ink/70 px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent backdrop-blur-sm transition hover:bg-accent hover:text-ink ${className}`}
+      className={`inline-flex items-center border-2 border-accent bg-ink/70 px-4 py-2.5 text-accent backdrop-blur-sm transition hover:bg-accent hover:text-ink ${className}`}
     >
       <span
         role="img"
         aria-hidden
-        className="h-6 w-12 bg-current"
+        className="h-8 w-16 bg-current md:h-10 md:w-20"
         style={{
           WebkitMaskImage: `url(${raLogo.url})`,
           maskImage: `url(${raLogo.url})`,
@@ -31,8 +31,6 @@ export function RaEventLink({ className = "" }: { className?: string }) {
           maskSize: "contain",
         }}
       />
-      <span>{lang === "en" ? "Tickets & info" : "Boletos e info"}</span>
-      <span aria-hidden>→</span>
     </a>
   );
 }
