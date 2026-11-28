@@ -527,7 +527,7 @@ function Index() {
                       style={{ aspectRatio: 9 / 16 }}
                     >
                       <video
-                        src="/media/showcase-007/flyer.mp4"
+                        src="/media/showcase-007/showcase-007.mp4"
                         poster="/media/showcase-007/flyer.jpg"
                         autoPlay
                         muted
@@ -539,7 +539,7 @@ function Index() {
                     </div>
                     <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
                       <video
-                        src="/media/showcase-007/flyer.mp4"
+                        src="/media/showcase-007/showcase-007.mp4"
                         autoPlay
                         muted
                         loop

@@ -436,7 +436,7 @@ const SHOWCASES: Showcase[] = [
     city: "Tepatitlán de Morelos",
     date: "05 · DIC · 2026",
     img: "/media/showcase-007/flyer.jpg",
-    video: "/media/showcase-007/flyer.mp4",
+    video: "/media/showcase-007/showcase-007.mp4",
     ratio: 9 / 16,
     lineup: ["BRI5A", "Tropikos (Hybrid Set Debut)", "Oskr"],
     description: {
