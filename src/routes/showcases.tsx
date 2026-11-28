@@ -519,7 +519,7 @@ function ShowcasesPage() {
 
               <div className="col-span-12 md:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
-                  {s.date} · {s.city}
+                  {s.n === "007" ? `${s.date} · ${s.venue} · ${s.city}` : `${s.date} · ${s.city}`}
                 </p>
                 <h2 className="mt-3 font-display text-4xl leading-[0.95] tracking-tight md:text-6xl">
                   {s.title}
