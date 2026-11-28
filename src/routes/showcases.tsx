@@ -490,7 +490,7 @@ function ShowcasesPage() {
             <article
               key={s.n}
               id={s.n}
-              className={`grid grid-cols-12 gap-6 md:gap-10 items-center ${
+              className={`grid scroll-mt-40 grid-cols-12 gap-6 md:gap-10 items-center ${
                 i % 2 === 1 || s.n === "007" ? "md:[&>div:first-child]:order-2" : ""
               }`}
             >

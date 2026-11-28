@@ -521,7 +521,7 @@ function Index() {
                   key={s.date + s.venue}
                   className="overflow-hidden border-2 border-accent bg-ink"
                 >
-                  <Link to="/showcases" className="group flex flex-col sm:flex-row">
+                  <Link to="/showcases" hash="007" className="group flex flex-col sm:flex-row">
                     <div
                       className="relative w-full overflow-hidden sm:w-52 md:w-64"
                       style={{ aspectRatio: 9 / 16 }}

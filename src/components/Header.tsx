@@ -40,6 +40,7 @@ export function Header() {
       <div className="sticky top-0 z-50 overflow-x-clip">
         <Link
           to="/showcases"
+          hash="007"
           aria-label={
             lang === "en"
               ? "Next event: Showcase 007 at Frester Room"
