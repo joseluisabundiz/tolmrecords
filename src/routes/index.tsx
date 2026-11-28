@@ -553,10 +553,12 @@ function Index() {
                         <p className="inline-block bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-ink">
                           {t("ag.soon")}
                         </p>
-                        <h3 className="mt-4 font-display text-5xl uppercase italic leading-[0.85] tracking-tighter text-accent drop-shadow-[0_3px_0_rgba(0,0,0,0.8)] md:text-8xl">
-                          Tölm
-                          <span className="block text-cream [-webkit-text-stroke:2px_#000] [paint-order:stroke_fill]">
-                            Showcase 007
+                        <h3 className="mt-4 font-display uppercase leading-[0.9] tracking-tight">
+                          <span className="block text-6xl text-transparent [-webkit-text-stroke:2px_var(--color-accent)] md:text-9xl">
+                            Tölm
+                          </span>
+                          <span className="mt-1 block text-3xl text-accent md:text-6xl">
+                            Showcase <span className="bg-accent px-2 text-ink">007</span>
                           </span>
                         </h3>
                         <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.2em] text-cream md:text-base">

@@ -40,29 +40,49 @@ export function Header() {
       <div className="sticky top-0 z-50 overflow-x-clip">
         <Link
           to="/showcases"
-          className="flex items-center justify-center gap-3 border-b-2 border-ink bg-accent px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-cream md:text-xs"
+          aria-label={
+            lang === "en"
+              ? "Next event: Showcase 007 at Frester Room"
+              : "Próximo evento: Showcase 007 en Frester Room"
+          }
+          className="block overflow-hidden border-b-2 border-ink bg-accent py-2 text-ink transition hover:bg-cream"
         >
-          <span>{lang === "en" ? "Next event" : "Próximo evento"}</span>
-          <span aria-hidden>★</span>
-          <span>Showcase 007</span>
-          <span className="hidden sm:inline">{lang === "en" ? "at" : "en"}</span>
-          <span
-            role="img"
-            aria-label="Frester Room"
-            className="inline-block h-5 bg-ink md:h-6"
-            style={{
-              aspectRatio: 276 / 447,
-              WebkitMaskImage: "url(/logos/clubs/frester-room.png)",
-              maskImage: "url(/logos/clubs/frester-room.png)",
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              WebkitMaskPosition: "center",
-              maskPosition: "center",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-            }}
-          />
-          <span>Frester Room</span>
+          <div className="flex w-max animate-[ticker_30s_linear_infinite] motion-reduce:animate-none">
+            {[0, 1].map((track) => (
+              <div key={track} aria-hidden={track === 1} className="flex shrink-0 items-center">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="flex shrink-0 items-center gap-3 px-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] md:px-10 md:text-xs"
+                  >
+                    <span>{lang === "en" ? "Next event" : "Próximo evento"}</span>
+                    <span aria-hidden>★</span>
+                    <span>Showcase 007</span>
+                    <span>{lang === "en" ? "at" : "en"}</span>
+                    <span
+                      role="img"
+                      aria-label="Frester Room"
+                      className="inline-block h-5 bg-ink md:h-6"
+                      style={{
+                        aspectRatio: 276 / 447,
+                        WebkitMaskImage: "url(/logos/clubs/frester-room.png)",
+                        maskImage: "url(/logos/clubs/frester-room.png)",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                      }}
+                    />
+                    <span>Frester Room</span>
+                    <span aria-hidden>★</span>
+                    <span>05 {lang === "en" ? "DEC" : "DIC"}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </Link>
         {/* Nav — three logos aligned */}
         <header className="border-b border-accent/30 bg-background/90 backdrop-blur">
