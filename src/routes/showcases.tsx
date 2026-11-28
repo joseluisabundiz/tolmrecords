@@ -617,10 +617,6 @@ function ShowcasesPage() {
                   </div>
                 ) : null}
               </div>
-              {s.n === "007" && (
-                <div className="col-span-12">
-                </div>
-              )}
             </article>
           ))}
         </div>
