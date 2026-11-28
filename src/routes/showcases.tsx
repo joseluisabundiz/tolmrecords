@@ -440,8 +440,8 @@ const SHOWCASES: Showcase[] = [
     ratio: 9 / 16,
     lineup: ["BRI5A", "Tropikos (Hybrid Set Debut)", "Oskr"],
     description: {
-      es: "Volvemos a la acción este 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los Altos de Jalisco. Una noche donde los protagonistas son los sonidos con identidad y a la vanguardia. 21:00 — 02:00. Nos vemos en el dancefloor.",
-      en: "We're back in action this December 5th with our Showcase 007. A carefully curated selection of talent for a special night in Los Altos de Jalisco. A night where the stars are sounds with identity, at the cutting edge. 9 PM — 2 AM. See you on the dancefloor.",
+      es: "Volvemos a la acción este 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los Altos de Jalisco. Una noche donde los protagonistas son los sonidos con identidad y a la vanguardia. 21:00 — 02:00. Frester Room es un bar independiente en el centro de Tepatitlán, con capacidad para 200 personas y una apuesta por la música electrónica underground. Nos vemos en el dancefloor.",
+      en: "We're back in action this December 5th with our Showcase 007. A carefully curated selection of talent for a special night in Los Altos de Jalisco. A night where the stars are sounds with identity, at the cutting edge. 9 PM — 2 AM. Frester Room is an independent bar in downtown Tepatitlán, with room for 200 people and a focus on underground electronic music. See you on the dancefloor.",
     },
   },
 ];
