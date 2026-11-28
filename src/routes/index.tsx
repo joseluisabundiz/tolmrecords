@@ -559,9 +559,27 @@ function Index() {
                         <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.2em] text-cream md:text-base">
                           {s.date} · 21:00 — 02:00
                         </p>
-                        <p className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent md:text-sm">
-                          {s.venue} · {s.city}
-                        </p>
+                        <div className="mt-3 flex items-center gap-4">
+                          <span
+                            role="img"
+                            aria-label="Frester Room"
+                            className="h-16 bg-accent md:h-24"
+                            style={{
+                              aspectRatio: 276 / 447,
+                              WebkitMaskImage: "url(/logos/clubs/frester-room.png)",
+                              maskImage: "url(/logos/clubs/frester-room.png)",
+                              WebkitMaskRepeat: "no-repeat",
+                              maskRepeat: "no-repeat",
+                              WebkitMaskPosition: "center",
+                              maskPosition: "center",
+                              WebkitMaskSize: "contain",
+                              maskSize: "contain",
+                            }}
+                          />
+                          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent md:text-sm">
+                            {s.venue} · {s.city}
+                          </p>
+                        </div>
                         <span className="mt-6 inline-flex w-fit items-center gap-3 border-2 border-accent bg-ink/60 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent backdrop-blur-sm transition group-hover:bg-accent group-hover:text-ink">
                           {t("ag.info")} <span>→</span>
                         </span>
