@@ -51,17 +51,24 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
       {trackLogos.map((logo, idx) =>
         isAccent ? (
-          <div key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`} className="group mx-8 flex shrink-0 items-center md:mx-12">
+          <div
+            key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`}
+            className="group mx-8 flex shrink-0 items-center md:mx-12"
+          >
             <img
               src={logo.src}
               alt={hidden ? "" : logo.alt}
               loading="eager"
               decoding="async"
+              style={logo.ratio ? { aspectRatio: logo.ratio } : undefined}
               className={`h-20 w-auto object-contain md:h-28 lg:h-32 ${imgTreatment}`}
             />
           </div>
         ) : (
-          <div key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`} className="group mx-8 flex shrink-0 items-center md:mx-12">
+          <div
+            key={`${hidden ? "b" : "a"}-${logo.alt}-${idx}`}
+            className="group mx-8 flex shrink-0 items-center md:mx-12"
+          >
             <div
               role="img"
               aria-label={hidden ? undefined : logo.alt}
@@ -86,7 +93,9 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
 
   return (
     <section className={`group/marquee ${sectionBg} overflow-hidden py-10 md:py-14`}>
-      <p className={`mx-auto mb-6 max-w-[1400px] px-6 text-center font-mono text-[11px] uppercase tracking-[0.25em] ${labelColor}`}>
+      <p
+        className={`mx-auto mb-6 max-w-[1400px] px-6 text-center font-mono text-[11px] uppercase tracking-[0.25em] ${labelColor}`}
+      >
         {label}
       </p>
       <div

@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider } from "../lib/i18n";
 import { TolmCursor } from "../components/TolmCursor";
 import { InstagramFab } from "../components/InstagramFab";
+import { AutoplayVideos } from "../components/AutoplayVideos";
 import { Header } from "../components/Header";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 import ogImage from "../assets/TM-07.png";
@@ -86,15 +87,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Tölm Records" },
-      { name: "description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
+      {
+        name: "description",
+        content:
+          "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno.",
+      },
       { name: "author", content: "Tölm Records" },
       { property: "og:title", content: "Tölm Records — Música electrónica · Guadalajara" },
-      { property: "og:description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
+      {
+        property: "og:description",
+        content:
+          "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@tolmrecords" },
       { name: "twitter:title", content: "Tölm Records — Música electrónica · Guadalajara" },
-      { name: "twitter:description", content: "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno." },
+      {
+        name: "twitter:description",
+        content:
+          "Tölm Records: colectivo y sello de música electrónica en Guadalajara. Showcases, talento emergente y sonidos del house al techno.",
+      },
       { property: "og:image", content: ogImage },
       { name: "twitter:image", content: ogImage },
     ],
@@ -157,6 +170,7 @@ function RootComponent() {
         <InstagramFab />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <div className="relative z-10 overflow-x-clip">
+          <AutoplayVideos />
           <Header />
           <Outlet />
         </div>
@@ -164,4 +178,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

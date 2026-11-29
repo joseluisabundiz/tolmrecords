@@ -57,12 +57,16 @@ const LABEL_SOCIALS = {
 };
 
 const BRAND_LOGOS = [
-  { src: "/logos/brands/ojo-de-tigre.png", alt: "Ojo de Tigre Mezcal Artesanal" },
-  { src: "/logos/brands/jagermeister.png", alt: "Jägermeister" },
-  { src: "/logos/brands/red-bull.png", alt: "Red Bull" },
-  { src: "/logos/brands/sic.png", alt: "SiC" },
-  { src: "/logos/brands/pandemic.png", alt: "Pandemic" },
-  { src: "/logos/brands/boletomovil.svg", alt: "Boletomóvil" },
+  {
+    src: "/logos/brands/ojo-de-tigre.png",
+    alt: "Ojo de Tigre Mezcal Artesanal",
+    ratio: 1073 / 730,
+  },
+  { src: "/logos/brands/jagermeister.png", alt: "Jägermeister", ratio: 1002 / 1046 },
+  { src: "/logos/brands/red-bull.png", alt: "Red Bull", ratio: 723 / 470 },
+  { src: "/logos/brands/sic.png", alt: "SiC", ratio: 1248 / 755 },
+  { src: "/logos/brands/pandemic.png", alt: "Pandemic", ratio: 4003 / 960 },
+  { src: "/logos/brands/boletomovil.svg", alt: "Boletomóvil", ratio: 68 / 54 },
 ];
 
 const CLUB_LOGOS = [
