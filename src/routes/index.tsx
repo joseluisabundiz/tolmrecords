@@ -1,3 +1,4 @@
+import { AutoVideo } from "@/components/AutoVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
@@ -531,7 +532,8 @@ function Index() {
                       className="relative w-full overflow-hidden sm:w-52 md:w-64"
                       style={{ aspectRatio: 9 / 16 }}
                     >
-                      <video
+                      <AutoVideo
+                        fallback="/media/showcase-007/showcase-007.webp"
                         src="/media/showcase-007/showcase-007.mp4"
                         poster="/media/showcase-007/flyer.jpg"
                         autoPlay
@@ -543,7 +545,8 @@ function Index() {
                       />
                     </div>
                     <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
-                      <video
+                      <AutoVideo
+                        fallback="/media/showcase-007/showcase-007.webp"
                         src="/media/showcase-007/showcase-007.mp4"
                         autoPlay
                         muted

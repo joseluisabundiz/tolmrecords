@@ -1,3 +1,4 @@
+import { AutoVideo } from "@/components/AutoVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { RaEventLink } from "@/components/RaEventLink";
 import { useI18n } from "@/lib/i18n";
@@ -102,9 +103,10 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
       style={{ aspectRatio: ratio ?? 3 / 4 }}
     >
       {s.video ? (
-        <video
+        <AutoVideo
           ref={mediaRef as React.RefObject<HTMLVideoElement>}
           src={s.video}
+          fallback={s.n === "007" ? "/media/showcase-007/showcase-007.webp" : undefined}
           poster={s.img}
           autoPlay
           muted
