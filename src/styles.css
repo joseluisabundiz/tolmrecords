@@ -1,6 +1,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/museomoderno/500.css";
+@import "@fontsource/museomoderno/700.css";
+@import "@fontsource/museomoderno/800.css";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/500.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -60,9 +65,9 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-flame: var(--flame);
-  --font-display: "Archivo Black", "Helvetica Neue", sans-serif;
+  --font-display: "MuseoModerno", "Helvetica Neue", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -167,7 +172,7 @@
     color: var(--cream);
   }
 
-  .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+  .font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
   .font-mono { font-family: var(--font-mono); }
 
   /* Subtle paper grain */
