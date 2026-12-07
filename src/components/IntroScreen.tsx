@@ -56,7 +56,7 @@ export function IntroScreen() {
       }`}
     >
       {/* radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(46,220,120,0.18),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(153,255,51,0.18),transparent_60%)]" />
       {/* mascot */}
       <div className="relative flex flex-col items-center gap-8">
         <div
@@ -71,7 +71,7 @@ export function IntroScreen() {
             maskPosition: "center",
             WebkitMaskSize: "contain",
             maskSize: "contain",
-            filter: "drop-shadow(0 0 30px rgba(46,220,120,0.6))",
+            filter: "drop-shadow(0 0 30px rgba(153,255,51,0.6))",
           }}
         />
         <div className="flex flex-col items-center gap-2 opacity-0 animate-[fade-in_0.6s_ease-out_0.6s_forwards]">
