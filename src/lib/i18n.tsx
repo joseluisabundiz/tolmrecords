@@ -114,8 +114,8 @@ export const T: Dict = {
   "nl.privacy": { es: "Al suscribirte aceptas nuestra política de privacidad.", en: "By subscribing you accept our privacy policy." },
   // footer
   "ft.about": {
-    es: "Colectivo y sello de música electrónica. Guadalajara, Jalisco — México. Hecho a mano por la escena, para la escena.",
-    en: "Collective and electronic music label. Guadalajara, Jalisco — Mexico. Handmade by the scene, for the scene.",
+    es: "Colectivo, agencia y sello de música. Guadalajara, Jalisco — México. Nothing can be us.",
+    en: "Collective, agency and music label. Guadalajara, Jalisco — Mexico. Nothing can be us.",
   },
   "ft.label": { es: "Sello", en: "Label" },
   "ft.listen": { es: "Escucha", en: "Listen" },
