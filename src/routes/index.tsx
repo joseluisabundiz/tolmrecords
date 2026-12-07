@@ -1,10 +1,8 @@
-import { AutoVideo } from "@/components/AutoVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import vinylImg from "@/assets/live-dj.jpg.asset.json";
 import mascotAsset from "@/assets/tolm-mascot.png.asset.json";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { LogoMarquee } from "@/components/LogoMarquee";
-import { RaEventLink } from "@/components/RaEventLink";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import bgHero from "@/assets/bg-hero-new.jpg.asset.json";
 import manifesto1 from "@/assets/manifesto-1.jpg.asset.json";
@@ -36,15 +34,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SHOWS = [
-  {
-    date: "05 DIC",
-    city: "Tepatitlán de Morelos",
-    title: "Tölm Records Showcase 007",
-    venue: "Frester Room",
-    href: "/showcases",
-  },
-];
 
 const FEED_VIDEO_IDS = ["KyLLaKJYHWE", "Pk0Q-_NayB8", "Ujv2zOYfcI0", "CpaG0M-g-Oc"];
 
@@ -507,100 +496,6 @@ function Index() {
           </div>
         </section>
 
-        {/* AGENDA */}
-        <section id="agenda" className="border-b border-foreground/15">
-          <div className="mx-auto max-w-[1400px] px-6 py-24">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-foreground/60">
-                  {t("ag.eyebrow")}
-                </p>
-                <h2 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">
-                  {t("ag.title")}
-                </h2>
-              </div>
-            </div>
-
-            <ul className="flex flex-col gap-6">
-              {SHOWS.map((s) => (
-                <li
-                  key={s.date + s.venue}
-                  className="relative overflow-hidden border-2 border-accent bg-ink"
-                >
-                  <Link to="/showcases" hash="007" className="group flex flex-col sm:flex-row">
-                    <div
-                      className="relative w-full overflow-hidden sm:w-52 md:w-64"
-                      style={{ aspectRatio: 9 / 16 }}
-                    >
-                      <AutoVideo
-                        fallback="/media/showcase-007/showcase-007.webp"
-                        src="/media/showcase-007/showcase-007.mp4"
-                        poster="/media/showcase-007/flyer.jpg"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="relative flex flex-1 flex-col justify-center gap-3 overflow-hidden p-6 md:p-10">
-                      <AutoVideo
-                        fallback="/media/showcase-007/showcase-007.webp"
-                        src="/media/showcase-007/showcase-007.mp4"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
-                      />
-                      <div aria-hidden className="absolute inset-0 bg-ink/45" />
-                      <div className="relative">
-                        <p className="inline-block bg-accent px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-ink">
-                          {t("ag.soon")}
-                        </p>
-                        <h3 className="mt-4 font-display text-3xl leading-[0.95] tracking-tight text-cream md:text-5xl">
-                          {s.title}
-                        </h3>
-                        <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.2em] text-cream md:text-base">
-                          {s.date} · 21:00 — 02:00
-                        </p>
-                        <div className="mt-3 flex items-center gap-4">
-                          <span
-                            role="img"
-                            aria-label="Frester Room"
-                            className="h-16 bg-accent md:h-24"
-                            style={{
-                              aspectRatio: 276 / 447,
-                              WebkitMaskImage: "url(/logos/clubs/frester-room.png)",
-                              maskImage: "url(/logos/clubs/frester-room.png)",
-                              WebkitMaskRepeat: "no-repeat",
-                              maskRepeat: "no-repeat",
-                              WebkitMaskPosition: "center",
-                              maskPosition: "center",
-                              WebkitMaskSize: "contain",
-                              maskSize: "contain",
-                            }}
-                          />
-                          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent md:text-sm">
-                            {s.venue} · {s.city}
-                          </p>
-                        </div>
-                        <span className="mt-6 inline-flex w-fit items-center gap-3 border-2 border-accent bg-ink/60 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-accent backdrop-blur-sm transition group-hover:bg-accent group-hover:text-ink">
-                          {t("ag.info")} <span>→</span>
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                  <RaEventLink className="absolute bottom-4 right-4 md:bottom-8 md:right-8" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* CONTACTO / SOCIALS */}
         <section id="contacto" className="relative overflow-hidden bg-accent text-ink">
           <img
@@ -731,11 +626,6 @@ function Index() {
                 <li>
                   <Link to="/videos" className="hover:text-cream">
                     {t("nav.video")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/" hash="agenda" className="hover:text-cream">
-                    {t("nav.agenda")}
                   </Link>
                 </li>
                 <li>

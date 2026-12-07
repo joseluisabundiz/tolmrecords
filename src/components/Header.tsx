@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
   { kind: "route", to: "/videos", key: "nav.video" },
-  { kind: "hash", to: "agenda", key: "nav.agenda" },
   { kind: "hash", to: "nosotros", key: "nav.about" },
   { kind: "hash", to: "contacto", key: "nav.contact" },
 ] as const;
@@ -16,7 +15,7 @@ const NAV_LINKS = [
 const CONTACT_EMAIL = "info@tolmrecords.com";
 
 export function Header() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -38,45 +37,6 @@ export function Header() {
 
       {/* Next-event line + nav, pinned while scrolling. */}
       <div className="sticky top-0 z-50 overflow-x-clip">
-        <Link
-          to="/showcases"
-          hash="007"
-          aria-label={
-            lang === "en"
-              ? "Next event: Showcase 007 at Frester Room"
-              : "Próximo evento: Showcase 007 en Frester Room"
-          }
-          className="block overflow-hidden border-b-2 border-ink bg-accent py-2 text-ink transition hover:bg-cream"
-        >
-          <div className="flex w-max animate-[ticker_30s_linear_infinite] will-change-transform [backface-visibility:hidden] [transform:translateZ(0)] motion-reduce:animate-none">
-            {[0, 1].map((track) => (
-              <div key={track} aria-hidden={track === 1} className="flex shrink-0 items-center">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="flex shrink-0 items-center gap-3 px-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] md:px-10 md:text-xs"
-                  >
-                    <span>{lang === "en" ? "Next event" : "Próximo evento"}</span>
-                    <span aria-hidden>★</span>
-                    <span>Showcase 007</span>
-                    <span>{lang === "en" ? "at" : "en"}</span>
-                    <img
-                      src="/logos/clubs/frester-room-ink.png"
-                      alt=""
-                      width={26}
-                      height={42}
-                      decoding="async"
-                      className="h-5 w-auto md:h-6"
-                    />
-                    <span>Frester Room</span>
-                    <span aria-hidden>★</span>
-                    <span>05 {lang === "en" ? "DEC" : "DIC"}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </Link>
         {/* Nav — three logos aligned */}
         <header className="border-b border-accent/30 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">

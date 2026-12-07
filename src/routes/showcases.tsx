@@ -433,7 +433,7 @@ const SHOWCASES: Showcase[] = [
   },
   {
     n: "007",
-    label: { es: "Próximamente", en: "Coming soon" },
+    label: { es: "Showcase", en: "Showcase" },
     title: "Tölm Records Showcase 007",
     venue: "Frester Room",
     city: "Tepatitlán de Morelos",
@@ -661,13 +661,6 @@ function ShowcasesPage() {
             >
               {t("nav.contact")}
             </a>
-            <Link
-              to="/"
-              hash="agenda"
-              className="rounded-full border-2 border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-ink transition hover:bg-ink hover:text-accent"
-            >
-              {t("art.agendaCta")}
-            </Link>
           </div>
         </div>
       </section>

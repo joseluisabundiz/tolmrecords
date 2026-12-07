@@ -107,13 +107,6 @@ function ArtistPage() {
               >
                 {t("art.contactCta")}
               </a>
-              <Link
-                to="/"
-                hash="agenda"
-                className="rounded-full border-2 border-foreground/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground/80 transition hover:border-accent hover:text-accent"
-              >
-                {t("art.agendaCta")}
-              </Link>
             </div>
           </div>
         </div>
