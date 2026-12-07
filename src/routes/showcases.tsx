@@ -443,8 +443,8 @@ const SHOWCASES: Showcase[] = [
     ratio: 9 / 16,
     lineup: ["BRI5A", "Tropikos (Hybrid Set Debut)", "Oskr"],
     description: {
-      es: "Volvemos a la acción este 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los Altos de Jalisco. Una noche donde los protagonistas son los sonidos con identidad y a la vanguardia. 21:00 — 02:00. Nos vemos en el dancefloor.",
-      en: "We're back in action this December 5th with our Showcase 007. A carefully curated selection of talent for a special night in Los Altos de Jalisco. A night where the stars are sounds with identity, at the cutting edge. 9 PM — 2 AM. See you on the dancefloor.",
+      es: "Volvimos a la acción el 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los Altos de Jalisco. Una noche donde los protagonistas fueron los sonidos con identidad y a la vanguardia. 21:00 — 02:00. Gracias por vivir el dancefloor con nosotros.",
+      en: "We were back in action on December 5th with our Showcase 007. A carefully curated selection of talent for a special night in Los Altos de Jalisco. A night where the stars were sounds with identity, at the cutting edge. 9 PM — 2 AM. Thanks for sharing the dancefloor with us.",
     },
   },
 ];

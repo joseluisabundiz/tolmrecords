@@ -54,7 +54,7 @@ export function TolmCursor() {
       <span
         className="cursor-shape relative h-16 w-16"
         style={{
-          backgroundColor: "#B6FF3D",
+          backgroundColor: "#99FF33",
           WebkitMaskImage: `url(${introMascot.url})`,
           maskImage: `url(${introMascot.url})`,
           WebkitMaskRepeat: "no-repeat",

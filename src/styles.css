@@ -70,7 +70,7 @@
 
   --ink: oklch(0.16 0.01 150);
   --cream: oklch(0.97 0.01 130);
-  --flame: oklch(0.88 0.27 138);
+  --flame: #99FF33;
 
   --background: var(--ink);
   --foreground: var(--cream);
