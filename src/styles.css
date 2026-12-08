@@ -234,3 +234,6 @@
 }
 .animate-eq { animation: eq 900ms ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-eq { animation: none; } }
+
+@keyframes spin-disc { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [style*="spin-disc"] { animation: none !important; } }

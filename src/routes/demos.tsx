@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
+import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/demos")({
@@ -313,19 +314,31 @@ function DemosPage() {
                     drag ? "border-ink bg-accent text-ink" : errors.files ? "border-red-600 bg-ink text-accent" : "border-ink bg-ink text-accent"
                   }`}
                 >
-                  <div aria-hidden className="mx-auto flex h-12 items-end justify-center gap-[3px]">
-                    {Array.from({ length: 32 }).map((_, i) => (
-                      <span
-                        key={i}
-                        className={`w-1.5 origin-bottom ${drag ? "bg-ink animate-eq" : "bg-accent group-hover:animate-eq"}`}
+                  <div
+                    aria-hidden
+                    className="relative mx-auto h-36 w-36 rounded-full border-4 border-accent md:h-44 md:w-44"
+                    style={{
+                      animation: `spin-disc ${drag ? 1.2 : 7}s linear infinite`,
+                      background:
+                        "conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,0.10) 12%, transparent 18% 58%, rgba(255,255,255,0.10) 62%, transparent 68%), repeating-radial-gradient(circle, #0b0e0a 0 3px, #1d241a 3px 4px)",
+                    }}
+                  >
+                    <div className="absolute inset-[30%] flex items-center justify-center rounded-full bg-accent">
+                      <div
+                        className="h-[62%] w-[62%] bg-ink"
                         style={{
-                          height: "100%",
-                          transform: `scaleY(${0.18 + ((i * 37) % 10) / 14})`,
-                          animationDelay: `${(i * 83) % 700}ms`,
-                          animationDuration: `${700 + ((i * 53) % 500)}ms`,
+                          WebkitMaskImage: `url(${introMascot.url})`,
+                          maskImage: `url(${introMascot.url})`,
+                          WebkitMaskRepeat: "no-repeat",
+                          maskRepeat: "no-repeat",
+                          WebkitMaskPosition: "center",
+                          maskPosition: "center",
+                          WebkitMaskSize: "contain",
+                          maskSize: "contain",
                         }}
                       />
-                    ))}
+                    </div>
+                    <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" />
                   </div>
                   <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-5xl">{c.drop}</p>
                   <p className={`mt-3 text-base ${drag ? "text-ink/70" : "text-cream/70"}`}>{c.dropSub}</p>
