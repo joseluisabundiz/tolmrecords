@@ -1,0 +1,1 @@
+- Demo submissions: audio files go to the private `demos` storage bucket under `envios/`; metadata in `demo_submissions` (insert-only RLS). Why: submissions must stay private to the owner.

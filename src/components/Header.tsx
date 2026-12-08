@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
   { kind: "route", to: "/videos", key: "nav.video" },
+  { kind: "route", to: "/demos", key: "nav.demos" },
   { kind: "hash", to: "nosotros", key: "nav.about" },
   { kind: "hash", to: "contacto", key: "nav.contact" },
 ] as const;

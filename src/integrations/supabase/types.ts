@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      demo_submissions: {
+        Row: {
+          acerca: string | null
+          archivos: string[]
+          artista: string
+          contiene_samples: boolean
+          created_at: string
+          email: string
+          exclusivo: boolean
+          id: string
+          instagram: string | null
+          samples_liberados: boolean | null
+          tipo: string
+          voces_ia: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          acerca?: string | null
+          archivos?: string[]
+          artista: string
+          contiene_samples: boolean
+          created_at?: string
+          email: string
+          exclusivo: boolean
+          id?: string
+          instagram?: string | null
+          samples_liberados?: boolean | null
+          tipo: string
+          voces_ia: boolean
+        }
+        Update: {
+          acerca?: string | null
+          archivos?: string[]
+          artista?: string
+          contiene_samples?: boolean
+          created_at?: string
+          email?: string
+          exclusivo?: boolean
+          id?: string
+          instagram?: string | null
+          samples_liberados?: boolean | null
+          tipo?: string
+          voces_ia?: boolean
+        }
+        Relationships: []
+      }
       preregistros_aniversario: {
         Row: {
           consentimiento: boolean

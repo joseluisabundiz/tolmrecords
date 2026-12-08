@@ -12,6 +12,7 @@ export const T: Dict = {
   "top.live": { es: "● En vivo", en: "● Live" },
   // nav
   "nav.home": { es: "Inicio", en: "Home" },
+  "nav.demos": { es: "Demos", en: "Demos" },
   "nav.artists": { es: "Artistas", en: "Artists" },
   "nav.showcases": { es: "Showcases", en: "Showcases" },
   "nav.agenda": { es: "Agenda", en: "Agenda" },
