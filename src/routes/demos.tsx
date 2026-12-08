@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
-import introMascot from "@/assets/intro-mascot.png.asset.json";
 import { DemosWord } from "@/components/DemosWord";
 import { useI18n } from "@/lib/i18n";
 
@@ -408,20 +407,10 @@ function DemosPage() {
                         "conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,0.10) 12%, transparent 18% 58%, rgba(255,255,255,0.10) 62%, transparent 68%), repeating-radial-gradient(circle, #0b0e0a 0 3px, #1d241a 3px 4px)",
                     }}
                   >
-                    <div className="absolute inset-[30%] flex items-center justify-center rounded-full bg-accent">
-                      <div
-                        className="h-[62%] w-[62%] bg-ink"
-                        style={{
-                          WebkitMaskImage: `url(${introMascot.url})`,
-                          maskImage: `url(${introMascot.url})`,
-                          WebkitMaskRepeat: "no-repeat",
-                          maskRepeat: "no-repeat",
-                          WebkitMaskPosition: "center",
-                          maskPosition: "center",
-                          WebkitMaskSize: "contain",
-                          maskSize: "contain",
-                        }}
-                      />
+                    <div className="absolute inset-[27%] flex items-center justify-center rounded-full bg-accent ring-2 ring-inset ring-ink/20">
+                      <span className="mb-[42%] font-display text-[12px] font-extrabold leading-none tracking-[0.06em] text-ink md:text-[15px]">
+                        TÖLM
+                      </span>
                     </div>
                     <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" />
                   </div>
