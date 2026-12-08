@@ -10,10 +10,41 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
+      preregistros_aniversario: {
+        Row: {
+          consentimiento: boolean
+          created_at: string
+          email: string
+          id: string
+          nombre: string
+          telefono: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consentimiento?: boolean
+          created_at?: string
+          email: string
+          id?: string
+          nombre: string
+          telefono?: string | null
+          updated_at?: string
+        }
+        Update: {
+          consentimiento?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          nombre?: string
+          telefono?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       registros_tolm: {
         Row: {
           acepta_privacidad: boolean
@@ -30,6 +61,7 @@ export type Database = {
           telefono: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acepta_privacidad?: boolean
           apellido: string
@@ -58,36 +90,6 @@ export type Database = {
           origen?: string
           pais?: string
           telefono?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      preregistros_aniversario: {
-        Row: {
-          consentimiento: boolean
-          created_at: string
-          email: string
-          id: string
-          nombre: string
-          telefono: string | null
-          updated_at: string
-        }
-        Insert: {
-          consentimiento?: boolean
-          created_at?: string
-          email: string
-          id?: string
-          nombre: string
-          telefono?: string | null
-          updated_at?: string
-        }
-        Update: {
-          consentimiento?: boolean
-          created_at?: string
-          email?: string
-          id?: string
-          nombre?: string
-          telefono?: string | null
           updated_at?: string
         }
         Relationships: []
