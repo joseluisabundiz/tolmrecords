@@ -15,6 +15,19 @@ import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
 import { TolmSignupForm } from "@/components/TolmSignupForm";
 
+/** Turns the word "demos" in a string into a link to /demos. */
+function withDemosLink(text: string, className: string) {
+  return text.split(/(demos)/i).map((part, i) =>
+    /^demos$/i.test(part) ? (
+      <Link key={i} to="/demos" className={className}>
+        {part}
+      </Link>
+    ) : (
+      part
+    ),
+  );
+}
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -510,9 +523,11 @@ function Index() {
                 — {t("nav.contact")}
               </p>
               <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight text-ink md:text-7xl">
-                {t("contact.title")}
+                {withDemosLink(t("contact.title"), "underline decoration-[6px] underline-offset-[10px] hover:no-underline")}
               </h2>
-              <p className="mt-6 max-w-md text-ink">{t("contact.desc")}</p>
+              <p className="mt-6 max-w-md text-ink">
+                {withDemosLink(t("contact.desc"), "font-bold underline underline-offset-4 hover:no-underline")}
+              </p>
               <a
                 href={`mailto:${LABEL_SOCIALS.email}`}
                 className="mt-6 inline-block border-b-2 border-ink pb-1 font-mono text-sm text-ink hover:opacity-70"

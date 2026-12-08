@@ -237,3 +237,24 @@
 
 @keyframes spin-disc { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { [style*="spin-disc"] { animation: none !important; } }
+
+/* /demos title effects */
+@keyframes demos-mr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@property --demos-p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes demos-fill { 0% { --demos-p: 0%; } 70%, 100% { --demos-p: 100%; } }
+.demos-fill span {
+  color: transparent;
+  -webkit-text-stroke: 4px var(--dw, var(--accent));
+  background: linear-gradient(to top, var(--dw, var(--accent)) var(--demos-p), transparent var(--demos-p));
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: demos-fill 2.4s ease-in-out infinite;
+}
+@keyframes demos-outline {
+  0%, 49% { color: var(--dw, var(--accent)); -webkit-text-stroke: 0 var(--dw, var(--accent)); }
+  50%, 99% { color: transparent; -webkit-text-stroke: 5px var(--dw, var(--accent)); }
+}
+.demos-outline { animation: demos-outline 0.968s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .demos-fill span, .demos-outline { animation: none; }
+}

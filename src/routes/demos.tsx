@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import introMascot from "@/assets/intro-mascot.png.asset.json";
+import { DemosWord } from "@/components/DemosWord";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/demos")({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/demos")({
       { title: "Demos — Tölm Records" },
       { name: "description", content: "Envía tu música House y Tech House a Tölm Records. Sube tus demos en WAV o MP3 320." },
       { property: "og:title", content: "Demos — Tölm Records" },
-      { property: "og:description", content: "Mándanos tu música: demos de House y Tech House para Tölm Records." },
+      { property: "og:description", content: "Envía tus demos de House y Tech House a Tölm Records." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,81 +22,97 @@ export const Route = createFileRoute("/demos")({
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const MAX_FILES = 10;
-const MAX_BYTES = 50 * 1024 * 1024;
+const MAX_BYTES = 100 * 1024 * 1024;
 const OK_EXT = /\.(wav|mp3)$/i;
 
 type YesNo = "" | "si" | "no";
 
 const COPY = {
   es: {
-    eyebrow: "— Demos",
-    t1: "Mándanos",
-    t2: "tu música",
+    eyebrow: "Demos / Tölm Records",
+    big: "DEMOS",
+    ticker: "Demos abiertos",
+    title: "Envío de Demos",
+    stepsTitle: "Cómo funciona",
+    steps: [
+      ["Envía", "Sube hasta 10 tracks en WAV o MP3 320."],
+      ["Lo escuchamos", "Nos sentamos a escucharlo con calma."],
+      ["Te escribimos", "Si encaja con lo que hacemos, nos ponemos en contacto."],
+    ],
+    rules: ["WAV / MP3 320", "100 MB por archivo", "Máx. 10 archivos", "Título + artista en el nombre"],
+    sec: ["Tú", "Tu música", "Archivos", "Tu historia"],
     intro:
       "Si haces house o tech house y quieres que lo escuchemos, este es el lugar. Súbelo, cuéntanos quién eres y nos ponemos los audífonos. Si encaja con lo que estamos construyendo, te escribimos.",
-    artist: "¿Tu nombre artístico?",
-    email: "¿A qué correo te escribimos?",
-    instagram: "¿Cuál es tu Instagram?",
-    type: "¿Es demo o promo?",
-    samples: "¿Lleva samples?",
-    cleared: "¿Ya están liberados?",
-    ai: "¿Lleva voces generadas con IA?",
-    exclusive: "¿Es exclusivo para Tölm Records?",
+    artist: "Nombre de artista",
+    email: "Correo electrónico",
+    type: "¿Es Demo o Promo?",
+    samples: "¿Tus demos contienen samples?",
+    cleared: "¿Los samples están liberados?",
+    ai: "¿Contiene voces generadas con IA?",
+    exclusive: "¿Los demos son exclusivos para Tölm Records?",
+    select: "Selecciona",
     yes: "Sí",
     no: "No",
-    upload: "Tu música",
-    note: "WAV o MP3 320 · hasta 10 archivos · 50 MB cada uno · con título del track y nombre de artista en el nombre del archivo",
-    drop: "Suelta tus tracks aquí :)",
-    dropSub: "o toca para elegirlos",
+    instagram: "Instagram",
+    upload: "Sube tus demos (solo WAV / MP3 320) — deben llevar título del track y nombre de artista",
+    drop: "Suelta tus demos aquí",
+    dropSub: "Arrastra y suelta tus archivos",
+    choose: "Elegir archivo",
     remove: "Quitar",
-    about: "Cuéntanos de ti",
-    aboutHint: "Quién eres, de dónde vienes, links a tu música…",
-    submit: "Enviar mi demo",
+    about: "Sobre el artista — información adicional",
+    submit: "Enviar demo",
     sending: "Subiendo…",
     required: "Falta este dato",
     badEmail: "Escribe un correo válido",
     noFiles: "Sube al menos un archivo",
-    badFile: "Solo WAV o MP3, máximo 50 MB por archivo",
+    badFile: "Solo WAV o MP3, máximo 100 MB por archivo",
     tooMany: `Máximo ${MAX_FILES} archivos`,
     error: "Algo salió mal al enviar. Intenta de nuevo.",
-    doneTitle: "¡Recibido!",
     success: "Gracias por mandarnos tu música. Si encaja, te escribimos.",
     another: "Enviar otro demo",
     privacyPre: "Al enviar aceptas nuestro",
     privacy: "Aviso de Privacidad",
   },
   en: {
-    eyebrow: "— Demos",
-    t1: "Send us",
-    t2: "your music",
+    eyebrow: "Demos / Tölm Records",
+    big: "DEMOS",
+    ticker: "Demos open",
+    title: "Demo Submissions",
+    stepsTitle: "How it works",
+    steps: [
+      ["Send", "Upload up to 10 tracks as WAV or 320 MP3."],
+      ["We listen", "We sit down and listen to it properly."],
+      ["We write back", "If it fits what we do, we'll get in touch."],
+    ],
+    rules: ["WAV / 320 MP3", "100 MB per file", "Max. 10 files", "Track title + artist in the name"],
+    sec: ["You", "The music", "Files", "Your story"],
     intro:
       "If you make house or tech house and want us to hear it, this is the place. Upload it, tell us who you are and we'll put the headphones on. If it fits what we're building, we'll write you back.",
-    artist: "Your artist name?",
-    email: "Where can we write you?",
-    instagram: "What's your Instagram?",
-    type: "Is it a demo or a promo?",
-    samples: "Does it have samples?",
-    cleared: "Are they cleared?",
-    ai: "Does it have AI-generated vocals?",
-    exclusive: "Is it exclusive to Tölm Records?",
+    artist: "Artist name",
+    email: "Email address",
+    type: "Is this a Demo or a Promo?",
+    samples: "Do these demos contain samples?",
+    cleared: "Are the samples cleared?",
+    ai: "Does this contain AI vocals?",
+    exclusive: "Are these demos exclusive to Tölm Records?",
+    select: "Please select",
     yes: "Yes",
     no: "No",
-    upload: "Your music",
-    note: "WAV or 320 MP3 · up to 10 files · 50 MB each · track title and artist name in the file name",
-    drop: "Drop your tracks here :)",
-    dropSub: "or tap to choose them",
+    instagram: "Instagram",
+    upload: "Upload demos (WAV / 320 MP3 only) — must include track title & artist name",
+    drop: "Drop demos here",
+    dropSub: "Drag and drop files here",
+    choose: "Choose a file",
     remove: "Remove",
-    about: "Tell us about you",
-    aboutHint: "Who you are, where you're from, links to your music…",
-    submit: "Send my demo",
+    about: "About the artist — any additional information",
+    submit: "Submit demo",
     sending: "Uploading…",
     required: "This field is required",
     badEmail: "Enter a valid email",
     noFiles: "Upload at least one file",
-    badFile: "WAV or MP3 only, 50 MB max per file",
+    badFile: "WAV or MP3 only, 100 MB max per file",
     tooMany: `${MAX_FILES} files max`,
     error: "Something went wrong. Please try again.",
-    doneTitle: "Received!",
     success: "Thanks for sending us your music. If it fits, we'll write you back.",
     another: "Send another demo",
     privacyPre: "By submitting you accept our",
@@ -202,22 +219,28 @@ function DemosPage() {
     setErrors({}); setStatus("idle");
   };
 
-  const q = "block font-display text-2xl leading-tight tracking-tight md:text-3xl";
+  const label = "block font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60";
   const line = (bad?: string) =>
-    `mt-2 w-full border-0 border-b-[3px] bg-transparent px-0 py-2 text-xl text-ink outline-none transition placeholder:text-ink/30 focus:border-ink md:text-2xl ${
-      bad ? "border-red-600" : "border-ink/25"
+    `w-full border-0 border-b-2 bg-transparent px-0 py-3 text-lg text-foreground outline-none transition placeholder:text-foreground/25 focus:border-accent ${
+      bad ? "border-red-500" : "border-foreground/25"
     }`;
   const err = (f: Field) =>
     errors[f] ? (
-      <span role="alert" className="mt-2 block font-mono text-xs font-bold uppercase tracking-[0.1em] text-red-600">
+      <span role="alert" className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-red-500">
         {errors[f]}
       </span>
     ) : null;
 
-  const pills = (f: Field, text: string, value: string, set: (v: string) => void, options: [string, string][]) => (
+  const segmented = (
+    f: Field,
+    text: string,
+    value: string,
+    set: (v: string) => void,
+    options: [string, string][],
+  ) => (
     <div role="radiogroup" aria-label={text}>
-      <span className={q}>{text}</span>
-      <div className="mt-3 flex flex-wrap gap-3">
+      <span className={label}>{text} *</span>
+      <div className="mt-2 flex gap-2">
         {options.map(([v, l]) => (
           <button
             key={v}
@@ -228,12 +251,12 @@ function DemosPage() {
               set(v);
               setErrors((p) => ({ ...p, [f]: undefined }));
             }}
-            className={`rounded-full border-2 px-7 py-2.5 font-display text-lg leading-none transition ${
+            className={`flex-1 border-2 px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] transition ${
               value === v
-                ? "border-ink bg-ink text-accent"
+                ? "border-accent bg-accent text-ink"
                 : errors[f]
-                  ? "border-red-600 text-ink hover:bg-ink/10"
-                  : "border-ink text-ink hover:bg-ink hover:text-accent"
+                  ? "border-red-500 text-foreground/70 hover:border-accent"
+                  : "border-foreground/25 text-foreground/70 hover:border-accent hover:text-accent"
             }`}
           >
             {l}
@@ -245,78 +268,140 @@ function DemosPage() {
   );
 
   const yesNo = (f: Field, text: string, value: YesNo, set: (v: YesNo) => void) =>
-    pills(f, text, value, (v) => set(v as YesNo), [["si", c.yes], ["no", c.no]]);
+    segmented(f, text, value, (v) => set(v as YesNo), [
+      ["si", c.yes],
+      ["no", c.no],
+    ]);
+
+  const heading = (n: number) => (
+    <div className="flex items-baseline gap-4 border-b border-foreground/15 pb-3">
+      <span className="font-display text-4xl leading-none text-accent md:text-5xl">0{n + 1}</span>
+      <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em]">{c.sec[n]}</h2>
+    </div>
+  );
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <section className="border-b border-foreground/15">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">{c.eyebrow}</p>
-          <h1 className="mt-3 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">
-            {c.t1} <span className="text-accent">{c.t2}</span>
+      {/* HERO — flat green block, giant type */}
+      <section className="relative overflow-hidden bg-accent text-ink">
+        <div className="mx-auto max-w-[1400px] px-6 pb-6 pt-10 md:pt-14">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.28em]">{c.eyebrow}</p>
+          <h1 className="mt-2">
+            <span className="sr-only">{c.title}</span>
+            <DemosWord tone="ink" />
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-foreground/75 md:text-lg">{c.intro}</p>
+        </div>
+        <div aria-hidden className="overflow-hidden border-y-2 border-ink bg-ink py-2 text-accent">
+          <div className="flex w-max animate-[ticker_28s_linear_infinite] motion-reduce:animate-none">
+            {[0, 1].map((t) => (
+              <div key={t} className="flex shrink-0 items-center">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i} className="flex shrink-0 items-center gap-6 px-6 font-mono text-[11px] font-bold uppercase tracking-[0.24em]">
+                    {c.ticker} <span>★</span> House <span>★</span> Tech House <span>★</span> WAV / MP3 320 <span>★</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-cream text-ink">
-        <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
+      <section className="mx-auto grid max-w-[1400px] gap-14 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-20">
+        {/* LEFT — how it works */}
+        <aside className="lg:col-span-5">
+          <div className="lg:sticky lg:top-40">
+            <p className="max-w-md text-base leading-relaxed text-foreground/80 md:text-lg">{c.intro}</p>
+
+            <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/50">{c.stepsTitle}</p>
+            <ol className="mt-4 divide-y divide-foreground/15 border-y border-foreground/15">
+              {c.steps.map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[3.5rem_1fr] items-start gap-4 py-5">
+                  <span className="font-display text-5xl leading-[0.8] text-accent">{i + 1}</span>
+                  <div>
+                    <p className="font-display text-2xl leading-none">{t}</p>
+                    <p className="mt-2 text-sm text-foreground/65">{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {c.rules.map((r) => (
+                <li key={r} className="border border-accent/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* RIGHT — form */}
+        <div className="lg:col-span-7">
           {status === "success" ? (
-            <div className="bg-ink px-8 py-16 text-accent md:px-14 md:py-20">
-              <p className="font-display text-6xl leading-[0.9] tracking-tight md:text-8xl">{c.doneTitle}</p>
-              <p className="mt-6 max-w-md text-lg text-cream/85">{c.success}</p>
+            <div className="bg-accent px-8 py-14 text-ink md:px-12 md:py-20">
+              <p className="font-display text-[clamp(3.5rem,10vw,7rem)] leading-[0.85] tracking-[-0.03em]">
+                {lang === "en" ? "RECEIVED" : "RECIBIDO"}
+              </p>
+              <p className="mt-6 max-w-md font-mono text-sm font-bold uppercase tracking-[0.1em]">{c.success}</p>
               <button
                 type="button"
                 onClick={reset}
-                className="mt-10 rounded-full border-2 border-accent px-7 py-3 font-display text-lg leading-none transition hover:bg-accent hover:text-ink"
+                className="mt-10 border-2 border-ink px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.22em] transition hover:bg-ink hover:text-accent"
               >
                 {c.another}
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate className="space-y-12">
-              <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
-                <label className="block">
-                  <span className={q}>{c.artist}</span>
-                  <input value={artista} maxLength={120} onChange={(e) => setArtista(e.target.value)} className={line(errors.artista)} />
-                  {err("artista")}
-                </label>
-                <label className="block">
-                  <span className={q}>{c.email}</span>
-                  <input type="email" autoComplete="email" placeholder="tu@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} className={line(errors.email)} />
-                  {err("email")}
-                </label>
-                <label className="block md:col-span-2">
-                  <span className={q}>{c.instagram}</span>
-                  <div className="flex items-baseline">
-                    <span className="mt-2 border-b-[3px] border-ink/25 py-2 pr-1 font-display text-2xl">@</span>
-                    <input value={instagram} maxLength={60} onChange={(e) => setInstagram(e.target.value)} className={line()} />
-                  </div>
-                </label>
+            <form onSubmit={onSubmit} noValidate className="space-y-14">
+              <div className="space-y-7">
+                {heading(0)}
+                <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  <label className="block">
+                    <span className={label}>{c.artist} *</span>
+                    <input value={artista} maxLength={120} onChange={(e) => setArtista(e.target.value)} className={line(errors.artista)} />
+                    {err("artista")}
+                  </label>
+                  <label className="block">
+                    <span className={label}>{c.email} *</span>
+                    <input type="email" autoComplete="email" placeholder="ejemplo@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} className={line(errors.email)} />
+                    {err("email")}
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className={label}>{c.instagram}</span>
+                    <div className="flex items-center">
+                      <span className="border-b-2 border-foreground/25 py-3 pr-2 font-display text-lg text-accent">@</span>
+                      <input value={instagram} maxLength={60} onChange={(e) => setInstagram(e.target.value)} className={line()} />
+                    </div>
+                  </label>
+                </div>
               </div>
 
-              <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
-                {pills("tipo", c.type, tipo, setTipo, [["demo", "Demo"], ["promo", "Promo"]])}
-                {yesNo("exclusivo", c.exclusive, exclusivo, setExclusivo)}
-                {yesNo("samples", c.samples, samples, setSamples)}
-                {samples === "si" ? yesNo("cleared", c.cleared, cleared, setCleared) : <div className="hidden md:block" />}
-                {yesNo("ai", c.ai, ai, setAi)}
+              <div className="space-y-7">
+                {heading(1)}
+                <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  {segmented("tipo", c.type, tipo, setTipo, [["demo", "Demo"], ["promo", "Promo"]])}
+                  {yesNo("exclusivo", c.exclusive, exclusivo, setExclusivo)}
+                  {yesNo("samples", c.samples, samples, setSamples)}
+                  {samples === "si" ? yesNo("cleared", c.cleared, cleared, setCleared) : <div className="hidden sm:block" />}
+                  {yesNo("ai", c.ai, ai, setAi)}
+                </div>
               </div>
 
-              <div>
-                <span className={q}>{c.upload}</span>
+              <div className="space-y-5">
+                {heading(2)}
+                <span className={label}>{c.upload} *</span>
                 <div
                   onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
                   onDragLeave={() => setDrag(false)}
                   onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
                   onClick={() => inputRef.current?.click()}
-                  className={`group mt-3 cursor-pointer border-4 px-6 py-12 text-center transition ${
-                    drag ? "border-ink bg-accent text-ink" : errors.files ? "border-red-600 bg-ink text-accent" : "border-ink bg-ink text-accent"
+                  className={`group relative cursor-pointer overflow-hidden border-2 border-dashed px-6 py-12 text-center transition ${
+                    drag ? "border-accent bg-accent text-ink" : errors.files ? "border-red-500" : "border-foreground/30 hover:border-accent"
                   }`}
                 >
                   <div
                     aria-hidden
-                    className="relative mx-auto h-36 w-36 rounded-full border-4 border-accent md:h-44 md:w-44"
+                    className="relative mx-auto h-32 w-32 rounded-full border-4 border-accent md:h-36 md:w-36"
                     style={{
                       animation: `spin-disc ${drag ? 1.2 : 7}s linear infinite`,
                       background:
@@ -340,8 +425,11 @@ function DemosPage() {
                     </div>
                     <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" />
                   </div>
-                  <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-5xl">{c.drop}</p>
-                  <p className={`mt-3 text-base ${drag ? "text-ink/70" : "text-cream/70"}`}>{c.dropSub}</p>
+                  <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-4xl">{c.drop}</p>
+                  <p className={`mt-2 text-sm ${drag ? "text-ink/70" : "text-foreground/60"}`}>{c.dropSub}</p>
+                  <span className="mt-6 inline-block border-2 border-current px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em]">
+                    {c.choose}
+                  </span>
                   <input
                     ref={inputRef}
                     type="file"
@@ -352,19 +440,21 @@ function DemosPage() {
                     onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
                   />
                 </div>
-                <p className="mt-3 text-sm text-ink/60">{c.note}</p>
                 {err("files")}
                 {files.length > 0 && (
-                  <ul className="mt-4 space-y-2">
+                  <ul className="space-y-2">
                     {files.map((f, i) => (
-                      <li key={`${f.name}-${i}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b-2 border-ink/15 py-2.5">
-                        <span className="min-w-0 truncate font-display text-lg">
-                          {f.name} <span className="font-sans text-sm text-ink/50">· {(f.size / 1024 / 1024).toFixed(1)} MB</span>
+                      <li key={`${f.name}-${i}`} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-foreground/15 py-2.5">
+                        <span className="bg-accent px-2 py-1 font-mono text-[10px] font-bold uppercase text-ink">
+                          {f.name.split(".").pop()}
+                        </span>
+                        <span className="min-w-0 truncate font-mono text-xs">
+                          {f.name} <span className="text-foreground/50">· {(f.size / 1024 / 1024).toFixed(1)} MB</span>
                         </span>
                         <button
                           type="button"
                           onClick={() => setFiles((p) => p.filter((_, j) => j !== i))}
-                          className="shrink-0 rounded-full border-2 border-ink px-4 py-1 font-display text-sm leading-none transition hover:bg-ink hover:text-accent"
+                          className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-accent hover:underline"
                           disabled={status === "loading"}
                         >
                           {c.remove}
@@ -375,32 +465,29 @@ function DemosPage() {
                 )}
               </div>
 
-              <label className="block">
-                <span className={q}>{c.about}</span>
-                <textarea
-                  rows={4}
-                  maxLength={3000}
-                  value={acerca}
-                  placeholder={c.aboutHint}
-                  onChange={(e) => setAcerca(e.target.value)}
-                  className={`${line()} resize-y`}
-                />
-              </label>
+              <div className="space-y-5">
+                {heading(3)}
+                <label className="block">
+                  <span className={label}>{c.about}</span>
+                  <textarea rows={5} maxLength={3000} value={acerca} onChange={(e) => setAcerca(e.target.value)} className={`${line()} resize-y border-2 px-4`} />
+                </label>
+              </div>
 
               <div>
                 {status === "error" && (
-                  <p role="alert" className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-red-600">{c.error}</p>
+                  <p role="alert" className="mb-4 font-mono text-xs uppercase tracking-[0.1em] text-red-500">{c.error}</p>
                 )}
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center gap-4 rounded-full border-2 border-ink bg-ink px-10 py-5 font-display text-2xl leading-none text-accent transition hover:bg-transparent hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 md:text-3xl"
+                  className="flex w-full items-center justify-between gap-3 bg-accent px-8 py-6 font-display text-3xl leading-none tracking-tight text-ink shadow-[8px_8px_0_0_var(--cream)] transition hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0_0_var(--cream)] disabled:cursor-not-allowed disabled:opacity-60 md:text-4xl"
                 >
-                  {status === "loading" ? `${c.sending} ${progress}%` : c.submit} <span aria-hidden>→</span>
+                  <span>{status === "loading" ? `${c.sending} ${progress}%` : c.submit}</span>
+                  <span aria-hidden>→</span>
                 </button>
-                <p className="mt-5 text-sm text-ink/60">
+                <p className="mt-5 text-xs text-foreground/60">
                   {c.privacyPre}{" "}
-                  <Link to="/aviso-privacidad" className="font-bold text-ink underline underline-offset-2 hover:no-underline">{c.privacy}</Link>.
+                  <Link to="/aviso-privacidad" className="text-accent underline underline-offset-2 hover:no-underline">{c.privacy}</Link>.
                 </p>
               </div>
             </form>
