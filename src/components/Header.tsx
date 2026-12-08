@@ -40,8 +40,8 @@ export function Header() {
       <div className="sticky top-0 z-50 overflow-x-clip">
         {/* Nav — three logos aligned */}
         <header className="border-b border-accent/30 bg-background/90 backdrop-blur">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5">
-            <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3">
+          <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+            <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3 lg:justify-self-start">
               <AnimatedLogo height={92} heightMd={130} ratio={2.8} />
             </Link>
             <nav className="hidden gap-8 lg:flex">
@@ -68,7 +68,7 @@ export function Header() {
             </nav>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block"
+              className="hidden rounded-full border-2 border-accent bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink transition hover:bg-transparent hover:text-accent lg:inline-block lg:justify-self-end"
             >
               {t("nav.write")}
             </a>

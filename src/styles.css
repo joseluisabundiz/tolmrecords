@@ -227,3 +227,10 @@
     width: calc(var(--logo-h-md) * var(--logo-ratio));
   }
 }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+}
+.animate-eq { animation: eq 900ms ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-eq { animation: none; } }

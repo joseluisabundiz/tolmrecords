@@ -27,8 +27,18 @@ type YesNo = "" | "si" | "no";
 
 const COPY = {
   es: {
-    eyebrow: "— A&R Tölm Records",
+    eyebrow: "A&R / Tölm Records",
+    big: "DEMOS",
+    ticker: "Demos abiertos",
     title: "Envío de Demos",
+    stepsTitle: "Cómo funciona",
+    steps: [
+      ["Envía", "Sube hasta 10 tracks en WAV o MP3 320."],
+      ["Escuchamos", "Nuestro A&R los escucha con calma. Hasta 4 semanas."],
+      ["Respuesta", "Si te elegimos, te escribimos. Sin respuesta, esta vez no fue."],
+    ],
+    rules: ["WAV / MP3 320", "50 MB por archivo", "Máx. 10 archivos", "Título + artista en el nombre"],
+    sec: ["Tú", "Tu música", "Archivos", "Tu historia"],
     intro:
       "Una vez enviado tu track, danos hasta 4 semanas para que nuestro equipo de A&R lo escuche. Si no tienes respuesta en ese tiempo, esta vez no fue seleccionado. Gracias por mandarnos tu música; sigue enviando tracks nuevos.",
     artist: "Nombre de artista",
@@ -62,8 +72,18 @@ const COPY = {
     privacy: "Aviso de Privacidad",
   },
   en: {
-    eyebrow: "— Tölm Records A&R",
+    eyebrow: "A&R / Tölm Records",
+    big: "DEMOS",
+    ticker: "Demos open",
     title: "Demo Submissions",
+    stepsTitle: "How it works",
+    steps: [
+      ["Send", "Upload up to 10 tracks as WAV or 320 MP3."],
+      ["We listen", "Our A&R team listens carefully. Up to 4 weeks."],
+      ["Reply", "If we pick you, we write back. No reply means not this time."],
+    ],
+    rules: ["WAV / 320 MP3", "50 MB per file", "Max. 10 files", "Track title + artist in the name"],
+    sec: ["You", "The music", "Files", "Your story"],
     intro:
       "Once you've submitted your track, please allow up to 4 weeks for our A&R team to review it. If you haven't heard back within this time, your submission wasn't successful on this occasion. Thanks for sending us your music; keep sending new tracks.",
     artist: "Artist name",
@@ -197,10 +217,10 @@ function DemosPage() {
     setErrors({}); setStatus("idle");
   };
 
-  const label = "font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/60";
-  const box = (bad?: string) =>
-    `mt-1.5 w-full border-2 bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent ${
-      bad ? "border-red-500" : "border-foreground/30"
+  const label = "block font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60";
+  const line = (bad?: string) =>
+    `w-full border-0 border-b-2 bg-transparent px-0 py-3 text-lg text-foreground outline-none transition placeholder:text-foreground/25 focus:border-accent ${
+      bad ? "border-red-500" : "border-foreground/25"
     }`;
   const err = (f: Field) =>
     errors[f] ? (
@@ -209,158 +229,256 @@ function DemosPage() {
       </span>
     ) : null;
 
-  const yesNo = (f: Field, text: string, value: YesNo, set: (v: YesNo) => void) => (
-    <label className="block">
+  const segmented = (
+    f: Field,
+    text: string,
+    value: string,
+    set: (v: string) => void,
+    options: [string, string][],
+  ) => (
+    <div role="radiogroup" aria-label={text}>
       <span className={label}>{text} *</span>
-      <select
-        value={value}
-        onChange={(e) => {
-          set(e.target.value as YesNo);
-          setErrors((p) => ({ ...p, [f]: undefined }));
-        }}
-        className={`${box(errors[f])} bg-background`}
-      >
-        <option value="">{c.select}</option>
-        <option value="si">{c.yes}</option>
-        <option value="no">{c.no}</option>
-      </select>
+      <div className="mt-2 flex gap-2">
+        {options.map(([v, l]) => (
+          <button
+            key={v}
+            type="button"
+            role="radio"
+            aria-checked={value === v}
+            onClick={() => {
+              set(v);
+              setErrors((p) => ({ ...p, [f]: undefined }));
+            }}
+            className={`flex-1 border-2 px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] transition ${
+              value === v
+                ? "border-accent bg-accent text-ink"
+                : errors[f]
+                  ? "border-red-500 text-foreground/70 hover:border-accent"
+                  : "border-foreground/25 text-foreground/70 hover:border-accent hover:text-accent"
+            }`}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
       {err(f)}
-    </label>
+    </div>
+  );
+
+  const yesNo = (f: Field, text: string, value: YesNo, set: (v: YesNo) => void) =>
+    segmented(f, text, value, (v) => set(v as YesNo), [
+      ["si", c.yes],
+      ["no", c.no],
+    ]);
+
+  const heading = (n: number) => (
+    <div className="flex items-baseline gap-4 border-b border-foreground/15 pb-3">
+      <span className="font-display text-4xl leading-none text-accent md:text-5xl">0{n + 1}</span>
+      <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em]">{c.sec[n]}</h2>
+    </div>
   );
 
   return (
-    <main className="grain min-h-screen bg-background text-foreground">
-      <section className="mx-auto max-w-3xl px-6 py-20 md:py-28">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">{c.eyebrow}</p>
-        <h1 className="mt-3 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">{c.title}</h1>
-        <p className="mt-8 border-l-2 border-accent pl-6 text-base text-foreground/80 md:text-lg">{c.intro}</p>
-
-        {status === "success" ? (
-          <div className="mt-12 border-2 border-accent bg-accent/10 px-6 py-10 text-center sm:px-10">
-            <p className="font-display text-3xl text-accent">★</p>
-            <p className="mt-2 font-mono text-sm uppercase tracking-[0.12em] text-foreground/90">{c.success}</p>
-            <button
-              type="button"
-              onClick={reset}
-              className="mt-6 border-2 border-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-accent transition hover:bg-accent hover:text-ink"
-            >
-              {c.another}
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={onSubmit} noValidate className="mt-12 space-y-5 border-2 border-accent/60 px-6 py-8 sm:px-10">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block">
-                <span className={label}>{c.artist} *</span>
-                <input value={artista} maxLength={120} onChange={(e) => setArtista(e.target.value)} className={box(errors.artista)} />
-                {err("artista")}
-              </label>
-              <label className="block">
-                <span className={label}>{c.email} *</span>
-                <input type="email" autoComplete="email" placeholder="ejemplo@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} className={box(errors.email)} />
-                {err("email")}
-              </label>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block">
-                <span className={label}>{c.type} *</span>
-                <select
-                  value={tipo}
-                  onChange={(e) => { setTipo(e.target.value); setErrors((p) => ({ ...p, tipo: undefined })); }}
-                  className={`${box(errors.tipo)} bg-background`}
-                >
-                  <option value="">{c.select}</option>
-                  <option value="demo">Demo</option>
-                  <option value="promo">Promo</option>
-                </select>
-                {err("tipo")}
-              </label>
-              {yesNo("samples", c.samples, samples, setSamples)}
-              {samples === "si" && yesNo("cleared", c.cleared, cleared, setCleared)}
-              {yesNo("ai", c.ai, ai, setAi)}
-              {yesNo("exclusivo", c.exclusive, exclusivo, setExclusivo)}
-              <label className="block">
-                <span className={label}>{c.instagram}</span>
-                <div className="mt-1.5 flex items-stretch">
-                  <span className="flex items-center border-2 border-r-0 border-foreground/30 px-3 font-mono text-sm text-accent">@</span>
-                  <input value={instagram} maxLength={60} onChange={(e) => setInstagram(e.target.value)} className={`${box()} !mt-0 min-w-0 flex-1`} />
-                </div>
-              </label>
-            </div>
-
-            <div>
-              <span className={label}>{c.upload} *</span>
-              <div
-                onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-                onDragLeave={() => setDrag(false)}
-                onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
-                className={`mt-1.5 flex flex-col items-center justify-center border-2 border-dashed px-6 py-10 text-center transition ${
-                  drag ? "border-accent bg-accent/10" : errors.files ? "border-red-500" : "border-foreground/30"
-                }`}
-              >
-                <p className="font-display text-2xl tracking-tight">{c.drop}</p>
-                <p className="mt-1 text-sm text-foreground/60">{c.dropSub}</p>
-                <button
-                  type="button"
-                  onClick={() => inputRef.current?.click()}
-                  className="mt-5 border-2 border-accent px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-accent transition hover:bg-accent hover:text-ink"
-                >
-                  {c.choose}
-                </button>
-                <input
-                  ref={inputRef}
-                  type="file"
-                  multiple
-                  accept=".wav,.mp3,audio/wav,audio/mpeg"
-                  className="hidden"
-                  onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
-                />
+    <main className="min-h-screen bg-background text-foreground">
+      {/* HERO — flat green block, giant type */}
+      <section className="relative overflow-hidden bg-accent text-ink">
+        <div className="mx-auto max-w-[1400px] px-6 pb-6 pt-10 md:pt-14">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.28em]">{c.eyebrow}</p>
+          <h1 className="mt-2 font-display text-[clamp(4.5rem,25vw,26rem)] leading-[0.78] tracking-[-0.04em]">
+            <span className="sr-only">{c.title}</span>
+            <span aria-hidden>{c.big}</span>
+          </h1>
+        </div>
+        <div aria-hidden className="overflow-hidden border-y-2 border-ink bg-ink py-2 text-accent">
+          <div className="flex w-max animate-[ticker_28s_linear_infinite] motion-reduce:animate-none">
+            {[0, 1].map((t) => (
+              <div key={t} className="flex shrink-0 items-center">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i} className="flex shrink-0 items-center gap-6 px-6 font-mono text-[11px] font-bold uppercase tracking-[0.24em]">
+                    {c.ticker} <span>★</span> House <span>★</span> Tech House <span>★</span> WAV / MP3 320 <span>★</span>
+                  </span>
+                ))}
               </div>
-              {err("files")}
-              {files.length > 0 && (
-                <ul className="mt-3 space-y-2">
-                  {files.map((f, i) => (
-                    <li key={`${f.name}-${i}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border border-foreground/20 px-3 py-2">
-                      <span className="min-w-0 truncate font-mono text-xs">
-                        {f.name} <span className="text-foreground/50">· {(f.size / 1024 / 1024).toFixed(1)} MB</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setFiles((p) => p.filter((_, j) => j !== i))}
-                        className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-accent hover:underline"
-                        disabled={status === "loading"}
-                      >
-                        {c.remove}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1400px] gap-14 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-20">
+        {/* LEFT — how it works */}
+        <aside className="lg:col-span-5">
+          <div className="lg:sticky lg:top-40">
+            <p className="max-w-md text-base leading-relaxed text-foreground/80 md:text-lg">{c.intro}</p>
+
+            <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/50">{c.stepsTitle}</p>
+            <ol className="mt-4 divide-y divide-foreground/15 border-y border-foreground/15">
+              {c.steps.map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[3.5rem_1fr] items-start gap-4 py-5">
+                  <span className="font-display text-5xl leading-[0.8] text-accent">{i + 1}</span>
+                  <div>
+                    <p className="font-display text-2xl leading-none">{t}</p>
+                    <p className="mt-2 text-sm text-foreground/65">{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {c.rules.map((r) => (
+                <li key={r} className="border border-accent/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* RIGHT — form */}
+        <div className="lg:col-span-7">
+          {status === "success" ? (
+            <div className="bg-accent px-8 py-14 text-ink md:px-12 md:py-20">
+              <p className="font-display text-[clamp(3.5rem,10vw,7rem)] leading-[0.85] tracking-[-0.03em]">
+                {lang === "en" ? "RECEIVED" : "RECIBIDO"}
+              </p>
+              <p className="mt-6 max-w-md font-mono text-sm font-bold uppercase tracking-[0.1em]">{c.success}</p>
+              <button
+                type="button"
+                onClick={reset}
+                className="mt-10 border-2 border-ink px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.22em] transition hover:bg-ink hover:text-accent"
+              >
+                {c.another}
+              </button>
             </div>
+          ) : (
+            <form onSubmit={onSubmit} noValidate className="space-y-14">
+              <div className="space-y-7">
+                {heading(0)}
+                <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  <label className="block">
+                    <span className={label}>{c.artist} *</span>
+                    <input value={artista} maxLength={120} onChange={(e) => setArtista(e.target.value)} className={line(errors.artista)} />
+                    {err("artista")}
+                  </label>
+                  <label className="block">
+                    <span className={label}>{c.email} *</span>
+                    <input type="email" autoComplete="email" placeholder="ejemplo@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} className={line(errors.email)} />
+                    {err("email")}
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className={label}>{c.instagram}</span>
+                    <div className="flex items-center">
+                      <span className="border-b-2 border-foreground/25 py-3 pr-2 font-display text-lg text-accent">@</span>
+                      <input value={instagram} maxLength={60} onChange={(e) => setInstagram(e.target.value)} className={line()} />
+                    </div>
+                  </label>
+                </div>
+              </div>
 
-            <label className="block">
-              <span className={label}>{c.about}</span>
-              <textarea rows={5} maxLength={3000} value={acerca} onChange={(e) => setAcerca(e.target.value)} className={box()} />
-            </label>
+              <div className="space-y-7">
+                {heading(1)}
+                <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  {segmented("tipo", c.type, tipo, setTipo, [["demo", "Demo"], ["promo", "Promo"]])}
+                  {yesNo("exclusivo", c.exclusive, exclusivo, setExclusivo)}
+                  {yesNo("samples", c.samples, samples, setSamples)}
+                  {samples === "si" ? yesNo("cleared", c.cleared, cleared, setCleared) : <div className="hidden sm:block" />}
+                  {yesNo("ai", c.ai, ai, setAi)}
+                </div>
+              </div>
 
-            {status === "error" && (
-              <p role="alert" className="font-mono text-xs uppercase tracking-[0.1em] text-red-500">{c.error}</p>
-            )}
+              <div className="space-y-5">
+                {heading(2)}
+                <span className={label}>{c.upload} *</span>
+                <div
+                  onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+                  onDragLeave={() => setDrag(false)}
+                  onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
+                  onClick={() => inputRef.current?.click()}
+                  className={`group relative cursor-pointer overflow-hidden border-2 border-dashed px-6 py-12 text-center transition ${
+                    drag ? "border-accent bg-accent text-ink" : errors.files ? "border-red-500" : "border-foreground/30 hover:border-accent"
+                  }`}
+                >
+                  <div aria-hidden className="mx-auto flex h-14 items-end justify-center gap-[3px]">
+                    {Array.from({ length: 32 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className={`w-1.5 origin-bottom rounded-[1px] ${drag ? "bg-ink animate-eq" : "bg-accent group-hover:animate-eq"}`}
+                        style={{
+                          height: "100%",
+                          transform: `scaleY(${0.18 + ((i * 37) % 10) / 14})`,
+                          animationDelay: `${(i * 83) % 700}ms`,
+                          animationDuration: `${700 + ((i * 53) % 500)}ms`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-4xl">{c.drop}</p>
+                  <p className={`mt-2 text-sm ${drag ? "text-ink/70" : "text-foreground/60"}`}>{c.dropSub}</p>
+                  <span className="mt-6 inline-block border-2 border-current px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em]">
+                    {c.choose}
+                  </span>
+                  <input
+                    ref={inputRef}
+                    type="file"
+                    multiple
+                    accept=".wav,.mp3,audio/wav,audio/mpeg"
+                    className="hidden"
+                    onClick={(e) => e.stopPropagation()}
+                    onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
+                  />
+                </div>
+                {err("files")}
+                {files.length > 0 && (
+                  <ul className="space-y-2">
+                    {files.map((f, i) => (
+                      <li key={`${f.name}-${i}`} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-foreground/15 py-2.5">
+                        <span className="bg-accent px-2 py-1 font-mono text-[10px] font-bold uppercase text-ink">
+                          {f.name.split(".").pop()}
+                        </span>
+                        <span className="min-w-0 truncate font-mono text-xs">
+                          {f.name} <span className="text-foreground/50">· {(f.size / 1024 / 1024).toFixed(1)} MB</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setFiles((p) => p.filter((_, j) => j !== i))}
+                          className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-accent hover:underline"
+                          disabled={status === "loading"}
+                        >
+                          {c.remove}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
 
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="flex w-full items-center justify-center gap-3 border-2 border-accent bg-transparent px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-accent transition hover:bg-accent hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {status === "loading" ? `${c.sending} ${progress}%` : c.submit} <span>→</span>
-            </button>
-            <p className="text-xs text-foreground/60">
-              {c.privacyPre}{" "}
-              <Link to="/aviso-privacidad" className="text-accent underline underline-offset-2 hover:no-underline">{c.privacy}</Link>.
-            </p>
-          </form>
-        )}
+              <div className="space-y-5">
+                {heading(3)}
+                <label className="block">
+                  <span className={label}>{c.about}</span>
+                  <textarea rows={5} maxLength={3000} value={acerca} onChange={(e) => setAcerca(e.target.value)} className={`${line()} resize-y border-2 px-4`} />
+                </label>
+              </div>
+
+              <div>
+                {status === "error" && (
+                  <p role="alert" className="mb-4 font-mono text-xs uppercase tracking-[0.1em] text-red-500">{c.error}</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="flex w-full items-center justify-between gap-3 bg-accent px-8 py-6 font-display text-3xl leading-none tracking-tight text-ink shadow-[8px_8px_0_0_var(--cream)] transition hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0_0_var(--cream)] disabled:cursor-not-allowed disabled:opacity-60 md:text-4xl"
+                >
+                  <span>{status === "loading" ? `${c.sending} ${progress}%` : c.submit}</span>
+                  <span aria-hidden>→</span>
+                </button>
+                <p className="mt-5 text-xs text-foreground/60">
+                  {c.privacyPre}{" "}
+                  <Link to="/aviso-privacidad" className="text-accent underline underline-offset-2 hover:no-underline">{c.privacy}</Link>.
+                </p>
+              </div>
+            </form>
+          )}
+        </div>
       </section>
     </main>
   );
