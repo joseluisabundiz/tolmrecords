@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { VinylDisc } from "@/components/VinylDisc";
@@ -31,6 +31,18 @@ const MIME: Record<string, string> = {
 };
 
 type YesNo = "" | "si" | "no";
+
+// VISTA PREVIA TEMPORAL: /demos?d=1 muestra el selector de descripciones
+const DESC_OPTS: string[] = [
+  "Envía tu música a Tölm Records. Recibimos house y tech house. Si encaja con nuestra línea, te contactaremos.",
+  "Nothing can be us. Mándanos algo que solo pueda ser tuyo.",
+  "Si suena a Tölm, mándalo.",
+  "Mándanos lo que no le mandarías a nadie más.",
+  "Aquí no hay fórmula. Hay groove.",
+  "Tu música, sin filtro. La escuchamos toda.",
+  "Nothing can be us. Pero tu demo sí puede ser Tölm.",
+  "House y tech house desde Guadalajara. Suéltalo aquí.",
+];
 
 const COPY = {
   es: {
@@ -130,6 +142,10 @@ type Field = "artista" | "email" | "tipo" | "samples" | "cleared" | "ai" | "excl
 function DemosPage() {
   const { lang } = useI18n();
   const c = COPY[lang];
+  const [dIdx, setDIdx] = useState(0);
+  const [hideSteps, setHideSteps] = useState(false);
+  const [preview, setPreview] = useState(false);
+  useEffect(() => setPreview(new URLSearchParams(window.location.search).has("d")), []);
   const [artista, setArtista] = useState("");
   const [email, setEmail] = useState("");
   const [tipo, setTipo] = useState("");
@@ -316,9 +332,9 @@ function DemosPage() {
         {/* LEFT — how it works */}
         <aside className="lg:col-span-5">
           <div className="lg:sticky lg:top-40">
-            <p className="max-w-md text-base leading-relaxed text-foreground/80 md:text-lg">{c.intro}</p>
+            <p className="max-w-md text-base leading-relaxed text-foreground/80 md:text-lg">{preview ? DESC_OPTS[dIdx] : c.intro}</p>
 
-            <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/50">{c.stepsTitle}</p>
+            {!(preview && hideSteps) && (<><p className="mt-12 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/50">{c.stepsTitle}</p>
             <ol className="mt-4 divide-y divide-foreground/15 border-y border-foreground/15">
               {c.steps.map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[3.5rem_1fr] items-start gap-4 py-5">
@@ -337,7 +353,18 @@ function DemosPage() {
                   {r}
                 </li>
               ))}
-            </ul>
+            </ul></>)}
+            {preview && (
+              <div className="mt-8 border border-accent/60 p-3 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                <p className="mb-2">Vista previa · descripción</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {DESC_OPTS.map((_, i) => (
+                    <button key={i} type="button" onClick={() => setDIdx(i)} className={"px-2.5 py-1 border " + (i === dIdx ? "bg-accent text-ink border-accent" : "border-accent/50")}>{i + 1}</button>
+                  ))}
+                  <button type="button" onClick={() => setHideSteps((v) => !v)} className="border border-accent/50 px-2.5 py-1">{hideSteps ? "Con pasos" : "Sin pasos"}</button>
+                </div>
+              </div>
+            )}
           </div>
         </aside>
 
