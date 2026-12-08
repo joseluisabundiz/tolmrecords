@@ -398,21 +398,25 @@ function DemosPage() {
                     drag ? "border-accent bg-accent text-ink" : errors.files ? "border-red-500" : "border-foreground/30 hover:border-accent"
                   }`}
                 >
-                  <div
-                    aria-hidden
-                    className="relative mx-auto h-32 w-32 rounded-full border-4 border-accent md:h-36 md:w-36"
-                    style={{
-                      animation: `spin-disc ${drag ? 1.2 : 7}s linear infinite`,
-                      background:
-                        "conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,0.10) 12%, transparent 18% 58%, rgba(255,255,255,0.10) 62%, transparent 68%), repeating-radial-gradient(circle, #0b0e0a 0 3px, #1d241a 3px 4px)",
-                    }}
-                  >
-                    <div className="absolute inset-[27%] flex items-center justify-center rounded-full bg-accent ring-2 ring-inset ring-ink/20">
-                      <span className="mb-[42%] font-display text-[12px] font-extrabold leading-none tracking-[0.06em] text-ink md:text-[15px]">
-                        TÖLM
-                      </span>
+                  <div aria-hidden className="relative mx-auto h-32 w-32 md:h-36 md:w-36">
+                    <div
+                      className="absolute inset-0 rounded-full border-4 border-accent"
+                      style={{
+                        animation: `spin-disc ${drag ? 1.2 : 7}s linear infinite`,
+                        background:
+                          "conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,0.10) 12%, transparent 18% 58%, rgba(255,255,255,0.10) 62%, transparent 68%), repeating-radial-gradient(circle, #0b0e0a 0 3px, #1d241a 3px 4px)",
+                      }}
+                    >
+                      <div className="absolute inset-[23%] rounded-full bg-ink ring-2 ring-inset ring-accent" />
                     </div>
-                    <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" />
+                    <img
+                      src="/logos/mascota-verde.png"
+                      alt=""
+                      width={260}
+                      height={231}
+                      draggable={false}
+                      className="pointer-events-none absolute left-1/2 top-1/2 w-[33%] -translate-x-1/2 -translate-y-1/2 select-none"
+                    />
                   </div>
                   <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-4xl">{c.drop}</p>
                   <p className={`mt-2 text-sm ${drag ? "text-ink/70" : "text-foreground/60"}`}>{c.dropSub}</p>
