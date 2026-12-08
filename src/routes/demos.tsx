@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
+import { VinylDisc } from "@/components/VinylDisc";
 import { DemosWord } from "@/components/DemosWord";
 import { useI18n } from "@/lib/i18n";
 
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/demos")({
   head: () => ({
     meta: [
       { title: "Demos — Tölm Records" },
-      { name: "description", content: "Envía tu música House y Tech House a Tölm Records. Sube tus demos en WAV o MP3 320." },
+      { name: "description", content: "Envía tu música House y Tech House a Tölm Records." },
       { property: "og:title", content: "Demos — Tölm Records" },
       { property: "og:description", content: "Envía tus demos de House y Tech House a Tölm Records." },
       { property: "og:type", content: "website" },
@@ -22,7 +23,12 @@ export const Route = createFileRoute("/demos")({
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const MAX_FILES = 10;
 const MAX_BYTES = 100 * 1024 * 1024;
-const OK_EXT = /\.(wav|mp3)$/i;
+const OK_EXT = /\.(wav|mp3|aif|aiff|flac|m4a|aac|ogg|opus|wma|alac|mp4)$/i;
+const MIME: Record<string, string> = {
+  wav: "audio/wav", mp3: "audio/mpeg", aif: "audio/aiff", aiff: "audio/aiff", flac: "audio/flac",
+  m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", opus: "audio/ogg", wma: "audio/x-ms-wma",
+  alac: "audio/mp4", mp4: "audio/mp4",
+};
 
 type YesNo = "" | "si" | "no";
 
@@ -34,14 +40,14 @@ const COPY = {
     title: "Envío de Demos",
     stepsTitle: "Cómo funciona",
     steps: [
-      ["Envío", "Sube hasta 10 tracks en WAV o MP3 320."],
+      ["Envío", "Sube hasta 10 tracks."],
       ["Revisión", "Escuchamos cada propuesta."],
       ["Contacto", "Si encaja con nuestra línea, te contactamos."],
     ],
-    rules: ["WAV / MP3 320", "100 MB por archivo", "Máx. 10 archivos", "Título + artista en el nombre"],
+    rules: ["100 MB por archivo", "Máx. 10 archivos", "Título + artista en el nombre"],
     sec: ["Tú", "Tu música", "Archivos", "Tu historia"],
     intro:
-      "Envía tu música a Tölm Records. Recibimos house y tech house en WAV o MP3 320. Si encaja con nuestra línea, te contactaremos.",
+      "Envía tu música a Tölm Records. Recibimos house y tech house. Si encaja con nuestra línea, te contactaremos.",
     artist: "Nombre de artista",
     email: "Correo electrónico",
     type: "¿Es Demo o Promo?",
@@ -53,7 +59,7 @@ const COPY = {
     yes: "Sí",
     no: "No",
     instagram: "Instagram",
-    upload: "Sube tus demos (solo WAV / MP3 320) — deben llevar título del track y nombre de artista",
+    upload: "Sube tus demos — deben llevar título del track y nombre de artista",
     drop: "Suelta tus demos aquí",
     dropSub: "Arrastra y suelta tus archivos",
     choose: "Elegir archivo",
@@ -64,7 +70,7 @@ const COPY = {
     required: "Falta este dato",
     badEmail: "Escribe un correo válido",
     noFiles: "Sube al menos un archivo",
-    badFile: "Solo WAV o MP3, máximo 100 MB por archivo",
+    badFile: "Solo archivos de audio, máximo 100 MB por archivo",
     tooMany: `Máximo ${MAX_FILES} archivos`,
     error: "Algo salió mal al enviar. Intenta de nuevo.",
     success: "Recibido. Gracias por enviarnos tu música.",
@@ -79,14 +85,14 @@ const COPY = {
     title: "Demo Submissions",
     stepsTitle: "How it works",
     steps: [
-      ["Submission", "Upload up to 10 tracks as WAV or 320 MP3."],
+      ["Submission", "Upload up to 10 tracks."],
       ["Review", "We listen to every submission."],
       ["Contact", "If it fits our line, we will get in touch."],
     ],
-    rules: ["WAV / 320 MP3", "100 MB per file", "Max. 10 files", "Track title + artist in the name"],
+    rules: ["100 MB per file", "Max. 10 files", "Track title + artist in the name"],
     sec: ["You", "The music", "Files", "Your story"],
     intro:
-      "Send your music to Tölm Records. We accept house and tech house in WAV or 320 MP3. If it fits our line, we will get in touch.",
+      "Send your music to Tölm Records. We accept house and tech house. If it fits our line, we will get in touch.",
     artist: "Artist name",
     email: "Email address",
     type: "Is this a Demo or a Promo?",
@@ -98,7 +104,7 @@ const COPY = {
     yes: "Yes",
     no: "No",
     instagram: "Instagram",
-    upload: "Upload demos (WAV / 320 MP3 only) — must include track title & artist name",
+    upload: "Upload your demos — must include track title & artist name",
     drop: "Drop demos here",
     dropSub: "Drag and drop files here",
     choose: "Choose a file",
@@ -109,7 +115,7 @@ const COPY = {
     required: "This field is required",
     badEmail: "Enter a valid email",
     noFiles: "Upload at least one file",
-    badFile: "WAV or MP3 only, 100 MB max per file",
+    badFile: "Audio files only, 100 MB max per file",
     tooMany: `${MAX_FILES} files max`,
     error: "Something went wrong. Please try again.",
     success: "Received. Thank you for sending us your music.",
@@ -135,6 +141,7 @@ function DemosPage() {
   const [acerca, setAcerca] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [drag, setDrag] = useState(false);
+  const [hover, setHover] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [progress, setProgress] = useState(0);
@@ -186,7 +193,7 @@ function DemosPage() {
       const safe = f.name.replace(/[^\w.\- ]+/g, "_");
       const path = `${folder}/${i + 1}-${safe}`;
       const { error } = await supabase.storage.from("demos").upload(path, f, {
-        contentType: f.type || (/\.wav$/i.test(f.name) ? "audio/wav" : "audio/mpeg"),
+        contentType: f.type || MIME[f.name.split(".").pop()?.toLowerCase() ?? ""] || "application/octet-stream",
       });
       if (error) {
         setStatus("error");
@@ -296,7 +303,7 @@ function DemosPage() {
               <div key={t} className="flex shrink-0 items-center">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <span key={i} className="flex shrink-0 items-center gap-6 px-6 font-mono text-[11px] font-bold uppercase tracking-[0.24em]">
-                    {c.ticker} <span>★</span> House <span>★</span> Tech House <span>★</span> WAV / MP3 320 <span>★</span>
+                    {c.ticker} <span>★</span> House <span>★</span> Tech House <span>★</span>
                   </span>
                 ))}
               </div>
@@ -394,30 +401,13 @@ function DemosPage() {
                   onDragLeave={() => setDrag(false)}
                   onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
                   onClick={() => inputRef.current?.click()}
+                  onMouseEnter={() => setHover(true)}
+                  onMouseLeave={() => setHover(false)}
                   className={`group relative cursor-pointer overflow-hidden border-2 border-dashed px-6 py-12 text-center transition ${
                     drag ? "border-accent bg-accent text-ink" : errors.files ? "border-red-500" : "border-foreground/30 hover:border-accent"
                   }`}
                 >
-                  <div aria-hidden className="relative mx-auto h-32 w-32 md:h-36 md:w-36">
-                    <div
-                      className="absolute inset-0 rounded-full border-4 border-accent"
-                      style={{
-                        animation: `spin-disc ${drag ? 1.2 : 7}s linear infinite`,
-                        background:
-                          "conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,0.10) 12%, transparent 18% 58%, rgba(255,255,255,0.10) 62%, transparent 68%), repeating-radial-gradient(circle, #0b0e0a 0 3px, #1d241a 3px 4px)",
-                      }}
-                    >
-                      <div className="absolute inset-[23%] rounded-full bg-ink ring-2 ring-inset ring-accent" />
-                    </div>
-                    <img
-                      src="/logos/mascota-verde.png"
-                      alt=""
-                      width={260}
-                      height={231}
-                      draggable={false}
-                      className="pointer-events-none absolute left-1/2 top-1/2 w-[33%] -translate-x-1/2 -translate-y-1/2 select-none"
-                    />
-                  </div>
+                  <VinylDisc active={drag || hover} />
                   <p className="mt-6 font-display text-3xl leading-none tracking-tight md:text-4xl">{c.drop}</p>
                   <p className={`mt-2 text-sm ${drag ? "text-ink/70" : "text-foreground/60"}`}>{c.dropSub}</p>
                   <span className="mt-6 inline-block border-2 border-current px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em]">
@@ -427,7 +417,7 @@ function DemosPage() {
                     ref={inputRef}
                     type="file"
                     multiple
-                    accept=".wav,.mp3,audio/wav,audio/mpeg"
+                    accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.m4a,.aac,.ogg,.opus,.wma,.alac"
                     className="hidden"
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
