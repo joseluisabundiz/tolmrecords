@@ -14,9 +14,11 @@ import { VIDEOS } from "@/lib/videos";
 import { SocialIcons } from "@/components/SocialIcons";
 import { IntroScreen } from "@/components/IntroScreen";
 import { TolmSignupForm } from "@/components/TolmSignupForm";
+import { DEMOS_ENABLED } from "@/lib/features";
 
 /** Turns the word "demos" in a string into a link to /demos. */
 function withDemosLink(text: string, className: string) {
+  if (!DEMOS_ENABLED) return text;
   return text.split(/(demos)/i).map((part, i) =>
     /^demos$/i.test(part) ? (
       <Link key={i} to="/demos" className={className}>

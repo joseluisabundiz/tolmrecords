@@ -1,12 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { VinylDisc } from "@/components/VinylDisc";
 import { DemosWord } from "@/components/DemosWord";
 import { useI18n } from "@/lib/i18n";
+import { DEMOS_ENABLED } from "@/lib/features";
 
 export const Route = createFileRoute("/demos")({
+  beforeLoad: () => {
+    if (!DEMOS_ENABLED) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "Demos — Tölm Records" },

@@ -2,8 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { useI18n, LangToggle } from "@/lib/i18n";
+import { DEMOS_ENABLED } from "@/lib/features";
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { kind: "route", to: "/", key: "nav.home" },
   { kind: "route", to: "/roster", key: "nav.artists" },
   { kind: "route", to: "/showcases", key: "nav.showcases" },
@@ -12,6 +13,8 @@ const NAV_LINKS = [
   { kind: "hash", to: "nosotros", key: "nav.about" },
   { kind: "hash", to: "contacto", key: "nav.contact" },
 ] as const;
+
+const NAV_LINKS = ALL_NAV_LINKS.filter((l) => DEMOS_ENABLED || l.key !== "nav.demos");
 
 const CONTACT_EMAIL = "info@tolmrecords.com";
 
