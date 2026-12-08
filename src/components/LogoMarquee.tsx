@@ -60,8 +60,9 @@ export function LogoMarquee({ logos, label, variant, secondsPerLogo = 3.2 }: Pro
               alt={hidden ? "" : logo.alt}
               loading="eager"
               decoding="async"
+              draggable={false}
               style={logo.ratio ? { aspectRatio: logo.ratio } : undefined}
-              className={`h-20 w-auto object-contain md:h-28 lg:h-32 ${imgTreatment}`}
+              className={`pointer-events-none h-20 w-auto select-none object-contain md:h-28 lg:h-32 ${imgTreatment}`}
             />
           </div>
         ) : (
