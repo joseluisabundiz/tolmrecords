@@ -19,7 +19,7 @@ export function FooterBar() {
   const { t } = useI18n();
   return (
     <div className="border-t border-ink/25 bg-accent text-ink">
-      <div className="mx-auto grid max-w-[1400px] items-center justify-items-center gap-4 px-6 pb-20 pt-5 font-mono xl:justify-items-stretch md:pb-20 xl:pb-5 xl:pr-48 text-[11px] uppercase tracking-[0.2em] xl:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid max-w-[1400px] items-center justify-items-center gap-4 px-6 pb-20 pt-5 font-mono xl:justify-items-stretch md:pb-20 xl:pb-5 text-[11px] uppercase tracking-[0.2em] xl:grid-cols-[1fr_auto_1fr]">
         <span className="whitespace-nowrap xl:justify-self-start">
           © {new Date().getFullYear()} Tölm Records
         </span>
@@ -36,7 +36,7 @@ export function FooterBar() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-wrap items-center gap-5 xl:justify-self-end">
+        <div className="flex flex-wrap items-center gap-5 xl:justify-self-end xl:pr-48">
           <Link to="/aviso-privacidad" className="whitespace-nowrap hover:text-cream">
             {t("ft.privacy")}
           </Link>
