@@ -7,6 +7,8 @@ const METHODS = [
   { id: "paypal", name: "PayPal" },
   { id: "applepay", name: "Apple Pay" },
   { id: "googlepay", name: "Google Pay" },
+  { id: "spei", name: "SPEI" },
+  { id: "oxxo", name: "OXXO" },
 ] as const;
 
 export function PaymentMethods() {
@@ -16,7 +18,7 @@ export function PaymentMethods() {
         {METHODS.map((m) => (
           <li key={m.id}>
             <img
-              src={`/payments/${m.id}.svg`}
+              src={`/payments/${m.id}.png`}
               alt={m.name}
               title={m.name}
               draggable={false}
