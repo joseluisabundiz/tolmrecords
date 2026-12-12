@@ -17,7 +17,7 @@ import { TolmCursor } from "../components/TolmCursor";
 import { InstagramFab } from "../components/InstagramFab";
 import { AutoplayVideos } from "../components/AutoplayVideos";
 import { Header } from "../components/Header";
-import { PaymentMethods } from "../components/PaymentMethods";
+import { FooterBar } from "../components/PaymentMethods";
 import bgTexture from "../assets/brand-bg-texture.png.asset.json";
 import ogImage from "../assets/TM-07.png";
 function NotFoundComponent() {
@@ -174,7 +174,7 @@ function RootComponent() {
           <AutoplayVideos />
           <Header />
           <Outlet />
-          <PaymentMethods />
+          <FooterBar />
         </div>
       </I18nProvider>
     </QueryClientProvider>

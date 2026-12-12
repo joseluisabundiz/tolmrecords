@@ -705,19 +705,6 @@ function Index() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-ink/25">
-            <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink md:flex-row md:items-center">
-              <span>
-                © {new Date().getFullYear()} Tölm Records — {t("ft.rights")}
-              </span>
-              <div className="flex flex-wrap items-center gap-5">
-                <Link to="/aviso-privacidad" className="hover:text-cream">
-                  {t("ft.privacy")}
-                </Link>
-                <span className="text-ink">{t("ft.powered")}</span>
-              </div>
-            </div>
-          </div>
         </footer>
       </main>
     </>
