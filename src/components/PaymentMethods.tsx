@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 const METHODS = [
-  { id: "mercadopago", name: "Mercado Pago" },
   { id: "visa", name: "Visa" },
   { id: "mastercard", name: "Mastercard" },
   { id: "amex", name: "American Express" },
@@ -12,6 +11,7 @@ const METHODS = [
   { id: "googlepay", name: "Google Pay" },
   { id: "spei", name: "SPEI" },
   { id: "oxxo", name: "OXXO" },
+  { id: "mercadopago", name: "Mercado Pago" },
 ] as const;
 
 /** Barra final del sitio: copyright · métodos de pago (centro, discretos) · aviso de privacidad. */
