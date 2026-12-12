@@ -19,11 +19,11 @@ export function FooterBar() {
   const { t } = useI18n();
   return (
     <div className="border-t border-ink/25 bg-accent text-ink">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-4 px-6 pb-20 pt-5 font-mono md:pb-5 md:pr-44 text-[11px] uppercase tracking-[0.2em] lg:grid-cols-[1fr_auto_1fr]">
-        <span className="lg:justify-self-start">
-          © {new Date().getFullYear()} Tölm Records — {t("ft.rights")}
+      <div className="mx-auto grid max-w-[1400px] items-center justify-items-center gap-4 px-6 pb-20 pt-5 font-mono xl:justify-items-stretch md:pb-20 xl:pb-5 xl:pr-48 text-[11px] uppercase tracking-[0.2em] xl:grid-cols-[1fr_auto_1fr]">
+        <span className="whitespace-nowrap xl:justify-self-start">
+          © {new Date().getFullYear()} Tölm Records
         </span>
-        <ul className="flex flex-wrap items-center justify-center gap-1.5 lg:justify-self-center">
+        <ul className="flex flex-wrap items-center justify-center gap-1.5 xl:justify-self-center">
           {METHODS.map((m) => (
             <li key={m.id}>
               <img
@@ -36,11 +36,11 @@ export function FooterBar() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-wrap items-center gap-5 lg:justify-self-end">
-          <Link to="/aviso-privacidad" className="hover:text-cream">
+        <div className="flex flex-wrap items-center gap-5 xl:justify-self-end">
+          <Link to="/aviso-privacidad" className="whitespace-nowrap hover:text-cream">
             {t("ft.privacy")}
           </Link>
-          <span>{t("ft.powered")}</span>
+          <span className="whitespace-nowrap">{t("ft.powered")}</span>
         </div>
       </div>
     </div>
