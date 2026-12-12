@@ -40,7 +40,6 @@ export function FooterBar() {
           <Link to="/aviso-privacidad" className="whitespace-nowrap hover:text-cream">
             {t("ft.privacy")}
           </Link>
-          <span className="whitespace-nowrap">{t("ft.powered")}</span>
         </div>
       </div>
     </div>
