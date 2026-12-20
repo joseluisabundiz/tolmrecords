@@ -16,6 +16,7 @@ import { IntroScreen } from "@/components/IntroScreen";
 import { TolmSignupForm } from "@/components/TolmSignupForm";
 import { DEMOS_ENABLED } from "@/lib/features";
 import { FooterBar } from "@/components/PaymentMethods";
+import { ThanksBand } from "@/components/ThanksBand";
 
 /** Turns the word "demos" in a string into a link to /demos. */
 function withDemosLink(text: string, className: string) {
@@ -94,6 +95,7 @@ function Index() {
     <>
       <IntroScreen />
       <main className="grain min-h-screen bg-background text-foreground">
+        <ThanksBand />
         {/* HERO */}
         <section id="top" className="relative overflow-hidden border-b border-foreground/15">
           <img
