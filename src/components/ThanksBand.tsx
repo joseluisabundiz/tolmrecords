@@ -15,10 +15,10 @@ export function ThanksBand() {
       {Array.from({ length: 3 }, (_, r) =>
         phrases.map((p, i) => (
           <span key={`${r}-${i}`} className="flex shrink-0 items-center">
-            <span className="font-display text-[clamp(1.5rem,3.4vw,2.6rem)] font-extrabold uppercase leading-none tracking-tight">
+            <span className="font-display text-[0.95rem] md:text-[1.15rem] font-extrabold uppercase leading-none tracking-tight">
               {p}
             </span>
-            <span className="mx-6 text-[clamp(1rem,2vw,1.6rem)] md:mx-10" aria-hidden>
+            <span className="mx-5 text-[0.8rem] md:mx-8" aria-hidden>
               ★
             </span>
           </span>
@@ -27,7 +27,7 @@ export function ThanksBand() {
     </div>
   );
   return (
-    <div className="overflow-hidden border-y border-ink bg-ink py-3 text-accent md:py-4" role="note" aria-label={phrases[0]}>
+    <div className="overflow-hidden border-b border-ink/30 bg-accent py-1.5 text-ink md:py-2" role="note" aria-label={phrases[0]}>
       <div className="flex w-max motion-safe:animate-[ticker_38s_linear_infinite]">
         {track(false)}
         {track(true)}

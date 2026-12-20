@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { useI18n, LangToggle } from "@/lib/i18n";
 import { DEMOS_ENABLED } from "@/lib/features";
+import { ThanksBand } from "@/components/ThanksBand";
 
 const ALL_NAV_LINKS = [
   { kind: "route", to: "/", key: "nav.home" },
@@ -41,6 +42,7 @@ export function Header() {
 
       {/* Next-event line + nav, pinned while scrolling. */}
       <div className="sticky top-0 z-50 overflow-x-clip">
+        <ThanksBand />
         {/* Nav — three logos aligned */}
         <header className="border-b border-accent/30 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
