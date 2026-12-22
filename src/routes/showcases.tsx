@@ -1,4 +1,5 @@
 import { AutoVideo } from "@/components/AutoVideo";
+import { AlternatingVideo } from "@/components/AlternatingVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { RaEventLink } from "@/components/RaEventLink";
 import { useI18n } from "@/lib/i18n";
@@ -52,6 +53,8 @@ type Showcase = {
   date: string;
   img: string;
   video?: string;
+  /** Varios clips en secuencia; el de inicio alterna entre visitas. */
+  videos?: string[];
   lineup: string[];
   description: { es: string; en: string };
   gallery?: string[];
@@ -102,7 +105,21 @@ function ShowcaseMedia({ s, label }: { s: Showcase; label: string }) {
       className="relative mx-auto w-full overflow-hidden border-4 border-accent bg-ink"
       style={{ aspectRatio: ratio ?? 3 / 4 }}
     >
-      {s.video ? (
+      {s.videos?.length ? (
+        <AlternatingVideo
+          ref={mediaRef as React.RefObject<HTMLVideoElement>}
+          sources={s.videos}
+          storageKey={`tolm-showcase-${s.n}-start`}
+          fallback={s.n === "007" ? "/media/showcase-007/showcase-007.webp" : undefined}
+          poster={s.img}
+          autoPlay
+          muted
+          playsInline
+          preload="metadata"
+          aria-label={`${s.title} — ${s.venue}`}
+          className="h-full w-full object-cover"
+        />
+      ) : s.video ? (
         <AutoVideo
           ref={mediaRef as React.RefObject<HTMLVideoElement>}
           src={s.video}
@@ -439,7 +456,7 @@ const SHOWCASES: Showcase[] = [
     city: "Tepatitlán de Morelos",
     date: "05 · DIC · 2026",
     img: "/media/showcase-007/flyer.jpg",
-    video: "/media/showcase-007/showcase-007.mp4",
+    videos: ["/media/showcase-007/showcase-007-a.mp4", "/media/showcase-007/showcase-007-b.mp4"],
     ratio: 9 / 16,
     lineup: ["BRI5A", "Tropikos (Hybrid Set Debut)", "Oskr"],
     description: {
