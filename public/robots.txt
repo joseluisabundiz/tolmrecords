@@ -3,4 +3,4 @@ Allow: /
 Disallow: /legacy
 Disallow: /demos
 
-Sitemap: https://tolmrecords.com/sitemap.xml
+Sitemap: https://www.tolmrecords.com/sitemap.xml

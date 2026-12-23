@@ -1,7 +1,7 @@
 import html from "@/assets/nuevo.html?raw";
 import meta from "@/lib/nuevo-meta.json";
 
-const SITE = "https://tolmrecords.com";
+const SITE = "https://www.tolmrecords.com";
 const BASE_TITLE = "Tölm Records";
 const BASE_DESC =
   "Tölm Records: sello y colectivo de tech house y house en Guadalajara, México. Roster de DJs, showcases, videos y bookings.";
