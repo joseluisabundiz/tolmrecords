@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoPrivacidadRouteImport } from './routes/aviso-privacidad'
 import { Route as DemosRouteImport } from './routes/demos'
+import { Route as NuevoRouteImport } from './routes/nuevo'
 import { Route as PreRegistroRouteImport } from './routes/pre-registro'
 import { Route as PrimerAniversarioRouteImport } from './routes/primer-aniversario'
 import { Route as RosterRouteImport } from './routes/roster'
@@ -33,6 +34,11 @@ const AvisoPrivacidadRoute = AvisoPrivacidadRouteImport.update({
 const DemosRoute = DemosRouteImport.update({
   id: '/demos',
   path: '/demos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NuevoRoute = NuevoRouteImport.update({
+  id: '/nuevo',
+  path: '/nuevo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PreRegistroRoute = PreRegistroRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
     | '/roster'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
     | '/roster'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
     | '/roster'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoPrivacidadRoute: typeof AvisoPrivacidadRoute
   DemosRoute: typeof DemosRoute
+  NuevoRoute: typeof NuevoRoute
   PreRegistroRoute: typeof PreRegistroRoute
   PrimerAniversarioRoute: typeof PrimerAniversarioRoute
   RosterRoute: typeof RosterRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/demos'
       fullPath: '/demos'
       preLoaderRoute: typeof DemosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nuevo': {
+      id: '/nuevo'
+      path: '/nuevo'
+      fullPath: '/nuevo'
+      preLoaderRoute: typeof NuevoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pre-registro': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoPrivacidadRoute: AvisoPrivacidadRoute,
   DemosRoute: DemosRoute,
+  NuevoRoute: NuevoRoute,
   PreRegistroRoute: PreRegistroRoute,
   PrimerAniversarioRoute: PrimerAniversarioRoute,
   RosterRoute: RosterRoute,
