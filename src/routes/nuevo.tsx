@@ -1,18 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import nuevoHtml from "@/assets/nuevo.html?raw";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Prototype of the new interactive home, served as a standalone document (indexable).
+// The prototype now lives at "/".
 export const Route = createFileRoute("/nuevo")({
-  server: {
-    handlers: {
-      GET: () =>
-        new Response(nuevoHtml, {
-          headers: {
-            "content-type": "text/html; charset=utf-8",
-            "x-robots-tag": "index, follow",
-            "cache-control": "public, max-age=0, must-revalidate",
-          },
-        }),
-    },
+  beforeLoad: () => {
+    throw redirect({ to: "/", statusCode: 301 });
   },
 });

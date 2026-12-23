@@ -1,0 +1,144 @@
+{
+ "artists": {
+  "tropikos": {
+   "name": "TROPIKOS",
+   "genre": "Tech House",
+   "desc": "Tropikos es un dúo de DJs y productores originario de Guadalajara, conformado por José Luis Abundiz (a.k.a ABU) y Oswaldo Silva (a.k.a Walldroo). Se han…"
+  },
+  "oskr": {
+   "name": "OSKR",
+   "genre": "Tech House",
+   "desc": "Oscar Gonzalez a.k.a OSKR es un DJ originario de Guadalajara, Jalisco, cuyo proyecto gira alrededor del tech house crudo, directo y \"ponchado\" como lo…"
+  },
+  "yanez": {
+   "name": "YAŇEZ",
+   "genre": "Tech House",
+   "desc": "Yaňez es el proyecto de Oscar Yañez, uno de los fundadores de Pandemic Sessions y actual director de Pandemic Group, plataforma que se ha consolidado como…"
+  },
+  "elnegroguerra": {
+   "name": "ELNEGROGUERRA",
+   "genre": "House / Tech House",
+   "desc": "ELNEGROGUERRA entiende el DJing como una forma de expresar una visión: compartir energía, emociones y todo aquello que lo inspira. La música es su…"
+  },
+  "vargas": {
+   "name": "VARGAS",
+   "genre": "House / Tech House",
+   "desc": "Vargas es DJ y cofundador de Pandemic Sessions, proyecto que se ha consolidado como una plataforma clave dentro de la escena underground de Guadalajara,…"
+  },
+  "the-kazilics": {
+   "name": "THE KAZILICS",
+   "genre": "House / Tech House",
+   "desc": "THE KAZILICS nace de la conexión y pasión por la música de Andrés Guerra y Oscar Yáñez, dos visiones que convergen para crear una propuesta enfocada en la…"
+  },
+  "origel": {
+   "name": "ORIGEL",
+   "genre": "Tech House",
+   "desc": "ORIGEL es DJ y productor originario de Michoacán, cuya conexión con la música nace desde temprana edad, influenciado por su entorno y su afinidad con los…"
+  },
+  "bri5a": {
+   "name": "BRI5A",
+   "genre": "House / Funky House / Disco",
+   "desc": "BRI5A es una DJ que ha emergido como una de las propuestas más frescas y sorpresivas dentro de la escena electrónica local, destacando por su sensibilidad…"
+  }
+ },
+ "showcases": {
+  "001": {
+   "title": "Opening Party",
+   "venue": "Fauno Bar Coctelería",
+   "city": "Guadalajara",
+   "date": "05 · SEP · 2025",
+   "desc": "El inicio de un proyecto preparado con cuidado: la apertura del sello. Una curaduría selecta y analizada con detalle para este viaje sonoro. Cuatro…"
+  },
+  "002": {
+   "title": "Tölm x Tito Club",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "13 · SEP · 2025",
+   "desc": "Después del éxito de la Opening Party, Tölm Records presenta su Showcase 002 en Tito Club. Una selección especial del roster, reflejo de la propuesta y…"
+  },
+  "BIPBIP": {
+   "title": "Tölm Records x Bip Bip Radio",
+   "venue": "Bip Bip Radio",
+   "city": "Guadalajara",
+   "date": "02 · OCT · 2025",
+   "desc": "Takeover en Bip Bip Radio, plataforma independiente en línea dedicada a la escena electrónica local. Cuatro sets grabados en cabina, sin pista de por…"
+  },
+  "003": {
+   "title": "Ritual of Souls",
+   "venue": "Gallos Garden",
+   "city": "Guadalajara",
+   "date": "02 · NOV · 2025",
+   "desc": "Después de una breve pausa, Tölm Records y Aferravers regresan con Ritual of Souls: una curaduría meticulosa pensada como viaje sonoro. Al aire libre en…"
+  },
+  "SESSIONS": {
+   "title": "Tölm Sessions — Tito Club",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "20 · NOV · 2025",
+   "desc": "Tölm Sessions es nuestro formato de club: invitamos a varios artistas y DJs a hacerse cargo de la curaduría musical de la noche, explorando los sonidos…"
+  },
+  "004": {
+   "title": "Tölm Records Takeover",
+   "venue": "El Rey Mezcalería",
+   "city": "Guadalajara",
+   "date": "27 · MAR · 2026",
+   "desc": "Tölm Records vuelve a la actividad. Showcase 004 con un all-stars del colectivo: noche completa a cargo del sello en El Rey Mezcalería, con los residentes…"
+  },
+  "INOPORTUNO": {
+   "title": "Inoportuno",
+   "venue": "Inoportuno",
+   "city": "Guadalajara",
+   "date": "09 · ABR · 2026",
+   "desc": "Tropikos b2b Oskr abren la noche de Inoportuno Sessions, un cruce entre 4Letters y Tölm Records, seguidos por Bastián y D'Hor de 4Letters."
+  },
+  "SUNDAY": {
+   "title": "Sunday Sessions",
+   "venue": "Tölm Records",
+   "city": "Guadalajara",
+   "date": "26 · ABR · 2026",
+   "desc": "Edición dominical de Tölm Sessions: tres invitados toman la curaduría de la tarde y exploran los sonidos que representan su identidad y su visión en la…"
+  },
+  "005": {
+   "title": "Tölm Records 005",
+   "venue": "NØVA",
+   "city": "Guadalajara",
+   "date": "2026",
+   "desc": "El line-up más amplio hasta la fecha: seis artistas del roster y aliados del sello se reúnen en NØVA para el Showcase 005."
+  },
+  "ANIV": {
+   "title": "Mejia — Tropikos First Anniversary",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "26 · JUN · 2026",
+   "desc": "Tito Club presenta a Mejía (Fünk Club) en el primer aniversario de Tropikos. Una curaduría fina donde el minimal, el house y el tech house se entrelazan…"
+  },
+  "006": {
+   "title": "Bruja de Mentira",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "11 · JUL · 2026",
+   "desc": "Tölm Records vuelve a la acción en Tito Club con el Showcase 006 y su invitada especial: Bruja de Mentira. Una noche dedicada al tech house, las sombras y…"
+  },
+  "COLAB": {
+   "title": "Sakro",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "05 · SEP · 2026",
+   "desc": "Desde Aguascalientes, Sakro se ha consolidado como uno de los referentes mexicanos del house y el minimal, con lanzamientos en Raum…Musik, Half Baked, Bon…"
+  },
+  "ANIVERSARIO": {
+   "title": "First Anniversary — Tölm Records",
+   "venue": "Tito Club",
+   "city": "Guadalajara",
+   "date": "17 · OCT · 2026",
+   "desc": "Un año de house y tech house en Guadalajara, celebrado con quienes lo hicieron posible. Recibimos a Carbajal — único latino firmado con Paradise Ibiza —…"
+  },
+  "007": {
+   "title": "Tölm Records Showcase 007",
+   "venue": "Frester Room",
+   "city": "Tepatitlán de Morelos",
+   "date": "05 · DIC · 2026",
+   "desc": "Volvimos a la acción el 5 de diciembre con nuestro Showcase 007. Presentamos una selección de talento cuidada y curada para una noche especial en Los…"
+  }
+ }
+}

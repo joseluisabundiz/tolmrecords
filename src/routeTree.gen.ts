@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoPrivacidadRouteImport } from './routes/aviso-privacidad'
 import { Route as DemosRouteImport } from './routes/demos'
+import { Route as LegacyRouteImport } from './routes/legacy'
 import { Route as NuevoRouteImport } from './routes/nuevo'
 import { Route as PreRegistroRouteImport } from './routes/pre-registro'
 import { Route as PrimerAniversarioRouteImport } from './routes/primer-aniversario'
@@ -20,6 +21,7 @@ import { Route as ShowcasesRouteImport } from './routes/showcases'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as ArtistasSlugRouteImport } from './routes/artistas.$slug'
+import { Route as ShowcasesNRouteImport } from './routes/showcases.$n'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +36,11 @@ const AvisoPrivacidadRoute = AvisoPrivacidadRouteImport.update({
 const DemosRoute = DemosRouteImport.update({
   id: '/demos',
   path: '/demos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegacyRoute = LegacyRouteImport.update({
+  id: '/legacy',
+  path: '/legacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NuevoRoute = NuevoRouteImport.update({
@@ -76,46 +83,57 @@ const ArtistasSlugRoute = ArtistasSlugRouteImport.update({
   path: '/artistas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShowcasesNRoute = ShowcasesNRouteImport.update({
+  id: '/$n',
+  path: '/$n',
+  getParentRoute: () => ShowcasesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/legacy': typeof LegacyRoute
   '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
-  '/showcases': typeof ShowcasesRoute
+  '/showcases': typeof ShowcasesRouteWithChildren
   '/tienda': typeof TiendaRoute
   '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
+  '/showcases/$n': typeof ShowcasesNRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/legacy': typeof LegacyRoute
   '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
-  '/showcases': typeof ShowcasesRoute
+  '/showcases': typeof ShowcasesRouteWithChildren
   '/tienda': typeof TiendaRoute
   '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
+  '/showcases/$n': typeof ShowcasesNRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aviso-privacidad': typeof AvisoPrivacidadRoute
   '/demos': typeof DemosRoute
+  '/legacy': typeof LegacyRoute
   '/nuevo': typeof NuevoRoute
   '/pre-registro': typeof PreRegistroRoute
   '/primer-aniversario': typeof PrimerAniversarioRoute
   '/roster': typeof RosterRoute
-  '/showcases': typeof ShowcasesRoute
+  '/showcases': typeof ShowcasesRouteWithChildren
   '/tienda': typeof TiendaRoute
   '/videos': typeof VideosRoute
   '/artistas/$slug': typeof ArtistasSlugRoute
+  '/showcases/$n': typeof ShowcasesNRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/legacy'
     | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
@@ -131,11 +150,13 @@ export interface FileRouteTypes {
     | '/tienda'
     | '/videos'
     | '/artistas/$slug'
+    | '/showcases/$n'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/legacy'
     | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
@@ -144,11 +165,13 @@ export interface FileRouteTypes {
     | '/tienda'
     | '/videos'
     | '/artistas/$slug'
+    | '/showcases/$n'
   id:
     | '__root__'
     | '/'
     | '/aviso-privacidad'
     | '/demos'
+    | '/legacy'
     | '/nuevo'
     | '/pre-registro'
     | '/primer-aniversario'
@@ -157,17 +180,19 @@ export interface FileRouteTypes {
     | '/tienda'
     | '/videos'
     | '/artistas/$slug'
+    | '/showcases/$n'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoPrivacidadRoute: typeof AvisoPrivacidadRoute
   DemosRoute: typeof DemosRoute
+  LegacyRoute: typeof LegacyRoute
   NuevoRoute: typeof NuevoRoute
   PreRegistroRoute: typeof PreRegistroRoute
   PrimerAniversarioRoute: typeof PrimerAniversarioRoute
   RosterRoute: typeof RosterRoute
-  ShowcasesRoute: typeof ShowcasesRoute
+  ShowcasesRoute: typeof ShowcasesRouteWithChildren
   TiendaRoute: typeof TiendaRoute
   VideosRoute: typeof VideosRoute
   ArtistasSlugRoute: typeof ArtistasSlugRoute
@@ -194,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/demos'
       fullPath: '/demos'
       preLoaderRoute: typeof DemosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legacy': {
+      id: '/legacy'
+      path: '/legacy'
+      fullPath: '/legacy'
+      preLoaderRoute: typeof LegacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nuevo': {
@@ -252,18 +284,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtistasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/showcases/$n': {
+      id: '/showcases/$n'
+      path: '/$n'
+      fullPath: '/showcases/$n'
+      preLoaderRoute: typeof ShowcasesNRouteImport
+      parentRoute: typeof ShowcasesRoute
+    }
   }
 }
+
+interface ShowcasesRouteChildren {
+  ShowcasesNRoute: typeof ShowcasesNRoute
+}
+
+const ShowcasesRouteChildren: ShowcasesRouteChildren = {
+  ShowcasesNRoute: ShowcasesNRoute,
+}
+
+const ShowcasesRouteWithChildren = ShowcasesRoute._addFileChildren(
+  ShowcasesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoPrivacidadRoute: AvisoPrivacidadRoute,
   DemosRoute: DemosRoute,
+  LegacyRoute: LegacyRoute,
   NuevoRoute: NuevoRoute,
   PreRegistroRoute: PreRegistroRoute,
   PrimerAniversarioRoute: PrimerAniversarioRoute,
   RosterRoute: RosterRoute,
-  ShowcasesRoute: ShowcasesRoute,
+  ShowcasesRoute: ShowcasesRouteWithChildren,
   TiendaRoute: TiendaRoute,
   VideosRoute: VideosRoute,
   ArtistasSlugRoute: ArtistasSlugRoute,
